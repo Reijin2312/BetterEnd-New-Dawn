@@ -36,35 +36,43 @@ body:
       placeholder: 21.0.x
     validations:
       required: true
-  - type: input
-    id: fabric_api_version
+  - type: dropdown
+    id: mod_loader
     attributes:
-      label: Fabric API
-      description: What version of Fabric API is installed
-      placeholder: 0.10x.x
+      label: "Mod loader"
+      description: "Which mod loader are you using?"
+      options:
+        - Fabric
+        - Quilt
+    validations:
+      required: true
+
+  - type: input
+    id: loader_version
+    attributes:
+      label: "Mod loader version"
+      description: "Enter the exact version of the selected mod loader."
+      placeholder: "Fabric Loader 0.x / Quilt Loader 0.x"
+    validations:
+      required: true
+
+  - type: input
+    id: loader_api_version
+    attributes:
+      label: "Fabric API / Quilted Fabric API version"
+      description: "Enter the installed Fabric API or Quilted Fabric API version."
+      placeholder: "Fabric API 0.x"
     validations:
       required: false
-  - type: input
-    id: fabric_loader_version
-    attributes:
-      label: Fabric Loader
-      description: What version of Fabric Loader do you use
-      placeholder: 0.15.x
-    validations:
-      required: false
+
   - type: dropdown
     id: mc_version
     attributes:
       label: Minecraft
       description: What version of Minecraft is installed?
       options:
-        - "1.21"
-        - 1.20.4
-        - 1.20.1
-        - 1.19.4
-        - 1.19.3 [unsupported]
-        - 1.19.2
-        - Older
+        - "1.21.11"
+        - "Other / development build"
     validations:
       required: true
   - type: markdown
