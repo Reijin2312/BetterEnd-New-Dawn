@@ -33,20 +33,20 @@ public class BeamRenderer {
         float delta = maxY < 0 ? tick : -tick;
         float fractDelta = Mth.frac(delta * 0.2F - (float) Mth.floor(delta * 0.1F));
         float xIn = -beamIn;
-        float minV = Mth.clamp(fractDelta - 1.0F, 0.0F, 1.0F);
+        float minV = Math.clamp(fractDelta - 1.0F, 0.0F, 1.0F);
         float maxV = (float) maxY * (0.5F / beamIn) + minV;
         float rotation = (age + tick) / 25.0F + 6.0F;
         int color = ARGB.color(
-                Mth.clamp(Mth.floor(alpha * 255.0F), 0, 255),
-                Mth.clamp(Mth.floor(red * 255.0F), 0, 255),
-                Mth.clamp(Mth.floor(green * 255.0F), 0, 255),
-                Mth.clamp(Mth.floor(blue * 255.0F), 0, 255)
+                Math.clamp(Mth.floor(alpha * 255.0F), 0, 255),
+                Math.clamp(Mth.floor(red * 255.0F), 0, 255),
+                Math.clamp(Mth.floor(green * 255.0F), 0, 255),
+                Math.clamp(Mth.floor(blue * 255.0F), 0, 255)
         );
         int glowColor = ARGB.color(
-                Mth.clamp(Mth.floor(alpha * 0.125F * 255.0F), 0, 255),
-                Mth.clamp(Mth.floor(red * 255.0F), 0, 255),
-                Mth.clamp(Mth.floor(green * 255.0F), 0, 255),
-                Mth.clamp(Mth.floor(blue * 255.0F), 0, 255)
+                Math.clamp(Mth.floor(alpha * 0.125F * 255.0F), 0, 255),
+                Math.clamp(Mth.floor(red * 255.0F), 0, 255),
+                Math.clamp(Mth.floor(green * 255.0F), 0, 255),
+                Math.clamp(Mth.floor(blue * 255.0F), 0, 255)
         );
 
         matrices.pushPose();

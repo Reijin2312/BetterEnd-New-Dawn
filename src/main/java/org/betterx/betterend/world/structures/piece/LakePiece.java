@@ -579,7 +579,7 @@ public class LakePiece extends BasePiece {
             }
         }
         height /= max;
-        return Mth.clamp(height, 0, 1);
+        return Math.clamp(height, 0, 1);
     }
 
     /**

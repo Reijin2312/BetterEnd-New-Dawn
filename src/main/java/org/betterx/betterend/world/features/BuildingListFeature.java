@@ -134,11 +134,7 @@ public class BuildingListFeature extends NBTFeature<BuildingListFeatureConfig> {
                 BlockEntity entity = chestBlock.newBlockEntity(chestPos, blockState);
                 levelReader.getChunk(chestPos).setBlockEntity(entity);
                 RandomizableContainerBlockEntity chestEntity = (RandomizableContainerBlockEntity) entity;
-                Holder<Biome> biome = levelReader.getNoiseBiome(
-                        chestPos.getX() >> 2,
-                        chestPos.getY() >> 2,
-                        chestPos.getZ() >> 2
-                );
+                Holder<Biome> biome = levelReader.getBiome(chestPos.getX(), chestPos.getY(), chestPos.getZ());
                 chestEntity.setLootTable(LootTableUtil.getTable(biome), random.nextLong());
                 chestEntity.setChanged();
             }

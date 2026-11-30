@@ -36,7 +36,7 @@ public class MegaLakeSmallStructure extends FeatureBaseStructure {
 
         int x = chunkPos.getBlockX(MHelper.randRange(4, 12, random));
         int z = chunkPos.getBlockZ(MHelper.randRange(4, 12, random));
-        int y = chunkGenerator.getBaseHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
+        int y = chunkGenerator.getFirstFreeHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
 
         // The land biome of the lake centre, probed above the cave band like LakePiece does: below it a
         // vertical cave biome can own the column.
@@ -53,7 +53,7 @@ public class MegaLakeSmallStructure extends FeatureBaseStructure {
             final int dist = MHelper.floor(radius);
             final int[][] corners = {{-dist, 0}, {dist, 0}, {0, -dist}, {0, dist}};
             for (int[] o : corners) {
-                int h = chunkGenerator.getBaseHeight(x + o[0], z + o[1], Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
+                int h = chunkGenerator.getFirstFreeHeight(x + o[0], z + o[1], Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
                 if (h < y - 6) return;
             }
             // Each lake keeps its own water level; overlapping bowls are kept from floating over one

@@ -42,15 +42,15 @@
         "betterend.mixins.client.json"
     ],
     "depends": {
-        "fabricloader": ">=0.18.1",
+        "fabricloader": ">=0.20.1",
         "fabric-api": ">=0.155.2",
         "java": ">=25",
         "minecraft": [
-            ">=26.3 <26.4"
+            "26.4-pre.2"
         ],
-        "bclib": "26.3.x",
-        "wover": "26.3.x",
-        "wunderlib": "26.3.x"
+        "bclib": ">=26.4.0-beta.1 <26.5",
+        "wover": ">=26.4.0-beta.1 <26.5",
+        "wunderlib": ">=26.4.0-beta.1 <26.5"
     },
     "breaks": {
         "bclib": "<26.1.0",

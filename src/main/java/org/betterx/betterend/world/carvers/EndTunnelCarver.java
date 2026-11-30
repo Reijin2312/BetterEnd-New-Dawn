@@ -135,7 +135,7 @@ public class EndTunnelCarver extends WorldCarver<EndTunnelCarverConfiguration> {
                 if (density < 0.5F) {
                     for (int y = minGenY + 1; y < wheight && y <= maxGenY && y <= bandCeiling; y++) {
                         pos.setY(y);
-                        final float gradient = 1 - Mth.clamp((wheight - y) * 0.1F, 0F, 1F);
+                        final float gradient = 1 - Math.clamp((wheight - y) * 0.1F, 0F, 1F);
                         if (gradient > 0.5F) {
                             break;
                         }

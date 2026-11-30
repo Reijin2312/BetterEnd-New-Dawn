@@ -12,7 +12,7 @@ public class SmelterFuelSlot extends Slot {
     private final EndStoneSmelterMenu handler;
 
     public SmelterFuelSlot(EndStoneSmelterMenu handler, Container inventory, int index, int x, int y) {
-        super(inventory, index, x, y);
+        super(inventory, index, x, y, Slot.Section.FUEL);
         this.handler = handler;
     }
 

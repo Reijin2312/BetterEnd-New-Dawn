@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
@@ -121,7 +120,7 @@ public abstract class EndLanternBlock extends BaseBlockNotFull implements Simple
             BlockGetter blockGetter,
             BlockPos blockPos,
             BlockState blockState,
-            Fluid fluid
+            FluidState fluid
     ) {
         return false;
     }
@@ -133,7 +132,7 @@ public abstract class EndLanternBlock extends BaseBlockNotFull implements Simple
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
     }
 
     @Override

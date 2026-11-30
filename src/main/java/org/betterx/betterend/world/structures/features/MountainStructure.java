@@ -36,7 +36,7 @@ public class MountainStructure extends FeatureBaseStructure {
 
         int x = chunkPos.getBlockX(MHelper.randRange(4, 12, random));
         int z = chunkPos.getBlockZ(MHelper.randRange(4, 12, random));
-        int y = chunkGenerator.getBaseHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
+        int y = chunkGenerator.getFirstFreeHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
         if (y > 5) {
             Holder<Biome> biome = getNoiseBiome(chunkGenerator, rState, x >> 2, y >> 2, z >> 2);
             float radius = MHelper.randRange(50, 100, random);

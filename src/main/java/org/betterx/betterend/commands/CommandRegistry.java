@@ -10,17 +10,19 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
-import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
+import com.mojang.brigadier.StringReader;
+import net.minecraft.commands.ParseContext;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -29,7 +31,6 @@ import net.minecraft.server.commands.LocateCommand;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -56,17 +57,17 @@ public class CommandRegistry {
     ) {
         dispatcher.register(
                 Commands.literal("be")
-                        .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                        .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                         .then(Commands.literal("locate_portal")
-                                      .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                                      .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                                       .executes(ctx -> find_poi(ctx, EndPoiTypes.ETERNAL_PORTAL))
                         )
                         .then(Commands.literal("locate_portal_frame")
-                                      .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                                      .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                                       .executes(ctx -> find_poi(ctx, EndPoiTypes.ETERNAL_PORTAL_FRAME))
                         )
                         .then(Commands.literal("tpnext")
-                                      .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                                      .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                                       .executes(CommandRegistry::teleportToNextBiome)
                         )
         );
@@ -159,27 +160,6 @@ public class CommandRegistry {
             Vector3d targetPlayerPos = new Vector3d(target.getX() + 0.5, target.getY() - 1, target.getZ() + 0.5);
 
             player.teleportTo(targetPlayerPos.x, targetPlayerPos.y, targetPlayerPos.z);
-            ResourceOrTagKeyArgument.Result<Biome> result = new ResourceOrTagKeyArgument.Result<>() {
-                @Override
-                public Either<ResourceKey<Biome>, TagKey<Biome>> unwrap() {
-                    return Either.left(biome.unwrap().orThrow());
-                }
-
-                @Override
-                public <E> Optional<ResourceOrTagKeyArgument.Result<E>> cast(ResourceKey<? extends Registry<E>> resourceKey) {
-                    return Optional.empty();
-                }
-
-                @Override
-                public String asPrintable() {
-                    return biomeName;
-                }
-
-                @Override
-                public boolean test(Holder<Biome> o) {
-                    return false;
-                }
-            };
             ResourceKey<Biome> a = biome.unwrapKey().orElseThrow();
             if (WorldState.allStageRegistryAccess() != null) {
                 Stopwatch stopwatch = Stopwatch.createStarted();
@@ -188,6 +168,8 @@ public class CommandRegistry {
                                             .get(a)
                                             .orElseThrow();
                 stopwatch.stop();
+                var result = new ResourceOrTagArgument(Registries.BIOME)
+                        .parse(new StringReader(a.identifier().toString()), ParseContext.of(source));
                 return LocateCommand.showLocateResult(
                         source,
                         result,

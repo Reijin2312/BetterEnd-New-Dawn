@@ -311,7 +311,7 @@ public class EndStoneSmelterBlockEntity extends BaseContainerBlockEntity impleme
             if (!burning && (fuel.isEmpty() || (input.first().isEmpty() && input.second().isEmpty()))
             ) {
                 if (blockEntity.smeltTime > 0) {
-                    blockEntity.smeltTime = Mth.clamp(blockEntity.smeltTime - 2, 0, blockEntity.smeltTimeTotal);
+                    blockEntity.smeltTime = Math.clamp(blockEntity.smeltTime - 2, 0, blockEntity.smeltTimeTotal);
                 }
             } else {
                 RecipeHolder<?> recipe = recipeManager

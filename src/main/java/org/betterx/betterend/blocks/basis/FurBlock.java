@@ -17,7 +17,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -55,7 +55,7 @@ public class FurBlock extends BaseAttachedBlock implements SimpleWaterloggedBloc
                 .replaceable()
                 .lightLevel(state -> light)
                 .ignitedByLava()
-                .sound(wet ? SoundType.WET_GRASS : SoundType.GRASS));
+                .sound(wet ? BlockSoundSets.WET_GRASS : BlockSoundSets.GRASS));
     }
 
     @Override
@@ -78,7 +78,7 @@ public class FurBlock extends BaseAttachedBlock implements SimpleWaterloggedBloc
 
     @Override
     public @NotNull FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

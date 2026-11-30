@@ -6,14 +6,14 @@ import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 
 public class BetterEndRenderPipelines {
-    public static final RenderPipeline SKY_TEXTURED = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+    public static final RenderPipeline SKY_TEXTURED = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
                                                                     .withBindGroupLayout(BindGroupLayouts.PROJECTION)
                                                                     .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
                                                                     .withLocation(BetterEnd.C.mk("pipeline/sky_textured"))
@@ -24,8 +24,8 @@ public class BetterEndRenderPipelines {
                                                                     .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
                                                                     .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX)
                                                                     .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                                                                    .build());
-    public static final RenderPipeline SKY_STARS = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+                                                                    .build();
+    public static final RenderPipeline SKY_STARS = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
                                                                  .withBindGroupLayout(BindGroupLayouts.PROJECTION)
                                                                  .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
                                                                  .withLocation(BetterEnd.C.mk("pipeline/sky_stars"))
@@ -35,12 +35,9 @@ public class BetterEndRenderPipelines {
                                                                  .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
                                                                  .withVertexBinding(0, DefaultVertexFormat.POSITION)
                                                                  .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                                                                 .build());
+                                                                 .build();
 
     private BetterEndRenderPipelines() {
     }
 
-    public static void register() {
-        // Loading this class registers both pipelines above.
-    }
 }

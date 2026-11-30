@@ -17,6 +17,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -333,16 +334,16 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
                     if (!player.isCreative()) {
                         itemStack.shrink(1);
                     }
-                    level.playSound(
+                    Blocks.SOUL_SOIL.defaultBlockState().getSounds(level).placeSound().ifPresent(sound -> level.playSound(
                             player,
                             pos.getX() + 0.5,
                             pos.getY() + 0.5,
                             pos.getZ() + 0.5,
-                            SoundEvents.SOUL_SOIL_PLACE,
+                            sound,
                             SoundSource.BLOCKS,
                             1,
                             1
-                    );
+                    ));
                     return InteractionResult.SUCCESS;
                 }
             }

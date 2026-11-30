@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -45,7 +45,7 @@ public class SmallJellyshroomBlock extends BaseAttachedBlock implements RenderLa
 
     public SmallJellyshroomBlock() {
         super(BehaviourBuilders.createPlant(MapColor.COLOR_LIGHT_BLUE)
-                               .sound(SoundType.NETHER_WART)
+                               .sound(BlockSoundSets.NETHER_WART)
                                .offsetType(BlockBehaviour.OffsetType.NONE));
     }
 

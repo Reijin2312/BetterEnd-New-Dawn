@@ -48,7 +48,7 @@ public class EndLakeStructure extends FeatureBaseStructure {
 
         final int x = chunkPos.getBlockX(MHelper.randRange(4, 12, random));
         final int z = chunkPos.getBlockZ(MHelper.randRange(4, 12, random));
-        final int y = chunkGenerator.getBaseHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
+        final int y = chunkGenerator.getFirstFreeHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
 
         // Same guard as the old EndLakeFeature: nothing below the void floor.
         if (y < 10) return;
@@ -59,12 +59,12 @@ public class EndLakeStructure extends FeatureBaseStructure {
 
         // Flatness gate, ported from EndLakeFeature: bail if the surrounding terrain (sampled at
         // +/- dist on each axis) differs from the centre by more than 5 blocks, and use the lowest
-        // sampled surface as the water level. getBaseHeight is the structure-safe equivalent of the
+        // sampled surface as the water level. getFirstFreeHeight is the structure-safe equivalent of the
         // feature's getPosOnSurfaceRaycast.
         int waterLevel = y;
         final int[][] offsets = {{-dist, 0}, {dist, 0}, {0, -dist}, {0, dist}};
         for (int[] o : offsets) {
-            int h = chunkGenerator.getBaseHeight(x + o[0], z + o[1], Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
+            int h = chunkGenerator.getFirstFreeHeight(x + o[0], z + o[1], Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
             if (Math.abs(y - h) > 5) return;
             waterLevel = Math.min(waterLevel, h);
         }

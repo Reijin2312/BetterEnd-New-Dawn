@@ -128,8 +128,8 @@ public class InfusionMistParticle extends SingleQuadParticle {
             // Sway is added to the spawn drift rather than replacing it, so the wisp keeps curling
             // around its own path instead of being snapped onto a sine wave.
             float sway = Mth.sin(this.swayPhase + this.age * this.swaySpeed) * (float) SWAY_STRENGTH;
-            this.xd = Mth.clamp(this.xd + Mth.cos(this.swayAxis) * sway, -MAX_FALL_DRIFT, MAX_FALL_DRIFT);
-            this.zd = Mth.clamp(this.zd + Mth.sin(this.swayAxis) * sway, -MAX_FALL_DRIFT, MAX_FALL_DRIFT);
+            this.xd = Math.clamp(this.xd + Mth.cos(this.swayAxis) * sway, -MAX_FALL_DRIFT, MAX_FALL_DRIFT);
+            this.zd = Math.clamp(this.zd + Mth.sin(this.swayAxis) * sway, -MAX_FALL_DRIFT, MAX_FALL_DRIFT);
         }
 
         if (this.age < FADE_TICKS) {
