@@ -47,8 +47,6 @@ body:
       description: "Which mod loader are you using?"
       options:
         - NeoForge
-        - Fabric
-        - Quilt
     validations:
       required: true
 
@@ -56,17 +54,8 @@ body:
     id: loader_version
     attributes:
       label: "Mod loader version"
-      description: "Enter your NeoForge, Fabric Loader, or Quilt Loader version."
-      placeholder: "NeoForge 21.x.x / Fabric Loader 0.x.x / Quilt Loader 0.x.x"
-    validations:
-      required: true
-
-  - type: input
-    id: loader_api_version
-    attributes:
-      label: "Fabric API / Quilt API version"
-      description: "Required when using Fabric or Quilt. Enter N/A when using NeoForge."
-      placeholder: "Fabric API 0.x.x or N/A"
+      description: "Enter the exact version of the selected mod loader."
+      placeholder: "NeoForge 21.x or 26.x"
     validations:
       required: true
 
@@ -76,8 +65,6 @@ body:
       label: "Minecraft version"
       description: "Which Minecraft version are you using?"
       options:
-        - "1.21.1"
-        - "1.21.11"
         - "26.1"
         - "26.1.1"
         - "26.1.2"
