@@ -139,7 +139,7 @@ public class EndBridgePiece extends BasePiece {
         final double segLenSq = dxSeg * dxSeg + dzSeg * dzSeg;
         if (segLenSq < 1.0) return;
         final double spanLen = Math.sqrt(segLenSq);
-        final double rise = Mth.clamp(spanLen / 20.0, 2.0, 5.0);
+        final double rise = Math.clamp(spanLen / 20.0, 2.0, 5.0);
 
         final MutableBlockPos POS = new MutableBlockPos();
 
@@ -147,7 +147,7 @@ public class EndBridgePiece extends BasePiece {
             for (int z = z0; z <= z1; z++) {
                 // Project column centre onto the span.
                 double t = ((x + 0.5 - ax) * dxSeg + (z + 0.5 - az) * dzSeg) / segLenSq;
-                final double tc = Mth.clamp(t, 0.0, 1.0);
+                final double tc = Math.clamp(t, 0.0, 1.0);
                 final double cx = ax + tc * dxSeg;
                 final double cz = az + tc * dzSeg;
                 final double perp = Math.sqrt((x + 0.5 - cx) * (x + 0.5 - cx) + (z + 0.5 - cz) * (z + 0.5 - cz));

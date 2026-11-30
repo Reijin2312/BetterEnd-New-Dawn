@@ -9,7 +9,7 @@ import org.betterx.bclib.interfaces.RenderLayerProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -26,7 +26,7 @@ public class FilaluxWingsBlock extends BaseAttachedBlock implements RenderLayerP
     public FilaluxWingsBlock() {
         super(BehaviourBuilders
                 .createPlant(MapColor.COLOR_RED)
-                .sound(SoundType.WET_GRASS)
+                .sound(BlockSoundSets.WET_GRASS)
         );
     }
 

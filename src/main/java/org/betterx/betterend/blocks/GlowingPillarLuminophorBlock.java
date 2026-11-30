@@ -15,7 +15,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -31,7 +31,7 @@ public class GlowingPillarLuminophorBlock extends BaseBlock implements AddMineab
         super(Properties.of().mapColor(MapColor.COLOR_ORANGE)
                 .strength(1.0F)
                 .lightLevel((bs) -> 15)
-                .sound(SoundType.SHROOMLIGHT));
+                .sound(BlockSoundSets.SHROOMLIGHT));
         this.registerDefaultState(this.stateDefinition.any().setValue(NATURAL, false));
     }
 

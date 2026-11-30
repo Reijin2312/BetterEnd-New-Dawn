@@ -121,7 +121,7 @@ public class MusicTrackerMixin {
         }
 
         if (volumeChanged) {
-            be_volume = Mth.clamp(be_volume, 0.0f, 1.0f);
+            be_volume = Math.clamp(be_volume, 0.0f, 1.0f);
             if (currentMusic instanceof AbstractSoundInstanceAccessor accessor) {
                 accessor.setVolume(be_volume);
             }

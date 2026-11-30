@@ -141,7 +141,7 @@ public class CrystalMountainPiece extends MountainPiece {
 
         // Big crystals: a small, budgeted number of taller radius 2-3 spikes at random positions,
         // separate from the per-column pass above so their larger footprint can't blanket the chunk.
-        int bigCount = Mth.clamp((map.getFirstAvailable(8, 8) - (center.getY() + 24)) / 5, 0, CRYSTAL_BIG_MAX_COUNT);
+        int bigCount = Math.clamp((map.getFirstAvailable(8, 8) - (center.getY() + 24)) / 5, 0, CRYSTAL_BIG_MAX_COUNT);
         for (int i = 0; i < bigCount; i++) {
             int radius = MHelper.randRange(2, 3, random);
             int x = MHelper.randRange(radius, 15 - radius, random);
@@ -220,8 +220,8 @@ public class CrystalMountainPiece extends MountainPiece {
             if ((px >> 4) != chunkPos.x() || (pz >> 4) != chunkPos.z()) {
                 continue;
             }
-            final int x = Mth.clamp(px - sx, radius, 15 - radius);
-            final int z = Mth.clamp(pz - sz, radius, 15 - radius);
+            final int x = Math.clamp(px - sx, radius, 15 - radius);
+            final int z = Math.clamp(pz - sz, radius, 15 - radius);
             final float dx = x + sx - center.getX();
             final float dz = z + sz - center.getZ();
             if (dx * dx + dz * dz >= r2) {

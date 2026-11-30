@@ -25,7 +25,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilde
  * without needing a carver + decoration-feature split. See {@code EndLakeStructure}, which replaced
  * {@code EndLakeFeature} for the identical reason.
  * <p>
- * {@link #generatePieces} must find its anchor point using only {@link ChunkGenerator#getBaseHeight}
+ * {@link #generatePieces} must find its anchor point using only {@link ChunkGenerator#getFirstFreeHeight}
  * (via {@link RandomState}) - the same generator-agnostic height query {@code EndLakeStructure} and
  * {@code SDFStructureFeature} already use - because BetterEnd must generate correctly under both End
  * terrain generators ({@code WoverEndConfig.EndBiomeGeneratorType.VANILLA} and {@code .PAULEVS}), and
@@ -58,7 +58,7 @@ public class EndSulphuricCaveStructure extends FeatureBaseStructure {
 
         final int x = chunkPos.getBlockX(MHelper.randRange(4, 12, random));
         final int z = chunkPos.getBlockZ(MHelper.randRange(4, 12, random));
-        final int surfaceY = chunkGenerator.getBaseHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
+        final int surfaceY = chunkGenerator.getFirstFreeHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
 
         // Same "nothing here" guard as the legacy feature's own low-Y bail, and EndLakeStructure's
         // y < 10 guard - both mean "void floor, no real island at this column".

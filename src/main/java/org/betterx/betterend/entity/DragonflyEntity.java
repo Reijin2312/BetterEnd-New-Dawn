@@ -14,7 +14,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
@@ -127,7 +127,7 @@ public class DragonflyEntity extends DespawnableAnimal {
         return MHelper.randRange(0.25F, 0.5F, random);
     }
 
-    static class DragonflyLookControl extends LookControl {
+    static class DragonflyLookControl extends StandardLookControl {
         DragonflyLookControl(Mob entity) {
             super(entity);
         }

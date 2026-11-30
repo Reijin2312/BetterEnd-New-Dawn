@@ -7,7 +7,7 @@ import org.betterx.wover.block.api.CustomBlockItemProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 
 public class AeterniumBlock extends BaseBlock.Metal implements CustomBlockItemProvider {
@@ -16,7 +16,7 @@ public class AeterniumBlock extends BaseBlock.Metal implements CustomBlockItemPr
                 .createMetal(MapColor.COLOR_GRAY)
                 .strength(65F, 1200F)
                 .requiresCorrectToolForDrops()
-                .sound(SoundType.NETHERITE_BLOCK)
+                .sound(BlockSoundSets.NETHERITE_BLOCK)
         );
     }
 

@@ -16,7 +16,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -42,7 +42,7 @@ public class SmaragdantCrystalShardBlock extends BaseAttachedBlock implements Ad
     public SmaragdantCrystalShardBlock() {
         super(BehaviourBuilders.createStone(MapColor.COLOR_GREEN)
                                .lightLevel((bs) -> 15)
-                               .sound(SoundType.AMETHYST_CLUSTER)
+                               .sound(BlockSoundSets.AMETHYST_CLUSTER)
                                .requiresCorrectToolForDrops()
                                .noCollision()
         );
@@ -66,7 +66,7 @@ public class SmaragdantCrystalShardBlock extends BaseAttachedBlock implements Ad
             BlockGetter blockGetter,
             BlockPos blockPos,
             BlockState blockState,
-            Fluid fluid
+            FluidState fluid
     ) {
         return !blockState.getValue(WATERLOGGED);
     }
@@ -90,7 +90,7 @@ public class SmaragdantCrystalShardBlock extends BaseAttachedBlock implements Ad
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
     }
 
     @Override

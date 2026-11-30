@@ -13,6 +13,7 @@ import org.betterx.betterend.world.generator.GeneratorOptions;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -26,11 +27,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.Map;
 
@@ -65,19 +66,19 @@ public class BetterEndClient {
     }
 
     @SubscribeEvent
-    public static void registerScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
-        EndScreens.register(event);
-    }
-
-    @SubscribeEvent
-    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
-        EndParticleProviders.register(event);
-    }
-
-    @SubscribeEvent
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        EndEntitiesRenders.registerRenderers(event);
-        EndBlockEntityRenders.registerRenderers(event);
+    public static void registerClientEntries(RegisterEvent event) {
+        if (event.getRegistryKey().equals(ClientRegistries.MENU_SCREEN)) {
+            EndScreens.register(event);
+        }
+        if (event.getRegistryKey().equals(ClientRegistries.PARTICLE_PROVIDER)) {
+            EndParticleProviders.register(event);
+        }
+        if (event.getRegistryKey().equals(ClientRegistries.ENTITY_RENDERER)) {
+            EndEntitiesRenders.registerRenderers(event);
+        }
+        if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) {
+            EndBlockEntityRenders.registerRenderers(event);
+        }
     }
 
     @SubscribeEvent

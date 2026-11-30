@@ -18,7 +18,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.dimension.LevelStem;
@@ -53,9 +53,9 @@ public class TerrainGenerator {
     private static OpenSimplexNoise noise2;
     private static BiomeSource biomeSource;
     public static WoverEndConfig config;
-    private static BiomeResolver biomeResolver;
+    private static NoiseBiomeResolver biomeResolver;
 
-    public static void initNoise(long seed, BiomeSource biomeSource, BiomeResolver biomeResolver) {
+    public static void initNoise(long seed, BiomeSource biomeSource, NoiseBiomeResolver biomeResolver) {
         TerrainGenerator.config = resolveEndConfig(biomeSource);
         if (config == null) {
             TerrainGenerator.biomeSource = null;
@@ -326,6 +326,8 @@ public class TerrainGenerator {
             info.cancel();
         }
     }
+
+    public static final ScopedValue<NoiseSettings> ACTIVE_TERRAIN_SETTINGS = ScopedValue.newInstance();
 
     public static void fillDensityVolume(DensityBuffer output, DensityVolume volume, NoiseSettings noiseSettings) {
         final int cellWidth = 4;

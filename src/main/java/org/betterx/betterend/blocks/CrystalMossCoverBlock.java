@@ -97,7 +97,7 @@ public class CrystalMossCoverBlock extends MultifaceSpreadeableBlock implements 
     @Override
     public FluidState getFluidState(BlockState blockState) {
         if (blockState.getValue(WATERLOGGED).booleanValue()) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
         return super.getFluidState(blockState);
     }

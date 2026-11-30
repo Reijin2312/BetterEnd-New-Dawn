@@ -3,16 +3,19 @@ package org.betterx.betterend.mixin.common;
 import org.betterx.betterend.interfaces.BETargetChecker;
 import org.betterx.betterend.world.generator.TerrainGenerator;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+
 import net.minecraft.core.Holder;
+import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseChunk;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseSettings;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.densityfunction.DensityVolume;
 
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -28,16 +31,16 @@ public abstract class NoiseBasedChunkGeneratorHeightMixin {
     @Final
     private Holder<NoiseGeneratorSettings> settings;
 
-    @Inject(method = "getBaseHeight", at = @At("HEAD"), cancellable = true)
-    private void be_getBaseHeight(
-            int x,
-            int z,
-            Heightmap.Types type,
-            LevelHeightAccessor level,
+    @WrapMethod(method = "createNoiseChunk")
+    private NoiseChunk be_scopeTerrainSampling(
             RandomState random,
-            CallbackInfoReturnable<Integer> cir
+            DensityVolume volume,
+            ContextMap context,
+            Operation<NoiseChunk> original
     ) {
-        if (be_isEndTarget()) cir.setReturnValue(be_islandSurfaceY(x, z));
+        final NoiseSettings terrainSettings = be_isEndTarget() ? settings.value().noiseSettings() : null;
+        return ScopedValue.where(TerrainGenerator.ACTIVE_TERRAIN_SETTINGS, terrainSettings)
+                          .call(() -> original.call(random, volume, context));
     }
 
     @Inject(method = "getBaseColumn", at = @At("HEAD"), cancellable = true)
@@ -52,13 +55,13 @@ public abstract class NoiseBasedChunkGeneratorHeightMixin {
         final int surfaceY = be_islandSurfaceY(x, z);
         final int minY = level.getMinY();
         final int height = level.getHeight();
-        final BlockState solid = settings.value().defaultBlock();
-        final BlockState air = Blocks.AIR.defaultBlockState();
-        final BlockState[] column = new BlockState[height];
-        for (int i = 0; i < height; i++) {
-            column[i] = minY + i <= surfaceY ? solid : air;
+        final NoiseColumn column = new NoiseColumn(minY, height);
+        // Vanilla derives first-free height from the top solid block of this column.
+        final int firstFreeY = Math.min(surfaceY, minY + height);
+        for (int y = minY; y < firstFreeY; y++) {
+            column.setSolid(y);
         }
-        cir.setReturnValue(new NoiseColumn(minY, column));
+        cir.setReturnValue(column);
     }
 
     @Unique

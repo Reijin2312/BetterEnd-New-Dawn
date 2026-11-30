@@ -82,8 +82,7 @@ public class EndLilyBlock extends EndUnderwaterPlantBlock implements BehaviourWa
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(SHAPE) == TripleShape.TOP ? Fluids.EMPTY.defaultFluidState() : Fluids.WATER.getSource(
-                false);
+        return state.getValue(SHAPE) == TripleShape.TOP ? Fluids.EMPTY.defaultFluidState() : Fluids.WATER.getSource();
     }
 
     @Override

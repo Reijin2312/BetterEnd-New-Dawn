@@ -41,7 +41,7 @@ public class EndLilySeedBlock extends UnderwaterPlantWithAgeBlock implements Beh
 
     private boolean canGrow(WorldGenLevel world, BlockPos pos) {
         BlockPos up = pos.above();
-        while (world.getBlockState(up).getFluidState().getType().equals(Fluids.WATER.getSource())) {
+        while (world.getBlockState(up).getFluidState().isSourceOfType(Fluids.WATER)) {
             up = up.above();
         }
         return world.isEmptyBlock(up);

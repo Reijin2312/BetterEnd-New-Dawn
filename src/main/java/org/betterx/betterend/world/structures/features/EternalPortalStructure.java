@@ -38,7 +38,7 @@ public class EternalPortalStructure extends TemplateStructure {
         if (x + z < 1024L) {
             return Optional.empty();
         }
-        if (chunkGenerator.getBaseHeight(
+        if (chunkGenerator.getFirstFreeHeight(
                 chunkPos.getBlockX(8),
                 chunkPos.getBlockZ(8),
                 Heightmap.Types.WORLD_SURFACE_WG,

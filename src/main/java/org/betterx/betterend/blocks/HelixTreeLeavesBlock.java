@@ -18,7 +18,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -31,7 +31,7 @@ public class HelixTreeLeavesBlock extends BaseBlock implements BehaviourLeaves, 
     public HelixTreeLeavesBlock() {
         super(BehaviourBuilders
                 .createStaticLeaves(MapColor.COLOR_ORANGE, true)
-                .sound(SoundType.WART_BLOCK)
+                .sound(BlockSoundSets.WART_BLOCK)
         );
     }
 

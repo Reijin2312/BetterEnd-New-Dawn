@@ -3,7 +3,7 @@ package org.betterx.betterend.mixin.common;
 import org.betterx.betterend.config.Configs;
 
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -30,7 +30,7 @@ public abstract class StructureMixin {
     private void betterend$skipDisabledStructure(
             Holder<Structure> structure,
             ResourceKey<Level> levelKey,
-            RegistryAccess registryAccess,
+            HolderGetter.Provider registryAccess,
             ChunkGenerator chunkGenerator,
             BiomeSource biomeSource,
             Climate.Sampler climateSampler,
@@ -38,13 +38,12 @@ public abstract class StructureMixin {
             StructureTemplateManager structureTemplateManager,
             long seed,
             ChunkPos chunkPos,
-            int references,
             LevelHeightAccessor heightAccessor,
             Predicate<Holder<Biome>> validBiome,
             CallbackInfoReturnable<StructureStart> cir
     ) {
         if (!Configs.STRUCTURES_TOGGLE.isEnabled(structure)) {
-            cir.setReturnValue(StructureStart.INVALID_START);
+            cir.setReturnValue(null);
         }
     }
 }

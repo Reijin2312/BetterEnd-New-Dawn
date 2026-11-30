@@ -146,7 +146,7 @@ public abstract class MountainPiece extends BasePiece {
             }
         }
         height /= max;
-        return Mth.clamp(height / radius, 0, 1);
+        return Math.clamp(height / radius, 0, 1);
     }
 
     private void makeBoundingBox() {

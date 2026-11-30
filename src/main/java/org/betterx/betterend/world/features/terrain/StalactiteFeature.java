@@ -57,7 +57,7 @@ public class StalactiteFeature implements Feature {
         float center = height * 0.5F;
         for (int i = 0; i < height; i++) {
             mut.setY(pos.getY() + i * dir);
-            int size = stalagnate ? Mth.clamp((int) (Mth.abs(i - center) + 1), 1, 7) : height - i - 1;
+            int size = stalagnate ? Math.clamp((int) (Mth.abs(i - center) + 1), 1, 7) : height - i - 1;
             boolean waterlogged = !world.getFluidState(mut).isEmpty();
             BlockState base = cfg.block.getState(world, random, mut)
                                        .setValue(StalactiteBlock.SIZE, size)

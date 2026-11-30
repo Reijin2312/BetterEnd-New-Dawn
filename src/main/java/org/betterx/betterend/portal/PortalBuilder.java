@@ -312,7 +312,7 @@ public class PortalBuilder {
             }
             centerPos = new BlockPos(
                     startPosition.getX(),
-                    Mth.clamp(startPosition.getY(), o, p),
+                    Math.clamp(startPosition.getY(), o, p),
                     startPosition.getZ()
             ).immutable();
             //Direction direction2 = portalDirection.getClockWise();

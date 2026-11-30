@@ -8,12 +8,13 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
@@ -79,7 +80,7 @@ public class BetterEndSkyRenderer {
     private Vector3f axis4;
 
     private boolean initialised;
-    private final Map<Identifier, AbstractTexture> textures = new HashMap<>();
+    private final Map<Identifier, TextureHandle> textures = new HashMap<>();
 
     /**
      * Resolves and uploads the sky textures before vanilla opens its sky render pass.
@@ -207,9 +208,9 @@ public class BetterEndSkyRenderer {
         //     if (a > 1F) {
         //         a = 1F;
         //     }
-        //     float fogRed = Mth.clamp(BackgroundInfo.fogColorRed * LEGACY_END_FOG_COLOR_SCALE, 0.0F, 1.0F);
-        //     float fogGreen = Mth.clamp(BackgroundInfo.fogColorGreen * LEGACY_END_FOG_COLOR_SCALE, 0.0F, 1.0F);
-        //     float fogBlue = Mth.clamp(BackgroundInfo.fogColorBlue * LEGACY_END_FOG_COLOR_SCALE, 0.0F, 1.0F);
+        //     float fogRed = Math.clamp(BackgroundInfo.fogColorRed * LEGACY_END_FOG_COLOR_SCALE, 0.0F, 1.0F);
+        //     float fogGreen = Math.clamp(BackgroundInfo.fogColorGreen * LEGACY_END_FOG_COLOR_SCALE, 0.0F, 1.0F);
+        //     float fogBlue = Math.clamp(BackgroundInfo.fogColorBlue * LEGACY_END_FOG_COLOR_SCALE, 0.0F, 1.0F);
         //     renderBuffer(
         //             matrices,
         //             fog,
@@ -329,24 +330,25 @@ public class BetterEndSkyRenderer {
         GpuTextureView colorTexture = minecraft.gameRenderer.mainRenderTarget().getColorTextureView();
         GpuTextureView depthTexture = minecraft.gameRenderer.mainRenderTarget().getDepthTextureView();
         RenderPipeline pipeline = textured ? BetterEndRenderPipelines.SKY_TEXTURED : BetterEndRenderPipelines.SKY_STARS;
-        AbstractTexture abstractTexture = textured && texture != null ? textures.get(texture) : null;
-        if (textured && abstractTexture == null) {
+        TextureHandle textureHandle = textured && texture != null ? textures.get(texture) : null;
+        if (textured && textureHandle == null) {
             return;
         }
 
         if (activePass != null) {
-            drawBuffer(activePass, pipeline, transforms, buffer, abstractTexture);
+            drawBuffer(activePass, pipeline, transforms, buffer, textureHandle);
         } else {
             try (RenderPass renderPass = RenderSystem.getDevice()
                                                      .createCommandEncoder()
                                                      .createRenderPass(
                                                              () -> "BetterEnd sky",
+                                                             RenderPassLayouts.COLOR_DEPTH,
                                                              colorTexture,
                                                              Optional.empty(),
                                                              depthTexture,
                                                              OptionalDouble.empty()
                                                      )) {
-                drawBuffer(renderPass, pipeline, transforms, buffer, abstractTexture);
+                drawBuffer(renderPass, pipeline, transforms, buffer, textureHandle);
             }
         }
     }
@@ -356,15 +358,15 @@ public class BetterEndSkyRenderer {
             RenderPipeline pipeline,
             GpuBufferSlice transforms,
             MeshBuffer buffer,
-            AbstractTexture abstractTexture
+            TextureHandle textureHandle
     ) {
-            renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, renderPass.activeSubpass()));
             RenderSystem.bindDefaultUniforms(renderPass);
             renderPass.setUniform("DynamicTransforms", transforms);
             renderPass.setVertexBuffer(0, buffer.buffer.slice());
 
-            if (abstractTexture != null) {
-                renderPass.setUniform("Sampler0", abstractTexture.getTextureView(), abstractTexture.getSampler());
+            if (textureHandle != null) {
+                renderPass.setUniform("Sampler0", textureHandle.textureView(), textureHandle.sampler());
             }
 
             if (buffer.mode == PrimitiveTopology.QUADS) {
