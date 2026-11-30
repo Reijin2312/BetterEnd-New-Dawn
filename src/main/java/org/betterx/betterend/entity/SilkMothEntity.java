@@ -22,7 +22,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -162,7 +162,7 @@ public class SilkMothEntity extends Animal {
         super.dropFromLootTable(serverLevel, source, causedByPlayer);
     }
 
-    class MothLookControl extends LookControl {
+    class MothLookControl extends StandardLookControl {
         MothLookControl(Mob entity) {
             super(entity);
         }

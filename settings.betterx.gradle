@@ -7,12 +7,9 @@ def allowLocalLibUse = true
 def allowLocalLibInConsoleMode = gradle.startParameter.projectProperties.get('useExternalBetterX') != 'true'
 
 //The path were to look for the local libraries
-def preferExistingPath = { List<String> candidates ->
-    candidates.find { new File(it).exists() } ?: candidates[0]
-}
-def BCLibPath = preferExistingPath(['../BCLib-26.3', '../BCLib'])
-def WoverPath = preferExistingPath(['../WorldWeaver-26.3', '../WorldWeaver'])
-def WunderLibPath = preferExistingPath(['../WunderLib-26.3', '../WunderLib'])
+def BCLibPath = '../BCLib-26.4'
+def WoverPath = '../WorldWeaver-26.4'
+def WunderLibPath = '../WunderLib-26.4'
 
 
 // #### Logic ####

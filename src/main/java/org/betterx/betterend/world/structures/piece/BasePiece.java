@@ -36,7 +36,7 @@ public abstract class BasePiece extends StructurePiece {
         }
         final ServerChunkCache source = world.getLevel().getChunkSource();
         return source.getGenerator()
-                     .getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, world, source.randomState());
+                     .getFirstFreeHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, world, source.randomState());
     }
 
     protected static void setChunkBlock(ChunkAccess chunk, BlockPos pos, BlockState state) {

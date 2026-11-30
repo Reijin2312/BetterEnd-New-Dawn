@@ -112,7 +112,7 @@ public class MengerSpongeWetBlock extends BaseBlockNotFull implements RenderLaye
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return Fluids.WATER.getSource(false);
+        return Fluids.WATER.getSource();
     }
 
     @Override

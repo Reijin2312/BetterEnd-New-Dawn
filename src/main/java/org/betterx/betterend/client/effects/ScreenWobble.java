@@ -31,7 +31,7 @@ final class ScreenWobble {
     static float @Nullable [] at(float elapsed) {
         if (elapsed < 0) return null;
 
-        float amplitude = Mth.clamp((float) Math.exp(-elapsed / DECAY), 0.0F, 1.0F)
+        float amplitude = Math.clamp((float) Math.exp(-elapsed / DECAY), 0.0F, 1.0F)
                 * Minecraft.getInstance().options.screenEffectScale().get().floatValue();
         if (amplitude <= 0.001F) return null;
 

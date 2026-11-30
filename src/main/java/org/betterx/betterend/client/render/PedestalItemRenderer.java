@@ -268,7 +268,7 @@ public class PedestalItemRenderer<T extends PedestalBlockEntity> implements Bloc
             HintOutline outline
     ) {
         BlockPos offset = outline.offset();
-        int color = ARGB.color(Mth.clamp(outline.alpha(), 0.0F, 1.0F), outline.rgb());
+        int color = ARGB.color(Math.clamp(outline.alpha(), 0.0F, 1.0F), outline.rgb());
         outline.shape().forAllEdges((x1, y1, z1, x2, y2, z2) -> {
             float nx = (float) (x2 - x1);
             float ny = (float) (y2 - y1);

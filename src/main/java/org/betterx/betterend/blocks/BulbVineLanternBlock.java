@@ -19,7 +19,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -37,7 +37,7 @@ public class BulbVineLanternBlock extends EndLanternBlock implements RenderLayer
                               .strength(1)
                               .lightLevel((bs) -> 15)
                               .requiresCorrectToolForDrops()
-                              .sound(SoundType.LANTERN));
+                              .sound(BlockSoundSets.LANTERN));
     }
 
     public BulbVineLanternBlock(Properties settings) {

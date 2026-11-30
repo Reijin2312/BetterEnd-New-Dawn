@@ -44,9 +44,7 @@ public class EndStructureHelper {
     private static StructureTemplate readStructureFromStream(String path, InputStream stream) {
         try (InputStream input = stream) {
             CompoundTag tag = NbtIo.readCompressed(input, NbtAccounter.unlimitedHeap());
-            StructureTemplate template = new StructureTemplate();
-            template.load(BuiltInRegistries.BLOCK, tag);
-            return template;
+            return StructureTemplate.load(BuiltInRegistries.BLOCK, tag);
         } catch (IOException e) {
             throw new IllegalStateException("Failed to read structure " + path, e);
         }

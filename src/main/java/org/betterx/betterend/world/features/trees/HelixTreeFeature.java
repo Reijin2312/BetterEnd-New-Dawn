@@ -225,7 +225,7 @@ public class HelixTreeFeature extends DefaultFeature {
         for (int i = 0; i < count; i++) {
             bPos.set(x + pos.getX(), y + pos.getY(), z + pos.getZ());
             int color = MHelper.floor((float) i / (float) count * 7F + 0.5F) + offset;
-            color = Mth.clamp(color, 0, 7);
+            color = Math.clamp(color, 0, 7);
             if (world.getBlockState(bPos).canBeReplaced()) {
                 BlocksHelper.setWithoutUpdate(world, bPos, state.setValue(HelixTreeLeavesBlock.COLOR, color));
             }

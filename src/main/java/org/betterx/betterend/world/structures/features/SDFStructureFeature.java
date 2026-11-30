@@ -30,7 +30,7 @@ public abstract class SDFStructureFeature extends FeatureBaseStructure {
         final LevelHeightAccessor levelHeightAccessor = context.heightAccessor();
         int x = chunkPos.getBlockX(MHelper.randRange(4, 12, random));
         int z = chunkPos.getBlockZ(MHelper.randRange(4, 12, random));
-        int y = chunkGenerator.getBaseHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, context.randomState());
+        int y = chunkGenerator.getFirstFreeHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, context.randomState());
         if (y > 5) {
             BlockPos start = new BlockPos(x, y, z);
             VoxelPiece piece = new VoxelPiece((world) -> {

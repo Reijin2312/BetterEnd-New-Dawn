@@ -13,7 +13,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -27,7 +27,7 @@ public class BubbleCoralBlock extends EndUnderwaterPlantBlock implements Behavio
     public BubbleCoralBlock() {
         super(BehaviourBuilders
                 .createWaterPlant()
-                .sound(SoundType.CORAL_BLOCK)
+                .sound(BlockSoundSets.CORAL_BLOCK)
                 .offsetType(BlockBehaviour.OffsetType.NONE)
         );
     }

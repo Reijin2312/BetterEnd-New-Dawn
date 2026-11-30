@@ -20,7 +20,9 @@ import org.betterx.betterend.item.model.CrystaliteLeggingsModel;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
 
+import org.betterx.bclib.registry.BaseBlockEntityRenders;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 public class EndEntitiesRenders {
     public static final ModelLayerLocation DRAGONFLY_MODEL = registerMain("dragonfly");
@@ -38,13 +40,13 @@ public class EndEntitiesRenders {
     public static final ModelLayerLocation CRYSTALITE_LEGGINGS = registerMain("crystalite_leggings");
     public static final ModelLayerLocation CRYSTALITE_BOOTS = registerMain("crystalite_boots");
 
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(EndEntities.DRAGONFLY.type(), RendererEntityDragonfly::new);
-        event.registerEntityRenderer(EndEntities.END_SLIME.type(), RendererEntityEndSlime::new);
-        event.registerEntityRenderer(EndEntities.END_FISH.type(), RendererEntityEndFish::new);
-        event.registerEntityRenderer(EndEntities.CUBOZOA.type(), RendererEntityCubozoa::new);
-        event.registerEntityRenderer(EndEntities.SHADOW_WALKER.type(), RendererEntityShadowWalker::new);
-        event.registerEntityRenderer(EndEntities.SILK_MOTH.type(), SilkMothEntityRenderer::new);
+    public static void registerRenderers(RegisterEvent event) {
+        BaseBlockEntityRenders.registerEntityRenderer(event, EndEntities.DRAGONFLY.type(), RendererEntityDragonfly::new);
+        BaseBlockEntityRenders.registerEntityRenderer(event, EndEntities.END_SLIME.type(), RendererEntityEndSlime::new);
+        BaseBlockEntityRenders.registerEntityRenderer(event, EndEntities.END_FISH.type(), RendererEntityEndFish::new);
+        BaseBlockEntityRenders.registerEntityRenderer(event, EndEntities.CUBOZOA.type(), RendererEntityCubozoa::new);
+        BaseBlockEntityRenders.registerEntityRenderer(event, EndEntities.SHADOW_WALKER.type(), RendererEntityShadowWalker::new);
+        BaseBlockEntityRenders.registerEntityRenderer(event, EndEntities.SILK_MOTH.type(), SilkMothEntityRenderer::new);
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

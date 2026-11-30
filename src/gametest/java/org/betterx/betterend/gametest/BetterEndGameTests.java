@@ -312,7 +312,7 @@ public final class BetterEndGameTests {
                 "Menger Sponge still breaks instantly"
         );
         helper.assertTrue(
-                state.getSoundType() == Blocks.SPONGE.defaultBlockState().getSoundType(),
+                state.getSounds().equals(Blocks.SPONGE.defaultBlockState().getSounds()),
                 "Menger Sponge does not use sponge sounds"
         );
         helper.succeed();

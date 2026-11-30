@@ -11,10 +11,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -31,7 +31,7 @@ public class FlamaeaBlock extends EndPlantBlock implements CustomBlockItemProvid
     public FlamaeaBlock() {
         super(BehaviourBuilders
                 .createPlant(MapColor.COLOR_ORANGE)
-                .sound(SoundType.WET_GRASS)
+                .sound(BlockSoundSets.WET_GRASS)
         );
     }
 
@@ -53,7 +53,7 @@ public class FlamaeaBlock extends EndPlantBlock implements CustomBlockItemProvid
 
     @Override
     public BlockItem getCustomBlockItem(Identifier blockID, Item.Properties settings) {
-        return new PlaceOnWaterBlockItem(this, settings);
+        return new PlaceOnFluidBlockItem(this, settings);
     }
 
     @Override

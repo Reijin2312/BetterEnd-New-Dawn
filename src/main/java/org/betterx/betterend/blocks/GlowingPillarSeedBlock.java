@@ -16,7 +16,7 @@ import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
@@ -26,7 +26,7 @@ public class GlowingPillarSeedBlock extends EndPlantWithAgeBlock implements AddM
     public GlowingPillarSeedBlock() {
         super(BehaviourBuilders
                 .createSeed(MapColor.COLOR_ORANGE)
-                .sound(SoundType.GRASS)
+                .sound(BlockSoundSets.GRASS)
                 .lightLevel(state -> state.getValue(AGE) * 3 + 3)
                 .offsetType(OffsetType.XZ)
                 .randomTicks()

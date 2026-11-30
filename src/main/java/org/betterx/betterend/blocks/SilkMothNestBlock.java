@@ -33,6 +33,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -65,7 +66,7 @@ public class SilkMothNestBlock extends BaseBlock implements RenderLayerProvider,
     public SilkMothNestBlock() {
         super(BlockBehaviour.Properties.ofLegacyCopy(Blocks.WOOL.white())
                                  .strength(0.5F, 0.1F)
-                                 .sound(SoundType.WOOL)
+                                 .sound(BlockSoundSets.WOOL)
                                  .noOcclusion()
                                  .randomTicks());
         this.registerDefaultState(defaultBlockState().setValue(ACTIVE, true).setValue(FULLNESS, 0));

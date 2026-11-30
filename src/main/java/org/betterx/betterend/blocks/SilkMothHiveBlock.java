@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -41,7 +41,7 @@ public class SilkMothHiveBlock extends BaseBlock.Wood {
     public SilkMothHiveBlock() {
         super(Properties.of().of()
                         .strength(0.5F, 0.1f)
-                        .sound(SoundType.WOOL)
+                        .sound(BlockSoundSets.WOOL)
                         .noOcclusion()
                         .randomTicks());
         this.registerDefaultState(defaultBlockState().setValue(FULLNESS, 0));

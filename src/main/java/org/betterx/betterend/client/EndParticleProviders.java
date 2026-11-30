@@ -14,27 +14,29 @@ import org.betterx.betterend.particle.PaticlePortalSphere;
 import org.betterx.betterend.particle.SmaragdantParticle;
 import org.betterx.betterend.registry.EndParticles;
 
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import org.betterx.bclib.particles.ParticleFactoryRegistry;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 final class EndParticleProviders {
     private EndParticleProviders() {
     }
 
-    static void register(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(EndParticles.GLOWING_SPHERE, ParticleGlowingSphere.FactoryGlowingSphere::new);
-        event.registerSpriteSet(EndParticles.PORTAL_SPHERE, PaticlePortalSphere.FactoryPortalSphere::new);
-        event.registerSpriteSet(EndParticles.INFUSION, InfusionParticle.InfusionFactory::new);
-        event.registerSpriteSet(EndParticles.SULPHUR_PARTICLE, ParticleSulphur.FactorySulphur::new);
-        event.registerSpriteSet(EndParticles.GEYSER_PARTICLE, ParticleGeyser.FactoryGeyser::new);
-        event.registerSpriteSet(EndParticles.SNOWFLAKE, ParticleSnowflake.FactorySnowflake::new);
-        event.registerSpriteSet(EndParticles.AMBER_SPHERE, ParticleGlowingSphere.FactoryGlowingSphere::new);
-        event.registerSpriteSet(EndParticles.BLACK_SPORE, ParticleBlackSpore.FactoryBlackSpore::new);
-        event.registerSpriteSet(EndParticles.TENANEA_PETAL, ParticleTenaneaPetal.FactoryTenaneaPetal::new);
-        event.registerSpriteSet(EndParticles.JUNGLE_SPORE, ParticleJungleSpore.FactoryJungleSpore::new);
-        event.registerSpriteSet(EndParticles.FIREFLY, FireflyParticle.FireflyParticleFactory::new);
-        event.registerSpriteSet(EndParticles.SMARAGDANT, SmaragdantParticle.SmaragdantParticleFactory::new);
-        event.registerSpriteSet(EndParticles.INFUSION_MIST, InfusionMistParticle.FactoryInfusionMist::new);
-        event.registerSpriteSet(
+    static void register(RegisterEvent event) {
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.GLOWING_SPHERE, ParticleGlowingSphere.FactoryGlowingSphere::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.PORTAL_SPHERE, PaticlePortalSphere.FactoryPortalSphere::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.INFUSION, InfusionParticle.InfusionFactory::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.SULPHUR_PARTICLE, ParticleSulphur.FactorySulphur::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.GEYSER_PARTICLE, ParticleGeyser.FactoryGeyser::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.SNOWFLAKE, ParticleSnowflake.FactorySnowflake::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.AMBER_SPHERE, ParticleGlowingSphere.FactoryGlowingSphere::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.BLACK_SPORE, ParticleBlackSpore.FactoryBlackSpore::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.TENANEA_PETAL, ParticleTenaneaPetal.FactoryTenaneaPetal::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.JUNGLE_SPORE, ParticleJungleSpore.FactoryJungleSpore::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.FIREFLY, FireflyParticle.FireflyParticleFactory::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.SMARAGDANT, SmaragdantParticle.SmaragdantParticleFactory::new);
+        ParticleFactoryRegistry.registerSpriteSet(event, EndParticles.INFUSION_MIST, InfusionMistParticle.FactoryInfusionMist::new);
+        ParticleFactoryRegistry.registerSpriteSet(
+                event,
                 EndParticles.INFUSION_MIST_NORTH,
                 sprites -> new InfusionMistParticle.FactoryInfusionMist(sprites, InfusionMistParticle.NORTH_RGB)
         );

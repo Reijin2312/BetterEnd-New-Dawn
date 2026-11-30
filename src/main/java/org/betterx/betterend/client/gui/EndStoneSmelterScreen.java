@@ -7,7 +7,7 @@ import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -42,16 +42,16 @@ public class EndStoneSmelterScreen extends AbstractRecipeBookScreen<EndStoneSmel
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         extractBackgroundTexture(guiGraphics);
-        super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+        super.extractRenderState(guiGraphics);
     }
 
     private void extractBackgroundTexture(GuiGraphicsExtractor guiGraphics) {
         int x = this.leftPos;
         int y = this.topPos;
         guiGraphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 BACKGROUND_TEXTURE,
                 x,
                 y,
@@ -66,7 +66,7 @@ public class EndStoneSmelterScreen extends AbstractRecipeBookScreen<EndStoneSmel
         if (this.menu.isBurning()) {
             int litProgress = this.menu.getFuelProgress();
             guiGraphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     BACKGROUND_TEXTURE,
                     x + 56,
                     y + 36 + 12 - litProgress,
@@ -81,7 +81,7 @@ public class EndStoneSmelterScreen extends AbstractRecipeBookScreen<EndStoneSmel
 
         int smeltProgress = this.menu.getSmeltProgress();
         guiGraphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 BACKGROUND_TEXTURE,
                 x + 92,
                 y + 34,

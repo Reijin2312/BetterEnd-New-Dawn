@@ -13,7 +13,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
@@ -29,7 +29,7 @@ public class BuddingSmaragdantCrystalBlock extends LitPillarBlock implements Beh
                 .lightLevel((bs) -> 15)
                 .strength(1F)
                 .noOcclusion()
-                .sound(SoundType.AMETHYST)
+                .sound(BlockSoundSets.AMETHYST_BLOCK)
                 .randomTicks()
                 .pushReaction(PushReaction.POPPED));
     }

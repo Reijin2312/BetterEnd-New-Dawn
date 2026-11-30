@@ -10,7 +10,6 @@ import org.betterx.wover.tag.api.predefined.CommonBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -81,12 +80,11 @@ final class LakeFloorLife {
                     if (!chunk.getBlockState(mut).is(Blocks.WATER)) break;
                     y--;
                 }
-                final Holder<Biome> floorBiome = chunk.getNoiseBiome(
-                        QuartPos.fromBlock(wx), QuartPos.fromBlock(y), QuartPos.fromBlock(wz));
+                final Holder<Biome> floorBiome = chunk.getBiome(wx, y, wz);
                 final boolean biomeCovers = isLakeBiome(floorBiome)
                         && lakeBiome != null
                         && floorBiome.is(lakeBiome);
-                final double cluster = Mth.clamp(CLUSTER.eval(wx * 0.05, wz * 0.05) * 0.8 + 1.0, 0.2, 1.8);
+                final double cluster = Math.clamp(CLUSTER.eval(wx * 0.05, wz * 0.05) * 0.8 + 1.0, 0.2, 1.8);
                 final double rate = biomeCovers ? BIOME_TOPUP : LIFE_PER_COLUMN;
                 if (hash01(wx, wz, seed, 0xA11CEL) >= rate * cluster) continue;
                 double pick = hash01(wx, wz, seed, 0xF100L) * total;

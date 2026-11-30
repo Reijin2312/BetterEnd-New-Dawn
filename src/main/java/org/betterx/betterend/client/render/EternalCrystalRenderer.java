@@ -46,7 +46,7 @@ public class EternalCrystalRenderer {
             int overlay,
             float alpha
     ) {
-        int color = ARGB.color(Mth.clamp(alpha, 0.0F, 1.0F), colors(age));
+        int color = ARGB.color(Math.clamp(alpha, 0.0F, 1.0F), colors(age));
         float rotation = (age + tickDelta) / 25.0F + 6.0F;
         matrices.pushPose();
         matrices.scale(0.6F, 0.6F, 0.6F);

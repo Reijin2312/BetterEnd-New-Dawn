@@ -37,7 +37,7 @@ import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
@@ -167,7 +167,7 @@ public class MetalMaterial implements MaterialManager.Material {
                 .destroyTime(1)
                 .explosionResistance(1)
                 .lightLevel((bs) -> 15)
-                .sound(SoundType.LANTERN);
+                .sound(BlockSoundSets.LANTERN);
 
         this.anvilLevel = anvilLevel;
         this.anvilTools = anvilTools;
