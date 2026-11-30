@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.world.entity.EntityType;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import org.betterx.bclib.registry.BaseBlockEntityRenders;
 
 import java.util.function.Function;
 
@@ -64,7 +64,7 @@ public class EndEntitiesRenders {
     }
 
     private static void register(EntityType<?> type, Function<Context, MobRenderer> renderer) {
-        EntityRendererRegistry.register(type, (context) -> renderer.apply(context));
+        BaseBlockEntityRenders.registerEntityRenderer(type, (context) -> renderer.apply(context));
     }
 
     private static ModelLayerLocation registerMain(String id) {

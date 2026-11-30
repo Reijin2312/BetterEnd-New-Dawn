@@ -20,7 +20,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.*;
@@ -53,10 +53,8 @@ public class CrashedShipFeature extends NBTFeature<NBTFeatureConfig> {
             structure = world
                     .getLevel()
                     .getStructureTemplateManager()
-                    .getOrCreate(org.betterx.betterend.BetterEnd.C.mk("crashed_ship"));
-            if (structure == null) {
-                structure = EndStructureHelper.readStructure(STRUCTURE_PATH);
-            }
+                    .get(org.betterx.betterend.BetterEnd.C.mk("crashed_ship"))
+                    .orElseGet(() -> EndStructureHelper.readStructure(STRUCTURE_PATH));
         }
         return structure;
     }
@@ -150,7 +148,7 @@ public class CrashedShipFeature extends NBTFeature<NBTFeatureConfig> {
                     StructurePlaceSettings structurePlacementData
             ) {
                 BlockState state = structureBlockInfo2.state();
-                if (state.is(Blocks.SPAWNER) || state.getSoundType() == SoundType.WOOL) {
+                if (state.is(Blocks.SPAWNER) || state.getSounds().filter(BlockSoundSets.WOOL::equals).isPresent()) {
                     return new StructureBlockInfo(structureBlockInfo2.pos(), DefaultFeature.AIR, null);
                 }
                 return structureBlockInfo2;

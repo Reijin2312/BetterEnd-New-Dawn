@@ -137,7 +137,7 @@ public class ColoredMaterial implements MaterialManager.Material {
             int colorId = color.getId();
             COLORS.put(colorId, color.getName());
             DYES.put(colorId, resolveDyeItem(color));
-            COLOR_VALUES.put(colorId, color.getMapColor().col);
+            COLOR_VALUES.put(colorId, MapColor.DYE_TO_DEFAULT_COLOR.pick(color).col);
         }
     }
 

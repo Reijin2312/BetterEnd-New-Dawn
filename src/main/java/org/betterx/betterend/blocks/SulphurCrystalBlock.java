@@ -21,13 +21,12 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
@@ -64,7 +63,7 @@ public class SulphurCrystalBlock extends BaseAttachedBlock.Glass implements Rend
     public SulphurCrystalBlock() {
         super(Properties.of()
                         .mapColor(MapColor.COLOR_YELLOW)
-                        .sound(SoundType.GLASS)
+                        .sound(BlockSoundSets.GLASS)
                         .requiresCorrectToolForDrops()
                         .noCollision());
         registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false).setValue(AGE, 0));
@@ -142,7 +141,7 @@ public class SulphurCrystalBlock extends BaseAttachedBlock.Glass implements Rend
             BlockGetter blockGetter,
             BlockPos blockPos,
             BlockState blockState,
-            Fluid fluid
+            FluidState fluid
     ) {
         return !blockState.getValue(WATERLOGGED);
     }
@@ -166,7 +165,7 @@ public class SulphurCrystalBlock extends BaseAttachedBlock.Glass implements Rend
 
     @Override
     public @NotNull FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
     }
 
     @Override

@@ -13,7 +13,7 @@ public class SmelterOutputSlot extends Slot {
     private int amount;
 
     public SmelterOutputSlot(Player player, Container inventory, int index, int x, int y) {
-        super(inventory, index, x, y);
+        super(inventory, index, x, y, Slot.Section.RESULT);
         this.player = player;
     }
 

@@ -21,6 +21,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -28,7 +29,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -46,7 +46,7 @@ public class HydrothermalVentBlock extends BaseBlockNotFull.Stone implements Ent
     public HydrothermalVentBlock() {
         super(BehaviourBuilders
                 .createStone()
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .noCollision()
                 .requiresCorrectToolForDrops()
         );
@@ -69,7 +69,7 @@ public class HydrothermalVentBlock extends BaseBlockNotFull.Stone implements Ent
             BlockGetter blockGetter,
             BlockPos blockPos,
             BlockState blockState,
-            Fluid fluid
+            FluidState fluid
     ) {
         return false;
     }
@@ -115,7 +115,7 @@ public class HydrothermalVentBlock extends BaseBlockNotFull.Stone implements Ent
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

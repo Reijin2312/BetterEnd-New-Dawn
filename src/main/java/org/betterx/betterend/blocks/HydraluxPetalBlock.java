@@ -6,7 +6,7 @@ import org.betterx.bclib.blocks.BaseBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -19,7 +19,7 @@ public class HydraluxPetalBlock extends BaseBlock.Wood {
                 BehaviourBuilders
                         .createWalkablePlant(MapColor.PODZOL, BlockBehaviour.OffsetType.NONE)
                         .strength(1)
-                        .sound(SoundType.WART_BLOCK)
+                        .sound(BlockSoundSets.WART_BLOCK)
         );
     }
 

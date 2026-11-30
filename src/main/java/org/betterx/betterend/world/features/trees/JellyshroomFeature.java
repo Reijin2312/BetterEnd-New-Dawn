@@ -18,7 +18,6 @@ import org.betterx.wover.tag.api.predefined.CommonBlockTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -78,7 +77,7 @@ public class JellyshroomFeature extends DefaultFeature {
                 float dx = info.getPos().getX() - pos.getX() - last.x();
                 float dz = info.getPos().getZ() - pos.getZ() - last.z();
                 float distance = MHelper.length(dx, dz) / membraneRadius * 7F;
-                int color = Mth.clamp(MHelper.floor(distance), 0, 7);
+                int color = Math.clamp(MHelper.floor(distance), 0, 7);
                 return info.getState().setValue(JellyshroomCapBlock.COLOR, color);
             }
             return info.getState();

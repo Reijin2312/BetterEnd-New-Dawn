@@ -14,7 +14,6 @@ import org.betterx.wover.tag.api.predefined.CommonBlockTags;
 
 import com.mojang.math.Axis;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -82,7 +81,7 @@ public class ThinArchFeature implements Feature {
         }).setSource(sdf);
         sdf = new SDFDisplacement().setFunction(vec -> {
             float offset = vec.y() / bigRadius - 0.5F;
-            return Mth.clamp(offset * 3, -10F, 0F);
+            return Math.clamp(offset * 3, -10F, 0F);
         }).setSource(sdf);
 
         float side = (bigRadius + 2.5F) * 2;

@@ -10,7 +10,7 @@ import org.betterx.wover.block.api.model.WoverBlockModelGeneratorsAccess;
 
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 
 
@@ -22,7 +22,7 @@ public class GlowingHymenophoreBlock extends BaseBlock implements AddMineableHoe
     public GlowingHymenophoreBlock(MapColor mapColor) {
         super(Properties.of().mapColor(mapColor).strength(1.0F)
                         .lightLevel((bs) -> 15)
-                        .sound(SoundType.SHROOMLIGHT)
+                        .sound(BlockSoundSets.SHROOMLIGHT)
         );
     }
 

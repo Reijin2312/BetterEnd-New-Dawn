@@ -24,7 +24,6 @@ import org.betterx.wover.block.api.BlockProperties.TripleShape;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
@@ -252,7 +251,7 @@ public class SmallIslandStructure extends SDFStructureFeature {
         final int length = MHelper.randRange(2, 5, random);
         final BlockPos base = info.getPos();
         for (int k = 1; k <= length; k++) {
-            final int size = Mth.clamp(length - k, 0, 7);
+            final int size = Math.clamp(length - k, 0, 7);
             info.setBlockPos(
                     base.below(k),
                     EndBlocks.END_STONE_STALACTITE.defaultBlockState()

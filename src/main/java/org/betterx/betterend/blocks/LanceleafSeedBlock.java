@@ -15,7 +15,7 @@ import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
@@ -23,7 +23,7 @@ public class LanceleafSeedBlock extends EndPlantWithAgeBlock implements Survives
     public LanceleafSeedBlock() {
         super(BehaviourBuilders.createWalkablePlant(MapColor.TERRACOTTA_BROWN)
                                .randomTicks()
-                               .sound(SoundType.HARD_CROP)
+                               .sound(BlockSoundSets.HARD_CROP)
                                .dynamicShape()
                                .offsetType(OffsetType.XZ));
     }

@@ -30,7 +30,7 @@ import java.util.Optional;
  * used only as the centre of a deterministic radial anchor scan, and the structure is valid whenever
  * that scan finds a usable pair of endpoints.
  * <p>
- * All maths here is deterministic (only {@code getBaseHeight}, {@code getNoiseBiome} and the seeded
+ * All maths here is deterministic (only {@code getFirstFreeHeight}, {@code getNoiseBiome} and the seeded
  * {@link net.minecraft.world.level.levelgen.structure.Structure.GenerationContext#random()}), so
  * every chunk that {@link EndBridgePiece} touches agrees on the geometry without any chunk access.
  */
@@ -41,7 +41,7 @@ public class EndBridgeStructure extends FeatureBaseStructure {
     private static final int SCAN_MAX_RADIUS = 96;
     private static final int SCAN_RADIUS_STEP = 8;
 
-    // "Has terrain" band. Over End void, getBaseHeight returns the noise floor (noiseMinY == 0 for the
+    // "Has terrain" band. Over End void, getFirstFreeHeight returns the noise floor (noiseMinY == 0 for the
     // End; see TerrainGenerator.getSurfaceHeight and NoiseBasedChunkGeneratorHeightMixin), and vanilla
     // End void likewise reports the build floor - both well below TERRAIN_MIN_Y - so a value inside
     // [TERRAIN_MIN_Y, TERRAIN_MAX_Y] reliably means "a real island/land column", not void.
@@ -111,7 +111,7 @@ public class EndBridgeStructure extends FeatureBaseStructure {
             for (int r = SCAN_MIN_RADIUS; r <= SCAN_MAX_RADIUS; r += SCAN_RADIUS_STEP) {
                 final int x = ox + (int) Math.round(dx * r);
                 final int z = oz + (int) Math.round(dz * r);
-                final int y = chunkGenerator.getBaseHeight(x, z, Types.WORLD_SURFACE_WG, level, rState);
+                final int y = chunkGenerator.getFirstFreeHeight(x, z, Types.WORLD_SURFACE_WG, level, rState);
                 if (!hasTerrain(y, minY)) continue;
 
                 final Holder<Biome> biome = getNoiseBiome(chunkGenerator, rState, x >> 2, y >> 2, z >> 2);

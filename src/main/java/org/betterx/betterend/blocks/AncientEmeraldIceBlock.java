@@ -32,7 +32,7 @@ public class AncientEmeraldIceBlock extends BaseBlock implements BehaviourIce, B
                 .randomTicks()
                 .isValidSpawn((state, world, pos, entityType) -> entityType
                         .builtInRegistryHolder()
-                        .is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)));
+                        .is(EntityTypeTags.IMMUNE_TO_FREEZING)));
     }
 
     @Override

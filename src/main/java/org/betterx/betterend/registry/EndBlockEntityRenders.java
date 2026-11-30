@@ -5,15 +5,15 @@ import org.betterx.betterend.client.render.PedestalItemRenderer;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import org.betterx.bclib.registry.BaseBlockEntityRenders;
 
 @Environment(EnvType.CLIENT)
 public class EndBlockEntityRenders {
     public static void register() {
-        BlockEntityRendererRegistry.register(EndBlockEntities.PEDESTAL, PedestalItemRenderer::new);
-        BlockEntityRendererRegistry.register(EndBlockEntities.ETERNAL_PEDESTAL, PedestalItemRenderer::new);
-        BlockEntityRendererRegistry.register(EndBlockEntities.INFUSION_PEDESTAL, PedestalItemRenderer::new);
+        BaseBlockEntityRenders.registerBlockEntityRenderer(EndBlockEntities.PEDESTAL, PedestalItemRenderer::new);
+        BaseBlockEntityRenders.registerBlockEntityRenderer(EndBlockEntities.ETERNAL_PEDESTAL, PedestalItemRenderer::new);
+        BaseBlockEntityRenders.registerBlockEntityRenderer(EndBlockEntities.INFUSION_PEDESTAL, PedestalItemRenderer::new);
         // Disabled together with the experimental block-entity flower-pot pipeline.
-        // BlockEntityRendererRegistry.register(EndBlockEntities.FLOWER_POT, FlowerPotItemRenderer::new);
+        // BaseBlockEntityRenders.registerBlockEntityRenderer(EndBlockEntities.FLOWER_POT, FlowerPotItemRenderer::new);
     }
 }

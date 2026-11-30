@@ -6,6 +6,7 @@ import org.betterx.betterend.registry.EndBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -23,7 +24,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -103,7 +103,7 @@ public class VentBubbleColumnBlock extends Block implements BucketPickup, Liquid
             double px = pos.getX() + random.nextDouble();
             double py = pos.getY() + random.nextDouble();
             double pz = pos.getZ() + random.nextDouble();
-            world.addAlwaysVisibleParticle(ParticleTypes.BUBBLE_COLUMN_UP, px, py, pz, 0, 0.04, 0);
+            world.addAlwaysVisibleParticle(BubbleColumnUpParticleOptions.HALF_POP, px, py, pz, 0, 0.04, 0);
         }
         if (random.nextInt(200) == 0) {
             world.playLocalSound(
@@ -164,7 +164,7 @@ public class VentBubbleColumnBlock extends Block implements BucketPickup, Liquid
             BlockGetter blockGetter,
             BlockPos blockPos,
             BlockState blockState,
-            Fluid fluid
+            FluidState fluid
     ) {
         return false;
     }
@@ -177,7 +177,7 @@ public class VentBubbleColumnBlock extends Block implements BucketPickup, Liquid
     @Override
     @SuppressWarnings("deprecation")
     public FluidState getFluidState(BlockState state) {
-        return Fluids.WATER.getSource(false);
+        return Fluids.WATER.getSource();
     }
 
 

@@ -90,7 +90,7 @@ public class TunelCaveFeature extends EndCaveFeatures {
             if (density < 0.5) {
                 for (int y = 0; y < wheight; y++) {
                     pos.setY(y);
-                    float gradient = 1 - Mth.clamp((wheight - y) * 0.1F, 0F, 1F);
+                    float gradient = 1 - Math.clamp((wheight - y) * 0.1F, 0F, 1F);
                     if (gradient > 0.5) {
                         break;
                     }

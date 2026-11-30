@@ -11,7 +11,7 @@ import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
@@ -201,11 +201,11 @@ public class InfusionRecipeScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         extractPages(graphics);
         graphics.text(font, title, leftPos + MARGIN, topPos + 7, TEXT_COLOR, false);
 
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
 
         if (selected == null) {
             graphics.text(
@@ -219,7 +219,7 @@ public class InfusionRecipeScreen extends Screen {
             return;
         }
 
-        extractRecipe(graphics, selected, mouseX, mouseY);
+        extractRecipe(graphics, selected, graphics.mouseX(), graphics.mouseY());
     }
 
     /**
@@ -248,7 +248,7 @@ public class InfusionRecipeScreen extends Screen {
         int centerY = ringCenterY();
 
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 COMPASS,
                 centerX - COMPASS_SIZE / 2,
                 centerY - COMPASS_SIZE / 2,
@@ -277,7 +277,7 @@ public class InfusionRecipeScreen extends Screen {
 
         int arrowX = centerX + RING_RADIUS + SLOT_SIZE;
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED, ARROW_SPRITE, arrowX, centerY - ARROW_HEIGHT / 2, ARROW_WIDTH, ARROW_HEIGHT
+                GuiPipeline.TEXTURED, ARROW_SPRITE, arrowX, centerY - ARROW_HEIGHT / 2, ARROW_WIDTH, ARROW_HEIGHT
         );
         extractSlot(
                 graphics,
@@ -317,7 +317,7 @@ public class InfusionRecipeScreen extends Screen {
     ) {
         int x = centerX - SLOT_SIZE / 2;
         int y = centerY - SLOT_SIZE / 2;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, x, y, SLOT_SIZE, SLOT_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, x, y, SLOT_SIZE, SLOT_SIZE);
         if (stack.isEmpty()) return;
 
         graphics.item(stack, x + 1, y + 1);
@@ -333,7 +333,7 @@ public class InfusionRecipeScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         extractTransparentBackground(graphics);
     }
 
@@ -377,7 +377,9 @@ public class InfusionRecipeScreen extends Screen {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            final int mouseX = graphics.mouseX();
+            final int mouseY = graphics.mouseY();
             int hovered = isMouseOver(mouseX, mouseY) ? indexAt(mouseX, mouseY) : -1;
 
             // Clipped to the row area rather than the whole widget, so a long name is cut off at the
@@ -409,7 +411,7 @@ public class InfusionRecipeScreen extends Screen {
             }
             graphics.disableScissor();
 
-            extractScrollbar(graphics, mouseX, mouseY);
+            extractScrollbar(graphics);
         }
 
         @Override

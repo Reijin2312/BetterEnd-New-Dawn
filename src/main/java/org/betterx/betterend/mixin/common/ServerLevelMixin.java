@@ -42,11 +42,9 @@ public abstract class ServerLevelMixin extends Level {
             RegistryAccess registryAccess,
             Holder<DimensionType> holder,
             boolean bl,
-            boolean bl2,
-            long l,
             int i
     ) {
-        super(writableLevelData, resourceKey, registryAccess, holder, bl, bl2, l, i);
+        super(writableLevelData, resourceKey, registryAccess, holder, bl, i);
     }
 
     @WrapOperation(
@@ -58,24 +56,22 @@ public abstract class ServerLevelMixin extends Level {
     }
 
     @Inject(
-            method = "<init>(Lnet/minecraft/server/MinecraftServer;Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/world/level/storage/ServerLevelData;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/dimension/LevelStem;ZJLjava/util/List;Z)V",
-            at = @At("TAIL"),
-            require = 0
+            method = "<init>(Lnet/minecraft/server/MinecraftServer;Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/world/level/storage/ServerLevelData;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/dimension/LevelStem;Ljava/util/List;Z)V",
+            at = @At("TAIL")
     )
     private void be_onServerWorldInit(
             MinecraftServer minecraftServer,
             Executor executor,
             LevelStorageAccess levelStorageAccess,
             ServerLevelData serverLevelData,
-            ResourceKey resourceKey,
+            ResourceKey<Level> resourceKey,
             LevelStem levelStem,
-            boolean bl,
-            long seed,
             List<CustomSpawner> list,
             boolean bl2,
             CallbackInfo ci
     ) {
-        TerrainGenerator.onServerLevelInit(ServerLevel.class.cast(this), levelStem, seed);
+        ServerLevel level = (ServerLevel) (Object) this;
+        TerrainGenerator.onServerLevelInit(level, levelStem, level.getSeed());
     }
 
     @ModifyArg(method = "tickPrecipitation", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))

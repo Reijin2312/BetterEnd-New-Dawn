@@ -59,8 +59,8 @@ public class EndStoneSmelterMenu extends RecipeBookMenu {
         this.world = playerInventory.player.level();
 
         addDataSlots(propertyDelegate);
-        addSlot(new Slot(inventory, INGREDIENT_SLOT_A, 45, 17));
-        addSlot(new Slot(inventory, INGREDIENT_SLOT_B, 67, 17));
+        addSlot(new Slot(inventory, INGREDIENT_SLOT_A, 45, 17, Slot.Section.INPUT));
+        addSlot(new Slot(inventory, INGREDIENT_SLOT_B, 67, 17, Slot.Section.SECOND_INPUT));
         addSlot(new SmelterFuelSlot(this, inventory, FUEL_SLOT, 56, 53));
         addSlot(new SmelterOutputSlot(playerInventory.player, inventory, RESULT_SLOT, 129, 35));
         addStandardInventorySlots(playerInventory, 8, 84);

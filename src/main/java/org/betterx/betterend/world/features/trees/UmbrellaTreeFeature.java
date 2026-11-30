@@ -156,7 +156,7 @@ public class UmbrellaTreeFeature extends DefaultFeature {
                     }
                 }
                 int color = MHelper.floor(d / min.radius * 7);
-                color = Mth.clamp(color, 1, 7);
+                color = Math.clamp(color, 1, 7);
                 return info.getState().setValue(UmbrellaTreeMembraneBlock.COLOR, color);
             }
             return info.getState();

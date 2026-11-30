@@ -12,7 +12,6 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.util.BlockUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.level.ChunkPos;
@@ -312,7 +311,7 @@ public class PortalBuilder {
             }
             centerPos = new BlockPos(
                     startPosition.getX(),
-                    Mth.clamp(startPosition.getY(), o, p),
+                    Math.clamp(startPosition.getY(), o, p),
                     startPosition.getZ()
             ).immutable();
             //Direction direction2 = portalDirection.getClockWise();

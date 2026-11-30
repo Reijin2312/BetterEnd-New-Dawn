@@ -88,7 +88,7 @@ public class EndLotusSeedBlock extends UnderwaterPlantWithAgeBlock implements Be
     private boolean canGrow(WorldGenLevel world, BlockPos pos) {
         MutableBlockPos bpos = new MutableBlockPos();
         bpos.set(pos);
-        while (world.getBlockState(bpos).getFluidState().getType().equals(Fluids.WATER.getSource())) {
+        while (world.getBlockState(bpos).getFluidState().isSourceOfType(Fluids.WATER)) {
             bpos.setY(bpos.getY() + 1);
         }
         return world.isEmptyBlock(bpos) && world.isEmptyBlock(bpos.above());
