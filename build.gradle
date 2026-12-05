@@ -92,6 +92,12 @@ neoForge {
         server {
             server()
         }
+        clientGameTest {
+            client()
+            gameDirectory = layout.buildDirectory.dir("clientGameTest").get().asFile
+            systemProperty 'betterx.clientGameTest.result',
+                    layout.buildDirectory.file("clientGameTest/result.txt").get().asFile.absolutePath
+        }
         gameTestServer {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', modId
@@ -593,6 +599,34 @@ allprojects {
     gradle.projectsEvaluated {
         tasks.withType(JavaCompile) {
             options.compilerArgs << "-Xmaxerrs" << "5000"
+        }
+    }
+}
+
+tasks.named("runClientGameTest").configure {
+    timeout = java.time.Duration.ofMinutes(18)
+    dependsOn(tasks.named("fixMixinRefmap"))
+    def result = layout.buildDirectory.file("clientGameTest/result.txt")
+    doFirst {
+        def resultFile = result.get().asFile
+        // Warnings still appear in the client log; fatal loader errors still prevent the test.
+        def config = new File(resultFile.parentFile, "config/neoforge-client.toml")
+        config.parentFile.mkdirs()
+        if (!config.exists()) {
+            config.text = "showLoadWarnings = false\n"
+        } else {
+            def settings = config.text
+            def setting = ~/((?m)^showLoadWarnings\s*=\s*)true/
+            config.text = settings.replaceFirst(setting, '$1false')
+        }
+        if (resultFile.exists() && !resultFile.delete()) {
+            throw new GradleException("Could not clear previous client GameTest result")
+        }
+    }
+    doLast {
+        def resultFile = result.get().asFile
+        if (!resultFile.isFile() || resultFile.text != "passed") {
+            throw new GradleException("Client GameTests did not pass. See build/clientGameTest/logs/latest.log")
         }
     }
 }
