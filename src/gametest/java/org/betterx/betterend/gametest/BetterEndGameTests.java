@@ -1,5 +1,17 @@
 package org.betterx.betterend.gametest;
 
+import org.betterx.betterend.blocks.HydrothermalVentBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.util.ProblemReporter;
+import org.betterx.betterend.registry.EndEntities;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.item.MobBucketItem;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Container;
 import org.betterx.betterend.blocks.EndPathBlock;
 import org.betterx.betterend.blocks.SulphurCrystalBlock;
 import org.betterx.betterend.blocks.UmbrellaTreeClusterBlock;
@@ -51,6 +63,8 @@ public final class BetterEndGameTests {
 
     @SubscribeEvent
     public static void registerGameTests(RegisterGameTestsEvent event) {
+        // The direct server fixtures are not serializable over the client connection.
+        if (System.getProperty("betterx.clientGameTest.result") != null) return;
         Holder<TestEnvironmentDefinition> environment = event.registerEnvironment(
                 id("upstream_regressions"), new TestEnvironmentDefinition.AllOf());
         register(event, environment, "november_structures_and_worldgen_tuning_are_loaded", BetterEndGameTests::novemberStructuresAndWorldgenTuningAreLoaded);
@@ -67,6 +81,20 @@ public final class BetterEndGameTests {
         register(event, environment, "menger_sponge_has_real_block_properties", BetterEndGameTests::mengerSpongeHasRealBlockProperties);
         register(event, environment, "armor_keeps_configured_durability", BetterEndGameTests::armorKeepsConfiguredDurability);
         register(event, environment, "compatibility_tags_contain_all_biomes_and_furnaces", BetterEndGameTests::compatibilityTagsContainAllBiomesAndFurnaces);
+        register(event, environment, "wooden_chests_transfer_items_through_hoppers", BetterEndGameTests::woodenChestsTransferItemsThroughHoppers);
+        register(event, environment, "standard_recipes_match_and_produce_output", BetterEndContentGameTests::everyEnabledStandardRecipeMatchesAndProducesOutput);
+        register(event, environment, "packaged_structure_templates_load", BetterEndContentGameTests::everyPackagedStructureTemplateLoads);
+        register(event, environment, "end_fish_keeps_appearance_when_caught_and_released", BetterEndGameTests::endFishKeepsAppearanceWhenCaughtAndReleased);
+        register(event, environment, "bone_meal_grows_shadow_berries_to_harvest", BetterEndSurvivalGameTests::boneMealGrowsShadowBerriesToHarvest);
+        register(event, environment, "bottle_collects_juice_and_preserves_natural_cluster", BetterEndSurvivalGameTests::bottleCollectsJuiceAndPreservesNaturalCluster);
+        register(event, environment, "silk_moths_exit_only_through_an_open_hive_entrance", BetterEndSurvivalGameTests::silkMothsExitOnlyThroughAnOpenHiveEntrance);
+        register(event, environment, "crystalite_armor_grants_individual_and_full_set_effects", BetterEndSurvivalGameTests::crystaliteArmorGrantsIndividualAndFullSetEffects);
+        register(event, environment, "crashed_ship_template_supplies_loot_for_normal_and_trapped_chests", BetterEndSurvivalGameTests::crashedShipTemplateSuppliesLootForNormalAndTrappedChests);
+        register(event, environment, "hydrothermal_vent_builds_and_loses_its_bubble_column", BetterEndGameTests::hydrothermalVentBuildsAndLosesItsBubbleColumn);
+        register(event, environment, "shearing_silk_moth_hive_harvests_once", BetterEndGameTests::shearingSilkMothHiveHarvestsOnce);
+        register(event, environment, "end_slime_children_keep_the_parent_variant", BetterEndGameTests::endSlimeChildrenKeepTheParentVariant);
+        register(event, environment, "dimension_uses_multiple_mod_biomes", BetterEndGameTests::dimensionUsesMultipleModBiomes);
+        register(event, environment, "packaged_recipes_and_loot_tables_load", BetterEndGameTests::packagedRecipesAndLootTablesLoad);
     }
 
     private static void register(
@@ -440,5 +468,179 @@ public final class BetterEndGameTests {
 
     private static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath("betterend", path);
+    }
+
+    public static void woodenChestsTransferItemsThroughHoppers(GameTestHelper helper) {
+        var chest = BuiltInRegistries.BLOCK.stream()
+                .filter(block -> BuiltInRegistries.BLOCK.getKey(block).toString().equals("betterend:dragon_tree_chest"))
+                .findFirst().orElseThrow(() -> new AssertionError("Missing dragon_tree_chest"));
+        var hopperPos = new BlockPos(1, 1, 1);
+        var sourcePos = hopperPos.above();
+        var destinationPos = hopperPos.below();
+        helper.setBlock(destinationPos, chest);
+        helper.setBlock(hopperPos, Blocks.HOPPER);
+        helper.setBlock(sourcePos, chest);
+        var level = helper.getLevel();
+        var source = level.getBlockEntity(helper.absolutePos(sourcePos));
+        var destination = level.getBlockEntity(helper.absolutePos(destinationPos));
+        helper.assertTrue(source instanceof Container && destination instanceof Container,
+                "Both wooden chests must have a container block entity");
+        var input = (Container) source;
+        var output = (Container) destination;
+        input.setItem(0, new ItemStack(Items.STICK, 3));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(input.isEmpty(), "Hopper did not extract all items from the wooden chest");
+            var stack = output.getItem(0);
+            helper.assertTrue(stack.is(Items.STICK) && stack.getCount() == 3,
+                    "Hopper did not insert exactly three sticks into the wooden chest");
+            var pos = helper.absolutePos(destinationPos);
+            var restored = BlockEntity.loadStatic(pos, level.getBlockState(pos),
+                    destination.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+            helper.assertTrue(restored instanceof Container, "Saved wooden chest did not load as a container");
+            var savedStack = ((Container) restored).getItem(0);
+            helper.assertTrue(savedStack.is(Items.STICK) && savedStack.getCount() == 3,
+                    "Wooden chest lost its inventory after saving and loading");
+        });
+    }
+
+    public static void endFishKeepsAppearanceWhenCaughtAndReleased(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var type = EndEntities.END_FISH.type();
+        var pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, Blocks.WATER);
+        var fish = helper.spawn(type, pos);
+        var appearance = new CompoundTag();
+        appearance.putInt("Variant", 6);
+        appearance.putInt("Scale", 12);
+        fish.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), appearance));
+        fish.setPos(Vec3.atCenterOf(helper.absolutePos(pos)));
+        helper.assertTrue(fish.getVariant() == 6 && fish.getFishScale() == 1.125F, "Invalid End Fish test fixture");
+
+        var player = helper.makeMockServerPlayerInLevel();
+        try {
+            player.setGameMode(GameType.SURVIVAL);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+            helper.assertTrue(fish.interact(player, InteractionHand.MAIN_HAND).consumesAction(),
+                    "The water bucket did not catch the End Fish");
+            var filledBucket = player.getMainHandItem();
+            helper.assertTrue(filledBucket.is(EndItems.BUCKET_END_FISH) && fish.isRemoved(),
+                    "Catching must replace the bucket and remove the fish from the world");
+
+            var releasePos = helper.absolutePos(pos);
+            var bucket = (MobBucketItem) filledBucket.getItem();
+            helper.assertTrue(bucket.emptyContents(player, level, releasePos, null), "Could not empty the End Fish bucket");
+            bucket.checkExtraContent(player, level, filledBucket, releasePos);
+            var released = level.getEntities(type, new AABB(releasePos).inflate(1), entity -> !entity.isRemoved());
+            helper.assertTrue(released.size() == 1, "The bucket must release exactly one End Fish");
+            var releasedFish = released.getFirst();
+            helper.assertTrue(releasedFish.fromBucket() && releasedFish.getVariant() == 6
+                            && releasedFish.getFishScale() == 1.125F,
+                    "The released End Fish must retain its original variant and scale");
+        } finally {
+            level.getServer().getPlayerList().remove(player);
+        }
+        helper.succeed();
+    }
+
+    public static void hydrothermalVentBuildsAndLosesItsBubbleColumn(GameTestHelper helper) {
+        var vent = new BlockPos(1, 1, 1);
+        var water = vent.above();
+        helper.setBlock(vent.below(), EndBlocks.SULPHURIC_ROCK.stone);
+        helper.setBlock(vent, EndBlocks.HYDROTHERMAL_VENT.defaultBlockState()
+                .setValue(HydrothermalVentBlock.WATERLOGGED, true));
+        helper.setBlock(water, Blocks.WATER);
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(helper.getBlockState(water).is(EndBlocks.VENT_BUBBLE_COLUMN),
+                        "A submerged hydrothermal vent must create a bubble column"))
+                .thenExecute(() -> helper.setBlock(vent.below(), Blocks.STONE))
+                .thenWaitUntil(() -> helper.assertTrue(helper.getBlockState(vent).is(Blocks.WATER)
+                        && helper.getBlockState(water).is(Blocks.WATER),
+                        "The vent and its column must turn back into water when the sulphuric rock is removed"))
+                .thenSucceed();
+    }
+
+    public static void shearingSilkMothHiveHarvestsOnce(GameTestHelper helper) {
+        var pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, EndBlocks.SILK_MOTH_HIVE.defaultBlockState()
+                .setValue(org.betterx.betterend.blocks.SilkMothHiveBlock.FACING, net.minecraft.core.Direction.EAST).setValue(org.betterx.betterend.blocks.SilkMothHiveBlock.FULLNESS, 3));
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var shears = new ItemStack(Items.SHEARS);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, shears);
+        helper.useBlock(pos, player);
+        helper.useBlock(pos, player);
+        var drops = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(helper.absolutePos(pos)).inflate(2), entity -> entity.getItem().is(EndItems.SILK_FIBER));
+        helper.assertTrue(drops.size() == 1, "Only the full hive should drop a stack of silk fibre");
+        int count = drops.getFirst().getItem().getCount();
+        helper.assertTrue(count >= 8 && count <= 16, "Expected 8–16 silk fibre, got " + count);
+        helper.assertTrue(helper.getBlockState(pos).getValue(org.betterx.betterend.blocks.SilkMothHiveBlock.FULLNESS) == 0
+                        && shears.getDamageValue() == 1,
+                "One harvest must empty the hive and use one point of shears durability");
+        helper.succeed();
+    }
+
+    public static void endSlimeChildrenKeepTheParentVariant(GameTestHelper helper) {
+        var type = org.betterx.betterend.registry.EndEntities.END_SLIME.type();
+        var spawn = new BlockPos(1, 1, 1);
+        var parent = helper.spawn(type, spawn);
+        parent.setNoAi(true);
+        parent.setSlimeType(3);
+        parent.setSize(4, true);
+        helper.hurt(parent, helper.getLevel().damageSources().genericKill(), 1000);
+        helper.succeedWhen(() -> {
+            var area = new net.minecraft.world.phys.AABB(helper.absolutePos(spawn)).inflate(3);
+            var children = helper.getLevel().getEntitiesOfClass(org.betterx.betterend.entity.EndSlimeEntity.class,
+                    area, slime -> slime != parent);
+            helper.assertTrue(children.size() >= 2 && children.size() <= 4,
+                    "Expected two to four End Slime children, got " + children.size());
+            helper.assertTrue(children.stream().allMatch(slime -> slime.getSlimeType() == 3 && slime.getSize() == 2),
+                    "End Slime children must retain the parent variant and half its size");
+        });
+    }
+
+    public static void dimensionUsesMultipleModBiomes(GameTestHelper helper) {
+        var level = helper.getLevel().getServer().getLevel(net.minecraft.world.level.Level.END);
+        helper.assertTrue(level != null, "Missing End dimension");
+        var source = level.getChunkSource().getGenerator().getBiomeSource();
+        var sampler = level.getChunkSource().randomState().sampler();
+        var observed = new java.util.TreeSet<Identifier>();
+        for (int quartX = -512; quartX <= 512; quartX += 32) {
+            for (int quartZ = -512; quartZ <= 512; quartZ += 32) {
+                source.getNoiseBiome(quartX, 24, quartZ, sampler).unwrapKey().map(net.minecraft.resources.ResourceKey::identifier)
+                        .filter(id -> id.getNamespace().equals("betterend")).ifPresent(observed::add);
+            }
+        }
+        helper.assertTrue(observed.size() >= 3, "Expected distinct BetterEnd biomes from the active generator, got " + observed);
+        org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("Active End biome resolver selected {} mod biomes", observed.size());
+        helper.succeed();
+    }
+
+    public static void packagedRecipesAndLootTablesLoad(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var recipes = net.minecraft.resources.FileToIdConverter.json("recipe");
+        var recipeIds = recipes.listMatchingResources(server.getResourceManager()).keySet().stream()
+                .filter(id -> id.getNamespace().equals("betterend"))
+                .map(recipes::fileToId)
+                .sorted()
+                .toList();
+        var lootTables = net.minecraft.resources.FileToIdConverter.registry(net.minecraft.core.registries.Registries.LOOT_TABLE);
+        var lootIds = lootTables.listMatchingResources(server.getResourceManager()).keySet().stream()
+                .filter(id -> id.getNamespace().equals("betterend"))
+                .map(lootTables::fileToId)
+                .sorted()
+                .toList();
+        if (recipeIds.isEmpty() || lootIds.isEmpty()) {
+            throw new AssertionError("Expected the mod's recipes and loot tables in the active data packs");
+        }
+        var loadedLoot = server.reloadableRegistries().lookup().lookupOrThrow(net.minecraft.core.registries.Registries.LOOT_TABLE);
+        var missingRecipes = recipeIds.stream().filter(id -> server.getRecipeManager().byKey(
+                net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, id)).isEmpty()).toList();
+        var missingLoot = lootIds.stream().filter(id -> loadedLoot.get(
+                net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, id)).isEmpty()).toList();
+        if (!missingRecipes.isEmpty() || !missingLoot.isEmpty()) {
+            throw new AssertionError("Packaged data failed to load. Recipes: " + missingRecipes + ", loot tables: " + missingLoot);
+        }
+        org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("Loaded all {} mod recipes and {} loot tables", recipeIds.size(), lootIds.size());
+        helper.succeed();
     }
 }
