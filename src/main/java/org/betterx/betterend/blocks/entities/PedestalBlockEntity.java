@@ -102,9 +102,7 @@ public class PedestalBlockEntity extends BlockEntity implements Container {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.loadAdditional(tag, provider);
-        activeItem = tag.contains("active_item")
-                ? ItemStack.parse(provider, tag.getCompound("active_item")).orElse(ItemStack.EMPTY)
-                : ItemStack.EMPTY;
+        activeItem = ItemStack.parseOptional(provider, tag.getCompound("active_item"));
     }
 
     @Override
@@ -122,7 +120,12 @@ public class PedestalBlockEntity extends BlockEntity implements Container {
 
     @Override
     public @NotNull CompoundTag getUpdateTag(HolderLookup.Provider provider) {
-        return this.saveWithoutMetadata(provider);
+        CompoundTag tag = this.saveWithoutMetadata(provider);
+        // NeoForge ignores a block entity packet whose outer tag is empty.
+        if (activeItem.isEmpty()) {
+            tag.put("active_item", activeItem.saveOptional(provider));
+        }
+        return tag;
     }
 
     public void setClientItem(ItemStack stack) {

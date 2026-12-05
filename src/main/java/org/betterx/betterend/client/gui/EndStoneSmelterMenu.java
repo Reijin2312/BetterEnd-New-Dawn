@@ -133,8 +133,11 @@ public class EndStoneSmelterMenu extends RecipeBookMenu<AlloyingRecipeInput, All
     }
 
     protected boolean isSmeltable(ItemStack itemStack) {
-        return world.getRecipeManager().getRecipeFor(RecipeType.BLASTING, new SingleRecipeInput(itemStack), world).isPresent()
-                || world.getRecipeManager().getRecipeFor(AlloyingRecipe.TYPE, new AlloyingRecipeInput(itemStack), world).isPresent();
+        var recipes = world.getRecipeManager();
+        return recipes.getRecipeFor(RecipeType.BLASTING, new SingleRecipeInput(itemStack), world).isPresent()
+                || recipes.getAllRecipesFor(AlloyingRecipe.TYPE).stream()
+                          .flatMap(holder -> holder.value().getIngredients().stream())
+                          .anyMatch(ingredient -> ingredient.test(itemStack));
     }
 
     public boolean isFuel(ItemStack itemStack) {
