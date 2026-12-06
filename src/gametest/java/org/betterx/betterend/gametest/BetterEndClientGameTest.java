@@ -1,5 +1,7 @@
 package org.betterx.betterend.gametest;
 
+import net.minecraft.world.item.CreativeModeTabs;
+import org.betterx.bclib.config.Configs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -52,6 +54,7 @@ public final class BetterEndClientGameTest {
             checkEntityRenderers(test);
             checkElytraFlight(test, server);
             BetterEndWorkshopClientTest.run(test, server, WORKBENCH);
+            checkWoodenContentTabs(test);
             checkWoodenChest(test, server);
             checkPortal(test, server);
         }
@@ -84,6 +87,21 @@ public final class BetterEndClientGameTest {
                 .contains(stack -> ClientScenario.itemId(stack).equals(next)), 100);
         test.runOnClient(client -> client.gui.screen().onClose());
         test.waitFor(client -> client.gui.screen() == null);
+    }
+
+    private static void checkWoodenContentTabs(ClientTestContext test) {
+        test.runOnClient(client -> {
+            CreativeModeTabs.tryRebuildTabContents(client.player.connection.enabledFeatures(), false,
+                    client.player.connection.registryAccess());
+            var visible = CreativeModeTabs.allTabs().stream().flatMap(tab -> tab.getDisplayItems().stream())
+                    .map(ClientScenario::itemId).collect(java.util.stream.Collectors.toSet());
+            var config = Configs.MAIN_CONFIG;
+            if (visible.contains("betterend:dragon_tree_chair") != config.woodenFurniture()
+                    || visible.contains("betterend:dragon_tree_chest") != config.woodenUtilityBlocks()
+                    || !visible.contains("betterend:dragon_tree_planks")) {
+                throw new AssertionError("Creative tabs did not respect the wooden content settings");
+            }
+        });
     }
 
     private static void checkWoodenChest(ClientTestContext test, TestServerContext server) {
