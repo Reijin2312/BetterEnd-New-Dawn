@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterend:thallasium_knife",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_knife",
+      "required": false
+    },
+    {
+      "id": "betterend:aeternium_knife",
+      "required": false
+    }
+  ]
+}
