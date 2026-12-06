@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:stick"
+  },
+  "base": {
+    "item": "betterend:thallasium_spear_tip"
+  },
+  "result": {
+    "id": "betterend:thallasium_spear"
+  },
+  "template": {
+    "item": "betterend:handle_attachment_smithing_template"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "vanillabackport"
+      ]
+    }
+  ]
+}
