@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "betterend:block/umbrella_tree_cabinet_front",
+    "side": "betterend:block/umbrella_tree_planks",
+    "top": "betterend:block/umbrella_tree_planks"
+  }
+}
