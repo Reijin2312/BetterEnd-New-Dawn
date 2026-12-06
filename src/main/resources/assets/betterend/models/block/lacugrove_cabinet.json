@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "betterend:block/lacugrove_cabinet_front",
+    "side": "betterend:block/lacugrove_planks",
+    "top": "betterend:block/lacugrove_planks"
+  }
+}
