@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterend:dragon_tree_cabinet",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_cabinet",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_cabinet",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_cabinet",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_cabinet",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_cabinet",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_cabinet",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_cabinet",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_cabinet",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_cabinet",
+      "required": false
+    }
+  ]
+}

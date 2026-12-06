@@ -1,6 +1,7 @@
 package org.betterx.betterend.registry;
 import java.util.List;
 
+import org.betterx.betterend.integration.FarmersDelightCompat;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
@@ -343,6 +344,10 @@ public class EndBlocks {
     private static void registerBlocks() {
         if (blocksRegistered) return;
         blocksRegistered = true;
+
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
+            FarmersDelightCompat.registerCabinets();
+        }
         ENDSTONE_DUST = registerBlock(EndBlocks.prepareBlockPath("endstone_dust"), new EndstoneDustBlock());
         END_MYCELIUM = registerBlock(EndBlocks.prepareBlockPath("end_mycelium"), new EndTerrainBlock(MapColor.COLOR_LIGHT_BLUE) );
         END_MOSS = registerBlock(EndBlocks.prepareBlockPath("end_moss"), new EndTerrainBlock(MapColor.COLOR_CYAN), BCLBlockTags.BONEMEAL_SOURCE_END_STONE, BlockTags.NYLIUM );
