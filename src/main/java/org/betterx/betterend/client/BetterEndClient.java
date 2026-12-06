@@ -21,6 +21,7 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 public class BetterEndClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        BackportSpearModels.register();
         EndBlockEntityRenders.register();
         EndScreens.register();
         EndParticleProviders.register();
