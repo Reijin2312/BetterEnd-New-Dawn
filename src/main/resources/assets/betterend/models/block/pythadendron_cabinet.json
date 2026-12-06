@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "betterend:block/pythadendron_cabinet_front",
+    "side": "betterend:block/pythadendron_planks",
+    "top": "betterend:block/pythadendron_planks"
+  }
+}

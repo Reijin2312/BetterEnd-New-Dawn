@@ -55,6 +55,14 @@ loom {
 
             runDir "build/datagen"
         }
+        clientGametest {
+            inherit client
+            name "Client GameTest"
+            runDir "build/client-gametest"
+            vmArg "-Dfabric.client.gametest"
+            vmArg "-Dfabric.client.gametest.modid=betterend_testmod"
+            source sourceSets.testmod
+        }
         gametest {
             server()
             name "GameTest"
@@ -127,6 +135,7 @@ subprojects { subproject ->
 }
 
 dependencies {
+    compileOnly("maven.modrinth:7vxePowz:dRScyUeE") { transitive = false }
     //to change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -192,7 +201,9 @@ processResources {
     println "Version: ${project.version}"
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand([version: project.version]) { details ->
+            details.escapeBackslash.set(true)
+        }
     }
 }
 
