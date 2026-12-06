@@ -6,6 +6,7 @@ import org.betterx.betterend.registry.EndItems;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -95,6 +96,15 @@ public class EndFishEntity extends AbstractSchoolingFish {
             tag.putInt("variant", entityData.get(VARIANT));
             tag.putInt("scale", entityData.get(SCALE));
         });
+    }
+
+    @Override
+    public void loadFromBucketTag(CompoundTag tag) {
+        super.loadFromBucketTag(tag);
+        tag.getInt("variant").filter(variant -> variant >= 0 && variant < VARIANTS)
+                .ifPresent(variant -> entityData.set(VARIANT, variant));
+        tag.getInt("scale").filter(scale -> scale >= 0 && scale < 16)
+                .ifPresent(scale -> entityData.set(SCALE, scale));
     }
 
     @Override

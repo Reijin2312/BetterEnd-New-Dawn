@@ -31,6 +31,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -81,14 +82,17 @@ public class RespawnObeliskBlock extends BaseBlock.Stone implements CustomColorP
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
-        for (int i = 0; i < 3; i++) {
-            if (!world.getBlockState(pos.above(i)).canBeReplaced()) {
-                return false;
+    @Nullable
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockPos pos = context.getClickedPos();
+        Level world = context.getLevel();
+        for (int i = 1; i <= 2; i++) {
+            BlockPos part = pos.above(i);
+            if (world.isOutsideBuildHeight(part) || !world.getBlockState(part).canBeReplaced()) {
+                return null;
             }
         }
-        return true;
+        return defaultBlockState().setValue(SHAPE, TripleShape.BOTTOM);
     }
 
     @Override
@@ -99,10 +103,13 @@ public class RespawnObeliskBlock extends BaseBlock.Stone implements CustomColorP
             @Nullable LivingEntity placer,
             ItemStack itemStack
     ) {
-        state = this.defaultBlockState();
-        BlocksHelper.setWithUpdate(world, pos, state.setValue(SHAPE, TripleShape.BOTTOM));
-        BlocksHelper.setWithUpdate(world, pos.above(), state.setValue(SHAPE, TripleShape.MIDDLE));
-        BlocksHelper.setWithUpdate(world, pos.above(2), state.setValue(SHAPE, TripleShape.TOP));
+        // Install both upper parts before any neighboring block can validate the column.
+        int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+        world.setBlock(pos.above(), state.setValue(SHAPE, TripleShape.MIDDLE), flags);
+        world.setBlock(pos.above(2), state.setValue(SHAPE, TripleShape.TOP), flags);
+        for (int i = 0; i <= 2; i++) {
+            world.updateNeighborsAt(pos.above(i), this);
+        }
     }
 
     @Override
@@ -118,25 +125,23 @@ public class RespawnObeliskBlock extends BaseBlock.Stone implements CustomColorP
             RandomSource random
     ) {
         TripleShape shape = state.getValue(SHAPE);
-        if (shape == TripleShape.BOTTOM) {
-            if (world.getBlockState(pos.above()).is(this)) {
-                return state;
-            } else {
-                return Blocks.AIR.defaultBlockState();
-            }
-        } else if (shape == TripleShape.MIDDLE) {
-            if (world.getBlockState(pos.above()).is(this) && world.getBlockState(pos.below()).is(this)) {
-                return state;
-            } else {
-                return Blocks.AIR.defaultBlockState();
-            }
-        } else {
-            if (world.getBlockState(pos.below()).is(this)) {
-                return state;
-            } else {
-                return Blocks.AIR.defaultBlockState();
-            }
+        TripleShape expected = switch (facing) {
+            case UP -> switch (shape) {
+                case BOTTOM -> TripleShape.MIDDLE;
+                case MIDDLE -> TripleShape.TOP;
+                case TOP -> null;
+            };
+            case DOWN -> switch (shape) {
+                case TOP -> TripleShape.MIDDLE;
+                case MIDDLE -> TripleShape.BOTTOM;
+                case BOTTOM -> null;
+            };
+            default -> null;
+        };
+        if (expected != null && (!neighborState.is(this) || neighborState.getValue(SHAPE) != expected)) {
+            return Blocks.AIR.defaultBlockState();
         }
+        return super.updateShape(state, world, scheduledTickAccess, pos, facing, neighborPos, neighborState, random);
     }
 
     @Override
