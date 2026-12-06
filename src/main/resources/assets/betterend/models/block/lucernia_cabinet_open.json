@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "betterend:block/lucernia_cabinet_front_open",
+    "side": "betterend:block/lucernia_planks",
+    "top": "betterend:block/lucernia_planks"
+  }
+}
