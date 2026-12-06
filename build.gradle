@@ -122,6 +122,7 @@ neoForge {
 }
 
 repositories {
+    maven { url 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
     mavenCentral()
     maven { url 'https://maven.neoforged.net/releases' }
     maven { url "https://maven.dblsaiko.net/" }
@@ -138,6 +139,7 @@ repositories {
 }
 
 dependencies {
+    compileOnly "curse.maven:farmers-delight-neoforged-1782500:9526856@jar"
     // MixinExtras
     compileOnly "io.github.llamalad7:mixinextras-neoforge:0.5.0"
     annotationProcessor "org.spongepowered:mixin:0.8.7:processor"
