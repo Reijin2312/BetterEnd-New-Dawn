@@ -1,5 +1,10 @@
 package org.betterx.betterend.gametest;
 
+import net.neoforged.fml.ModList;
+import net.minecraft.tags.TagKey;
+import org.betterx.bclib.config.Configs;
+import org.betterx.bclib.config.WoodenContent;
+import net.minecraft.world.item.BlockItem;
 import org.betterx.betterend.blocks.HydrothermalVentBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.TagValueInput;
@@ -29,6 +34,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
@@ -81,6 +87,8 @@ public final class BetterEndGameTests {
         register(event, environment, "menger_sponge_has_real_block_properties", BetterEndGameTests::mengerSpongeHasRealBlockProperties);
         register(event, environment, "armor_keeps_configured_durability", BetterEndGameTests::armorKeepsConfiguredDurability);
         register(event, environment, "compatibility_tags_contain_all_biomes_and_furnaces", BetterEndGameTests::compatibilityTagsContainAllBiomesAndFurnaces);
+        register(event, environment, "farmers_delight_cabinets_and_knives_load_in_game", BetterEndGameTests::farmersDelightCabinetsAndKnivesLoadInGame);
+        register(event, environment, "wooden_content_configuration_applies_to_loaded_recipes", BetterEndGameTests::woodenContentConfigurationAppliesToLoadedRecipes);
         register(event, environment, "wooden_chests_transfer_items_through_hoppers", BetterEndGameTests::woodenChestsTransferItemsThroughHoppers);
         register(event, environment, "standard_recipes_match_and_produce_output", BetterEndContentGameTests::everyEnabledStandardRecipeMatchesAndProducesOutput);
         register(event, environment, "packaged_structure_templates_load", BetterEndContentGameTests::everyPackagedStructureTemplateLoads);
@@ -470,6 +478,61 @@ public final class BetterEndGameTests {
         return Identifier.fromNamespaceAndPath("betterend", path);
     }
 
+    public static void farmersDelightCabinetsAndKnivesLoadInGame(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var cabinetId = Identifier.tryParse("betterend:dragon_tree_cabinet");
+        var knifeId = Identifier.tryParse("betterend:thallasium_knife");
+        boolean installed = ModList.get().isLoaded("farmersdelight");
+        var cabinet = BuiltInRegistries.BLOCK.getOptional(cabinetId);
+        var knife = BuiltInRegistries.ITEM.getOptional(knifeId);
+        helper.assertTrue(cabinet.isPresent() == installed && knife.isPresent() == installed,
+                "Farmer's Delight entries must follow the installed mod");
+        for (var itemId : java.util.List.of(cabinetId, knifeId)) {
+            var recipeId = itemId.withPath("compat/farmersdelight/" + itemId.getPath());
+            helper.assertTrue(level.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, recipeId)).isPresent() == installed,
+                    "Wrong availability of " + recipeId);
+        }
+        if (installed) {
+            var pos = new BlockPos(1, 1, 1);
+            helper.setBlock(pos, cabinet.orElseThrow());
+            helper.assertTrue(level.getBlockState(helper.absolutePos(pos)).is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE),
+                    "The Farmer's Delight cabinet must be mineable with an axe");
+            var blockEntity = level.getBlockEntity(helper.absolutePos(pos));
+            helper.assertTrue(blockEntity instanceof Container && blockEntity.getType().isValid(level.getBlockState(helper.absolutePos(pos))),
+                    "The Farmer's Delight cabinet block entity must support the new block");
+            var storage = (Container) blockEntity;
+            storage.setItem(0, new ItemStack(net.minecraft.world.item.Items.STICK, 3));
+            helper.assertTrue(storage.getItem(0).getCount() == 3, "Cabinet must store its inventory");
+            var stack = new ItemStack(knife.orElseThrow());
+            var knives = TagKey.create(Registries.ITEM, Identifier.tryParse("c:tools/knife"));
+            helper.assertTrue(stack.is(knives) && stack.isDamageableItem(), "The knife must support durability and cutting recipes");
+            var ironKnife = BuiltInRegistries.ITEM.getOptional(Identifier.tryParse("farmersdelight:iron_knife")).orElseThrow();
+            var referenceWeapon = ironKnife.getDefaultInstance().get(DataComponents.WEAPON);
+            helper.assertTrue(referenceWeapon != null && referenceWeapon.equals(stack.get(DataComponents.WEAPON)),
+                    "The knife must take the same durability loss on attack as Farmer's Delight knives");
+        }
+        helper.succeed();
+    }
+
+    public static void woodenContentConfigurationAppliesToLoadedRecipes(GameTestHelper helper) {
+        var config = Configs.MAIN_CONFIG;
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        var checks = java.util.Map.of(
+                "dragon_tree_chair", config.woodenFurniture(),
+                "dragon_tree_chest", config.woodenUtilityBlocks(),
+                "dragon_tree_planks", true
+        );
+        checks.forEach((name, enabled) -> {
+            var id = Identifier.tryParse("betterend:" + name);
+            var item = BuiltInRegistries.ITEM.getOptional(id).orElseThrow();
+            helper.assertTrue(item instanceof BlockItem, "Saved block item was unregistered: " + id);
+            helper.assertTrue(WoodenContent.visibleInCreative(item) == enabled, "Wrong creative visibility: " + id);
+            helper.assertTrue(recipes.byKey(ResourceKey.create(Registries.RECIPE, id)).isPresent() == enabled,
+                    "Wrong availability in the live recipe manager: " + id);
+        });
+        helper.succeed();
+    }
+
     public static void woodenChestsTransferItemsThroughHoppers(GameTestHelper helper) {
         var chest = BuiltInRegistries.BLOCK.stream()
                 .filter(block -> BuiltInRegistries.BLOCK.getKey(block).toString().equals("betterend:dragon_tree_chest"))
@@ -616,17 +679,25 @@ public final class BetterEndGameTests {
     }
 
     public static void packagedRecipesAndLootTablesLoad(GameTestHelper helper) {
+        if (org.betterx.bclib.BCLib.isDevEnvironment()) {
+            helper.assertTrue(BuiltInRegistries.ITEM.getOptional(id("debug/village_loot")).orElse(null)
+                            instanceof org.betterx.bclib.items.DebugDataItem,
+                    "Debug loot item must be registered before the item registry freezes");
+        }
         var server = helper.getLevel().getServer();
         var recipes = net.minecraft.resources.FileToIdConverter.json("recipe");
         var recipeIds = recipes.listMatchingResources(server.getResourceManager()).keySet().stream()
                 .filter(id -> id.getNamespace().equals("betterend"))
                 .map(recipes::fileToId)
+                .filter(id -> ModList.get().isLoaded("farmersdelight") || !id.getPath().startsWith("compat/farmersdelight/"))
+                .filter(WoodenContent::generatedRecipeEnabled)
                 .sorted()
                 .toList();
         var lootTables = net.minecraft.resources.FileToIdConverter.registry(net.minecraft.core.registries.Registries.LOOT_TABLE);
         var lootIds = lootTables.listMatchingResources(server.getResourceManager()).keySet().stream()
                 .filter(id -> id.getNamespace().equals("betterend"))
                 .map(lootTables::fileToId)
+                .filter(id -> ModList.get().isLoaded("farmersdelight") || !id.getPath().endsWith("_cabinet"))
                 .sorted()
                 .toList();
         if (recipeIds.isEmpty() || lootIds.isEmpty()) {
