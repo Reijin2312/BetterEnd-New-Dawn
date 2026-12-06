@@ -5,8 +5,14 @@
   "name": "BetterEnd regression tests",
   "environment": "*",
   "entrypoints": {
+    "fabric-client-gametest": [
+      "org.betterx.betterend.gametest.BetterEndClientGameTest",
+      "org.betterx.betterend.gametest.BetterEndModelsClientTest"
+    ],
     "fabric-gametest": [
-      "org.betterx.betterend.gametest.BetterEndGameTests"
+      "org.betterx.betterend.gametest.BetterEndGameTests",
+      "org.betterx.betterend.gametest.BetterEndSurvivalGameTests",
+      "org.betterx.betterend.gametest.BetterEndContentGameTests"
     ]
   },
   "depends": {
