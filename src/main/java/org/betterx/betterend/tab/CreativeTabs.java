@@ -1,5 +1,7 @@
 package org.betterx.betterend.tab;
 
+import org.betterx.bclib.config.WoodenContent;
+import net.minecraft.world.item.BlockItem;
 import org.betterx.bclib.behaviours.interfaces.BehaviourPlantLike;
 import org.betterx.betterend.BetterEnd;
 import org.betterx.betterend.registry.EndBlocks;
@@ -27,6 +29,7 @@ public class CreativeTabs {
                 .setIcon(EndBlocks.TENANEA_FLOWERS)
                 .buildAndAdd()
                 .createBlockOnlyTab(EndBlocks.END_MYCELIUM)
+                .setPredicate(item -> item instanceof BlockItem && WoodenContent.visibleInCreative(item))
                 .setIcon(EndBlocks.END_MYCELIUM)
                 .buildAndAdd()
                 .createItemOnlyTab(EndItems.ETERNAL_CRYSTAL)
