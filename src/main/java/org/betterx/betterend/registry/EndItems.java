@@ -412,15 +412,16 @@ public class EndItems {
     public static ItemRegistry getItemRegistry() {
         if (ITEMS_REGISTRY == null) {
             ITEMS_REGISTRY = ItemRegistry.forMod(BetterEnd.C);
+            if (BCLib.isDevEnvironment()) {
+                ITEMS_REGISTRY.setInitializer(DebugHelpers::generateDebugItems);
+            }
         }
         return ITEMS_REGISTRY;
     }
 
     @ApiStatus.Internal
     public static void ensureStaticallyLoaded() {
-        if (BCLib.isDevEnvironment()) {
-            DebugHelpers.generateDebugItems();
-        }
+        getItemRegistry();
     }
 
     public static Item.Properties defaultSettings() {
