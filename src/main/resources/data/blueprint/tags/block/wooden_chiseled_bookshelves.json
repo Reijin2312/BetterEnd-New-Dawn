@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterend:dragon_tree_chiseled_bookshelf",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_chiseled_bookshelf",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_chiseled_bookshelf",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_chiseled_bookshelf",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_chiseled_bookshelf",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_chiseled_bookshelf",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_chiseled_bookshelf",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_chiseled_bookshelf",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_chiseled_bookshelf",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_chiseled_bookshelf",
+      "required": false
+    }
+  ]
+}

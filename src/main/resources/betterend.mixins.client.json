@@ -4,6 +4,7 @@
   "package": "org.betterx.betterend.mixin.client",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "BackportSpearItemRendererMixin",
     "AbstractSoundInstanceAccessor",
     "ArmorStandRendererMixin",
     "BiomeColorsMixin",

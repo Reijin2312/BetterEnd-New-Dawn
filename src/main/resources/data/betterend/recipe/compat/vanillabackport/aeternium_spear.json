@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "betterend:leather_wrapped_stick"
+  },
+  "base": {
+    "item": "betterend:aeternium_spear_tip"
+  },
+  "result": {
+    "id": "betterend:aeternium_spear"
+  },
+  "template": {
+    "item": "betterend:leather_handle_attachment_smithing_template"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vanillabackport"
+    }
+  ]
+}

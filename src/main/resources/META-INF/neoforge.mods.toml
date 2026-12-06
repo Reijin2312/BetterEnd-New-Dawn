@@ -63,3 +63,10 @@ curseforge="https://www.curseforge.com/minecraft/mc-mods/betterend"
 [modproperties.${mod_id}.modupdater]
 strategy="curseforge"
 projectID=413596
+
+[[dependencies.${mod_id}]]
+modId="vanillabackport"
+type="optional"
+versionRange="[1.2.2,)"
+ordering="NONE"
+side="BOTH"

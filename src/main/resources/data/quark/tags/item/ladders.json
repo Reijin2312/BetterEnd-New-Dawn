@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterend:dragon_tree_ladder",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_ladder",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_ladder",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_ladder",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_ladder",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_ladder",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_ladder",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_ladder",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_ladder",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_ladder",
+      "required": false
+    }
+  ]
+}

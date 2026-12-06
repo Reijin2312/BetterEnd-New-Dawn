@@ -52,6 +52,9 @@ public class BetterEnd {
 
     public BetterEnd(IEventBus modBus) {
         C.registerDatapackListener(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) {
+            modBus.addListener(org.betterx.betterend.integration.FarmersDelightCompat::addCabinetsToBlockEntityType);
+        }
         modBus.addListener(EndSounds::register);
         modBus.addListener(RegisterEvent.class, EndEntities::onRegister);
         modBus.addListener(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent.class, EndEntities::onRegisterAttributes);

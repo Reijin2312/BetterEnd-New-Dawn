@@ -1,0 +1,15 @@
+{
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "betterend:end_lotus_planks"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "result": {
+    "id": "betterend:end_lotus_ladder"
+  }
+}
