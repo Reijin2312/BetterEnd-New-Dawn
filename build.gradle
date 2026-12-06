@@ -1,3 +1,9 @@
+import net.fabricmc.loom.LoomGradleExtension
+import net.fabricmc.loom.api.mappings.layered.MappingsNamespace
+import net.fabricmc.tinyremapper.OutputConsumerPath
+import net.fabricmc.tinyremapper.TinyRemapper
+import net.fabricmc.tinyremapper.TinyUtils
+
 plugins {
     id 'fabric-loom' version "${loom_version}"
     id 'maven-publish'
@@ -129,7 +135,43 @@ subprojects { subproject ->
     }
 }
 
+// Remap newer intermediary JARs for javac. Use the original JARs at runtime.
+def resolvedCompatJars = configurations.create('compatCompileJars') {
+    canBeConsumed = false
+    transitive = false
+}
+def remappedApi = layout.buildDirectory.file('compat/named-optional-api.jar')
+def compatMappings = providers.provider { LoomGradleExtension.get(project).mappingConfiguration.tinyMappings.toFile() }
+def compatMinecraft = providers.provider { LoomGradleExtension.get(project).getMinecraftJars(MappingsNamespace.INTERMEDIARY) }
+
+def remapCompatApi = tasks.register('remapCompatApi') {
+    inputs.files(resolvedCompatJars).withPropertyName('intermediaryMods')
+    inputs.file(compatMappings).withPropertyName('mappings')
+    inputs.files(compatMinecraft).withPropertyName('intermediaryMinecraft')
+    outputs.file(remappedApi)
+    doLast {
+        def output = remappedApi.get().asFile
+        output.parentFile.mkdirs()
+        if (output.exists() && !output.delete()) throw new GradleException("Cannot replace ${output}")
+        def remapper = TinyRemapper.newRemapper()
+                .withMappings(TinyUtils.createTinyMappingProvider(compatMappings.get().toPath(), 'intermediary', 'named'))
+                .build()
+        try (def sink = new OutputConsumerPath.Builder(output.toPath()).build()) {
+            remapper.readClassPath(compatMinecraft.get() as java.nio.file.Path[])
+            remapper.readInputs(resolvedCompatJars.files.collect { it.toPath() } as java.nio.file.Path[])
+            remapper.apply(sink)
+        } finally {
+            remapper.finish()
+        }
+    }
+}
+
+dependencies.add('compileOnly', files(remappedApi).builtBy(remapCompatApi))
+
 dependencies {
+    compatCompileJars("maven.modrinth:7vxePowz:wbVXT4Ua")
+    compatCompileJars("maven.modrinth:6xwxDTgf:pdLJZwZ1")
+
     //to change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()
@@ -219,7 +261,9 @@ processResources {
     println "Version: ${project.version}"
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand([version: project.version]) { details ->
+            details.escapeBackslash.set(true)
+        }
     }
 }
 

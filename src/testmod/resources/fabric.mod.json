@@ -6,7 +6,9 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "org.betterx.betterend.gametest.BetterEndGameTests"
+      "org.betterx.betterend.gametest.BetterEndGameTests",
+      "org.betterx.betterend.gametest.BetterEndSurvivalGameTests",
+      "org.betterx.betterend.gametest.BetterEndContentGameTests"
     ]
   },
   "depends": {
