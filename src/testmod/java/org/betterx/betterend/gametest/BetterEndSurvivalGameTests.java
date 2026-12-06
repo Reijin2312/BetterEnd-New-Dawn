@@ -1,0 +1,129 @@
+package org.betterx.betterend.gametest;
+
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.BoneMealItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.phys.AABB;
+import org.betterx.bclib.blocks.BaseCropBlock;
+import org.betterx.betterend.blocks.SilkMothHiveBlock;
+import org.betterx.betterend.blocks.UmbrellaTreeClusterBlock;
+import org.betterx.betterend.registry.EndBlocks;
+import org.betterx.betterend.registry.EndEntities;
+import org.betterx.betterend.registry.EndItems;
+
+import java.util.List;
+
+public final class BetterEndSurvivalGameTests {
+    private static final BlockPos POS = new BlockPos(1, 1, 1);
+
+    @GameTest
+    public void boneMealGrowsShadowBerriesToHarvest(GameTestHelper helper) {
+        helper.setBlock(POS.below(), EndBlocks.SHADOW_GRASS);
+        helper.setBlock(POS, EndBlocks.SHADOW_BERRY);
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(POS);
+        var boneMeal = new ItemStack(Items.BONE_MEAL, 4);
+        for (int age = 1; age <= 3; age++) {
+            helper.assertTrue(BoneMealItem.growCrop(boneMeal, level, pos), "Bone meal rejected an immature Shadow Berry");
+            helper.assertTrue(level.getBlockState(pos).getValue(BaseCropBlock.AGE) == age,
+                    "Shadow Berry should reach growth stage " + age);
+        }
+        helper.assertTrue(!BoneMealItem.growCrop(boneMeal, level, pos) && boneMeal.getCount() == 1,
+                "A mature crop must not consume any more bone meal");
+        var drops = Block.getDrops(level.getBlockState(pos), level, pos, null, null, ItemStack.EMPTY);
+        helper.assertTrue(drops.stream().anyMatch(stack -> stack.is(EndItems.SHADOW_BERRY_RAW)),
+                "Harvesting mature Shadow Berries must yield berries");
+        helper.succeed();
+    }
+
+    @GameTest
+    public void bottleCollectsJuiceAndPreservesNaturalCluster(GameTestHelper helper) {
+        helper.setBlock(POS, EndBlocks.UMBRELLA_TREE_CLUSTER.defaultBlockState()
+                .setValue(UmbrellaTreeClusterBlock.NATURAL, true));
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE, 2));
+        helper.useBlock(POS, player);
+        helper.useBlock(POS, player);
+        var state = helper.getBlockState(POS);
+        helper.assertTrue(state.is(EndBlocks.UMBRELLA_TREE_CLUSTER_EMPTY)
+                        && state.getValue(UmbrellaTreeClusterBlock.NATURAL),
+                "Bottling must empty the cluster and preserve its natural regrowth flag");
+        helper.assertTrue(player.getMainHandItem().getCount() == 1
+                        && player.getInventory().contains(new ItemStack(EndItems.UMBRELLA_CLUSTER_JUICE)),
+                "Only the full cluster should exchange a glass bottle for juice");
+        helper.succeed();
+    }
+
+    @GameTest
+    public void silkMothsExitOnlyThroughAnOpenHiveEntrance(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(POS);
+        var exit = POS.east();
+        var state = EndBlocks.SILK_MOTH_HIVE.defaultBlockState().setValue(SilkMothHiveBlock.FACING, Direction.EAST);
+        helper.setBlock(POS, state);
+        helper.setBlock(exit, Blocks.STONE);
+        state.randomTick(level, pos, level.getRandom());
+        var bounds = new AABB(pos).inflate(3);
+        var mothType = EndEntities.SILK_MOTH.type();
+        helper.assertTrue(level.getEntities(mothType, bounds, entity -> true).isEmpty(),
+                "The hive must not spawn a moth into a blocked exit");
+        helper.setBlock(exit, Blocks.AIR);
+        state.randomTick(level, pos, level.getRandom());
+        var moths = level.getEntities(mothType, bounds, entity -> true);
+        helper.assertTrue(moths.size() == 1 && moths.getFirst().blockPosition().equals(helper.absolutePos(exit)),
+                "Opening the hive must allow exactly one moth out through its front");
+        helper.succeed();
+    }
+
+    @GameTest(maxTicks = 155)
+    public void crystaliteArmorGrantsIndividualAndFullSetEffects(GameTestHelper helper) {
+        var wearer = helper.spawnWithNoFreeWill(EndEntities.SILK_MOTH.type(), POS);
+        wearer.setItemSlot(EquipmentSlot.CHEST, new ItemStack(EndItems.CRYSTALITE_CHESTPLATE));
+        wearer.setItemSlot(EquipmentSlot.LEGS, new ItemStack(EndItems.CRYSTALITE_LEGGINGS));
+        wearer.setItemSlot(EquipmentSlot.FEET, new ItemStack(EndItems.CRYSTALITE_BOOTS));
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(wearer.hasEffect(MobEffects.HASTE) && wearer.hasEffect(MobEffects.SPEED),
+                        "Chestplate and boots must grant Haste and Speed"))
+                .thenExecute(() -> {
+                    helper.assertTrue(!wearer.hasEffect(MobEffects.REGENERATION), "Partial Crystalite set granted Regeneration");
+                    wearer.setItemSlot(EquipmentSlot.HEAD, new ItemStack(EndItems.CRYSTALITE_HELMET));
+                })
+                .thenWaitUntil(() -> helper.assertTrue(wearer.hasEffect(MobEffects.REGENERATION),
+                        "Full Crystalite set must grant Regeneration"))
+                .thenSucceed();
+    }
+
+    @GameTest
+    public void crashedShipTemplateSuppliesLootForNormalAndTrappedChests(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var template = level.getStructureTemplateManager().get(Identifier.fromNamespaceAndPath("betterend", "crashed_ship"))
+                .orElseThrow(() -> new AssertionError("Crashed Ship template did not load"));
+        var lootTables = level.getServer().reloadableRegistries().lookup().lookupOrThrow(Registries.LOOT_TABLE);
+        var settings = new StructurePlaceSettings();
+        for (Block block : List.of(Blocks.CHEST, Blocks.TRAPPED_CHEST)) {
+            var chests = template.filterBlocks(BlockPos.ZERO, settings, block);
+            helper.assertTrue(!chests.isEmpty(), "Missing " + block + " in the Crashed Ship template");
+            for (var chest : chests) {
+                var data = chest.nbt();
+                Identifier id = data == null ? null : Identifier.tryParse(data.getStringOr("LootTable", ""));
+                helper.assertTrue(id != null && lootTables.get(ResourceKey.create(Registries.LOOT_TABLE, id)).isPresent(),
+                        "Crashed Ship " + block + " has no usable loot table");
+            }
+        }
+        helper.succeed();
+    }
+}
