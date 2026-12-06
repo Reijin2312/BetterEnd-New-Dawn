@@ -1,0 +1,20 @@
+{
+  "type": "bclib:smithing",
+  "allowedTools": "betterend:anvil_tool/diamond",
+  "anvilLevel": 5,
+  "damage": 6,
+  "input": {
+    "item": "betterend:aeternium_ingot"
+  },
+  "result": {
+    "item": "betterend:aeternium_spear_tip"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "vanillabackport"
+      ]
+    }
+  ]
+}

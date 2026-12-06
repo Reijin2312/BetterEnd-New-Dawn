@@ -100,6 +100,23 @@ public class EndFishEntity extends AbstractSchoolingFish {
     }
 
     @Override
+    public void loadFromBucketTag(CompoundTag tag) {
+        super.loadFromBucketTag(tag);
+        if (tag.contains("variant")) {
+            int variant = tag.getInt("variant");
+            if (variant >= 0 && variant < VARIANTS) {
+                entityData.set(VARIANT, variant);
+            }
+        }
+        if (tag.contains("scale")) {
+            int scale = tag.getInt("scale");
+            if (scale >= 0 && scale < 16) {
+                entityData.set(SCALE, scale);
+            }
+        }
+    }
+
+    @Override
     public @NotNull ItemStack getBucketItemStack() {
         ItemStack bucket = EndItems.BUCKET_END_FISH.getDefaultInstance();
 //        CustomData.update(DataComponents.BUCKET_ENTITY_DATA, bucket, (tag) -> {

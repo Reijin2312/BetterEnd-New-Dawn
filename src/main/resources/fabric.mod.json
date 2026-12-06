@@ -55,11 +55,12 @@
             "1.21",
             "1.21.1"
         ],
-        "bclib": "21.0.x",
+        "bclib": "21.0.x >=21.0.25",
         "wover": "21.0.x",
         "wunderlib": "21.0.x"
     },
     "breaks": {
+        "vanillabackport": "<1.2.2",
         "bclib": "<21.0.13",
         "wover": "<21.0.13",
         "wunderlib": "<21.0.8"
