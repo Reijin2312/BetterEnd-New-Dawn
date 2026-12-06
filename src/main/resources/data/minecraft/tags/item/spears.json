@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterend:thallasium_spear",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_spear",
+      "required": false
+    },
+    {
+      "id": "betterend:aeternium_spear",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "betterend:dragon_tree_planks"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ],
+  "result": {
+    "id": "betterend:dragon_tree_ladder"
+  }
+}

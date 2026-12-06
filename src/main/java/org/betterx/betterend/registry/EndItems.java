@@ -1,5 +1,8 @@
 package org.betterx.betterend.registry;
 
+import org.betterx.betterend.integration.FarmersDelightCompat;
+import org.betterx.betterend.integration.VanillaBackportSpears;
+import net.neoforged.fml.ModList;
 import org.betterx.bclib.BCLib;
 import org.betterx.bclib.api.v2.ComposterAPI;
 import org.betterx.bclib.behaviours.BehaviourBuilders;
@@ -373,18 +376,31 @@ public class EndItems {
     public static ItemRegistry getItemRegistry() {
         if (ITEMS_REGISTRY == null) {
             ITEMS_REGISTRY = ItemRegistry.forMod(BetterEnd.C);
+            if (BCLib.isDevEnvironment()) {
+                ITEMS_REGISTRY.setInitializer(DebugHelpers::generateDebugItems);
+            }
         }
         return ITEMS_REGISTRY;
     }
 
     @ApiStatus.Internal
     public static void ensureStaticallyLoaded() {
-        if (BCLib.isDevEnvironment()) {
-            DebugHelpers.generateDebugItems();
-        }
+        getItemRegistry();
     }
 
     public static Item.Properties defaultSettings() {
         return new Item.Properties();
+    }
+
+    static {
+        if (ModList.get().isLoaded("vanillabackport")) {
+            VanillaBackportSpears.register();
+        }
+    }
+
+    static {
+        if (net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) {
+            FarmersDelightCompat.registerKnives();
+        }
     }
 }

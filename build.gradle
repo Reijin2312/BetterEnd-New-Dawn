@@ -116,6 +116,9 @@ repositories {
 }
 
 dependencies {
+    compileOnly "maven.modrinth:R2OftAxM:XTVZDOol@jar"
+    compileOnly "maven.modrinth:6xwxDTgf:mGS7BxD4@jar"
+
     // MixinExtras
     compileOnly "io.github.llamalad7:mixinextras-neoforge:0.5.0"
     annotationProcessor "org.spongepowered:mixin:0.8.7:processor"

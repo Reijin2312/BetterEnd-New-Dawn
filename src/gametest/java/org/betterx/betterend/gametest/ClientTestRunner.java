@@ -52,7 +52,11 @@ public final class ClientTestRunner {
         var logger = LoggerFactory.getLogger(ClientTestRunner.class);
         try {
             var test = new ClientTestContext(client);
-            new BetterEndClientGameTest().runTest(test);
+            if (Boolean.getBoolean("betterx.clientGameTest.integrationAssetsOnly")) {
+                new BetterEndModelsClientTest().runIntegrationTest(test);
+            } else {
+                new BetterEndClientGameTest().runTest(test);
+            }
             Files.writeString(Path.of(RESULT), "passed");
             logger.info("BETTERX CLIENT GAMETEST PASSED");
         } catch (Throwable failure) {
