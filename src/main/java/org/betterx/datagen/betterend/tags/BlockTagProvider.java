@@ -1,5 +1,6 @@
 package org.betterx.datagen.betterend.tags;
 
+import org.betterx.betterend.BetterEnd;
 import org.betterx.betterend.complexmaterials.MaterialManager;
 import org.betterx.betterend.registry.EndBlocks;
 import org.betterx.betterend.registry.EndTags;
@@ -7,6 +8,7 @@ import org.betterx.betterend.world.biome.EndBiome;
 import org.betterx.datagen.betterend.worldgen.EndBiomesProvider;
 import org.betterx.wover.core.api.ModCore;
 import org.betterx.wover.datagen.api.WoverTagProvider;
+import org.betterx.wover.tag.api.TagManager;
 import org.betterx.wover.tag.api.event.context.TagBootstrapContext;
 import org.betterx.wover.tag.api.predefined.CommonBlockTags;
 import org.betterx.wover.tag.api.predefined.MineableTags;
@@ -29,6 +31,8 @@ public class BlockTagProvider extends WoverTagProvider.ForBlocks {
 
     @Override
     public void prepareTags(TagBootstrapContext<Block> context) {
+        context.addOptional(BlockTags.MINEABLE_WITH_AXE,
+                TagManager.BLOCKS.makeTag(BetterEnd.C, "farmers_delight_cabinets"));
         context.add(MineableTags.HAMMER, BlockTags.MINEABLE_WITH_PICKAXE);
         context.add(CommonBlockTags.END_STONES, Blocks.END_STONE);
         context.add(EndTags.SURVIVES_ON_SHADOW_GRASS, EndBlocks.SHADOW_GRASS);

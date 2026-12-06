@@ -1,5 +1,6 @@
 {
   "values": [
+    {"id": "#betterend:farmers_delight_cabinets", "required": false},
     "betterend:amaranita_cap",
     "betterend:amaranita_hymenophore",
     "betterend:amaranita_hyphae",
