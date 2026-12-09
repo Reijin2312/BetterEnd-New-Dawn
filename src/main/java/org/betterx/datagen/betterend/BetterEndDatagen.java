@@ -55,6 +55,8 @@ public class BetterEndDatagen extends WoverDataGenEntryPoint {
         globalPack.addProvider(EndModelProvider::new);
         globalPack.addProvider(modCore -> (output, registries, existingFileHelper) ->
                 new EndAdvancementDataProvider(output, registries));
+        globalPack.addProvider(modCore -> (output, registries, existingFileHelper) ->
+                new EndDataMapProvider(output, registries));
 
         //Add providers for the byg integration
 //        addDatapack(BetterEnd.BYG_ADDITIONS_PACK)
