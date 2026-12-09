@@ -1,0 +1,337 @@
+{
+  "values": {
+    "betterend:aeridium": {
+      "chance": 0.1
+    },
+    "betterend:amaranita_cap": {
+      "chance": 0.1
+    },
+    "betterend:amaranita_fur": {
+      "chance": 0.1
+    },
+    "betterend:amaranita_hymenophore": {
+      "chance": 0.1
+    },
+    "betterend:amaranita_lantern": {
+      "chance": 0.65
+    },
+    "betterend:amber_grass": {
+      "chance": 0.1
+    },
+    "betterend:amber_root_raw": {
+      "chance": 0.29
+    },
+    "betterend:amber_root_seed": {
+      "chance": 0.1
+    },
+    "betterend:blooming_cooksonia": {
+      "chance": 0.1
+    },
+    "betterend:blossom_berry": {
+      "chance": 0.22
+    },
+    "betterend:blossom_berry_jelly": {
+      "chance": 1.0
+    },
+    "betterend:blossom_berry_seed": {
+      "chance": 0.1
+    },
+    "betterend:blue_vine_fur": {
+      "chance": 0.1
+    },
+    "betterend:blue_vine_lantern": {
+      "chance": 0.65
+    },
+    "betterend:blue_vine_seed": {
+      "chance": 0.1
+    },
+    "betterend:bolux_mushroom": {
+      "chance": 0.1
+    },
+    "betterend:bolux_mushroom_cooked": {
+      "chance": 0.65
+    },
+    "betterend:bubble_coral": {
+      "chance": 0.1
+    },
+    "betterend:bulb_moss": {
+      "chance": 0.1
+    },
+    "betterend:bulb_vine": {
+      "chance": 0.1
+    },
+    "betterend:bulb_vine_seed": {
+      "chance": 0.1
+    },
+    "betterend:bushy_grass": {
+      "chance": 0.1
+    },
+    "betterend:cave_bush": {
+      "chance": 0.3
+    },
+    "betterend:cave_grass": {
+      "chance": 0.1
+    },
+    "betterend:cave_pumpkin_pie": {
+      "chance": 0.43
+    },
+    "betterend:cave_pumpkin_seed": {
+      "chance": 0.1
+    },
+    "betterend:charnia_cyan": {
+      "chance": 0.1
+    },
+    "betterend:charnia_green": {
+      "chance": 0.1
+    },
+    "betterend:charnia_light_blue": {
+      "chance": 0.1
+    },
+    "betterend:charnia_orange": {
+      "chance": 0.1
+    },
+    "betterend:charnia_purple": {
+      "chance": 0.1
+    },
+    "betterend:charnia_red": {
+      "chance": 0.1
+    },
+    "betterend:chorus_grass": {
+      "chance": 0.1
+    },
+    "betterend:chorus_mushroom_cooked": {
+      "chance": 0.65
+    },
+    "betterend:chorus_mushroom_raw": {
+      "chance": 0.27
+    },
+    "betterend:chorus_mushroom_seed": {
+      "chance": 0.1
+    },
+    "betterend:clawfern": {
+      "chance": 0.1
+    },
+    "betterend:creeping_moss": {
+      "chance": 0.1
+    },
+    "betterend:crystal_grass": {
+      "chance": 0.1
+    },
+    "betterend:crystal_moss_cover": {
+      "chance": 0.1
+    },
+    "betterend:cyan_moss": {
+      "chance": 0.1
+    },
+    "betterend:dense_vine": {
+      "chance": 0.1
+    },
+    "betterend:dragon_tree_leaves": {
+      "chance": 0.3
+    },
+    "betterend:dragon_tree_sapling": {
+      "chance": 0.1
+    },
+    "betterend:end_fish_cooked": {
+      "chance": 0.86
+    },
+    "betterend:end_fish_raw": {
+      "chance": 0.1
+    },
+    "betterend:end_lily_seed": {
+      "chance": 0.1
+    },
+    "betterend:end_lotus_seed": {
+      "chance": 0.1
+    },
+    "betterend:filalux": {
+      "chance": 0.1
+    },
+    "betterend:filalux_wings": {
+      "chance": 0.1
+    },
+    "betterend:flamaea": {
+      "chance": 0.1
+    },
+    "betterend:flammalix": {
+      "chance": 0.1
+    },
+    "betterend:fracturn": {
+      "chance": 0.1
+    },
+    "betterend:globulagus": {
+      "chance": 0.1
+    },
+    "betterend:glowing_pillar_leaves": {
+      "chance": 0.1
+    },
+    "betterend:glowing_pillar_luminophor": {
+      "chance": 0.65
+    },
+    "betterend:glowing_pillar_seed": {
+      "chance": 0.1
+    },
+    "betterend:helix_tree_leaves": {
+      "chance": 0.3
+    },
+    "betterend:helix_tree_sapling": {
+      "chance": 0.1
+    },
+    "betterend:hydralux_sapling": {
+      "chance": 0.1
+    },
+    "betterend:inflexia": {
+      "chance": 0.1
+    },
+    "betterend:jellyshroom_cap_purple": {
+      "chance": 0.1
+    },
+    "betterend:jungle_fern": {
+      "chance": 0.1
+    },
+    "betterend:jungle_grass": {
+      "chance": 0.1
+    },
+    "betterend:jungle_vine": {
+      "chance": 0.1
+    },
+    "betterend:lacugrove_leaves": {
+      "chance": 0.3
+    },
+    "betterend:lacugrove_sapling": {
+      "chance": 0.1
+    },
+    "betterend:lamellarium": {
+      "chance": 0.1
+    },
+    "betterend:lanceleaf_seed": {
+      "chance": 0.1
+    },
+    "betterend:lucernia_leaves": {
+      "chance": 0.3
+    },
+    "betterend:lucernia_outer_leaves": {
+      "chance": 0.1
+    },
+    "betterend:lucernia_sapling": {
+      "chance": 0.1
+    },
+    "betterend:lumecorn_seed": {
+      "chance": 0.1
+    },
+    "betterend:lutebus": {
+      "chance": 0.1
+    },
+    "betterend:magnula": {
+      "chance": 0.1
+    },
+    "betterend:mossy_glowshroom_cap": {
+      "chance": 0.1
+    },
+    "betterend:mossy_glowshroom_fur": {
+      "chance": 0.1
+    },
+    "betterend:mossy_glowshroom_hymenophore": {
+      "chance": 0.65
+    },
+    "betterend:mossy_glowshroom_sapling": {
+      "chance": 0.1
+    },
+    "betterend:needlegrass": {
+      "chance": 0.1
+    },
+    "betterend:orango": {
+      "chance": 0.1
+    },
+    "betterend:pond_anemone": {
+      "chance": 0.1
+    },
+    "betterend:pythadendron_leaves": {
+      "chance": 0.3
+    },
+    "betterend:pythadendron_sapling": {
+      "chance": 0.1
+    },
+    "betterend:rubinea": {
+      "chance": 0.1
+    },
+    "betterend:ruscus": {
+      "chance": 0.1
+    },
+    "betterend:salteago": {
+      "chance": 0.1
+    },
+    "betterend:shadow_berry": {
+      "chance": 0.1
+    },
+    "betterend:shadow_berry_cooked": {
+      "chance": 0.76
+    },
+    "betterend:shadow_berry_jelly": {
+      "chance": 0.86
+    },
+    "betterend:shadow_berry_raw": {
+      "chance": 0.36
+    },
+    "betterend:shadow_plant": {
+      "chance": 0.1
+    },
+    "betterend:small_amaranita_mushroom": {
+      "chance": 0.1
+    },
+    "betterend:small_jellyshroom": {
+      "chance": 0.1
+    },
+    "betterend:sweet_berry_jelly": {
+      "chance": 1.0
+    },
+    "betterend:tail_moss": {
+      "chance": 0.1
+    },
+    "betterend:tenanea_flowers": {
+      "chance": 0.1
+    },
+    "betterend:tenanea_leaves": {
+      "chance": 0.3
+    },
+    "betterend:tenanea_outer_leaves": {
+      "chance": 0.1
+    },
+    "betterend:tenanea_sapling": {
+      "chance": 0.1
+    },
+    "betterend:tube_worm": {
+      "chance": 0.1
+    },
+    "betterend:twisted_moss": {
+      "chance": 0.1
+    },
+    "betterend:twisted_umbrella_moss": {
+      "chance": 0.1
+    },
+    "betterend:twisted_umbrella_moss_tall": {
+      "chance": 0.1
+    },
+    "betterend:twisted_vine": {
+      "chance": 0.1
+    },
+    "betterend:umbrella_cluster_juice": {
+      "chance": 0.63
+    },
+    "betterend:umbrella_moss": {
+      "chance": 0.1
+    },
+    "betterend:umbrella_moss_tall": {
+      "chance": 0.1
+    },
+    "betterend:umbrella_tree_membrane": {
+      "chance": 0.3
+    },
+    "betterend:umbrella_tree_sapling": {
+      "chance": 0.1
+    },
+    "betterend:vaiolush_fern": {
+      "chance": 0.1
+    }
+  }
+}

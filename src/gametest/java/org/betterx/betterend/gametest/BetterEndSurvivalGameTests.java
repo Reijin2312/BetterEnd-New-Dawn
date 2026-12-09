@@ -3,6 +3,7 @@ package org.betterx.betterend.gametest;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -16,14 +17,18 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.phys.AABB;
 import org.betterx.bclib.blocks.BaseCropBlock;
+import org.betterx.bclib.complexmaterials.set.wood.WoodSlots;
+import org.betterx.betterend.BetterEnd;
 import org.betterx.betterend.blocks.SilkMothHiveBlock;
 import org.betterx.betterend.blocks.UmbrellaTreeClusterBlock;
 import org.betterx.betterend.registry.EndBlocks;
 import org.betterx.betterend.registry.EndEntities;
 import org.betterx.betterend.registry.EndItems;
+import org.betterx.wover.tag.api.predefined.CommonItemTags;
 
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -131,6 +136,35 @@ public final class BetterEndSurvivalGameTests {
                 helper.assertTrue(id != null && lootTables.get(ResourceKey.create(Registries.LOOT_TABLE, id)).isPresent(),
                         "Crashed Ship " + block + " has no usable loot table");
             }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "biome/lantern_woods/stump_1")
+    public static void compostableItemsWorkInVanillaAndBetterEndComposters(GameTestHelper helper) {
+        int checked = 0;
+        for (var holder : BuiltInRegistries.ITEM.getTagOrEmpty(CommonItemTags.COMPOSTABLE)) {
+            var item = holder.value();
+            var id = BuiltInRegistries.ITEM.getKey(item);
+            if (!BetterEnd.MOD_ID.equals(id.getNamespace())) {
+                continue;
+            }
+            float chance = ComposterBlock.getValue(new ItemStack(item));
+            helper.assertTrue(chance > 0.0F && chance <= 1.0F,
+                    "Tagged compostable item " + id + " has invalid NeoForge compostable chance: " + chance);
+            checked++;
+        }
+        helper.assertTrue(checked > 0, "Expected BetterEnd items in wover:compostable tag");
+
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        for (Block composter : List.of(Blocks.COMPOSTER, EndBlocks.DRAGON_TREE.getBlock(WoodSlots.COMPOSTER))) {
+            helper.setBlock(POS, composter.defaultBlockState());
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(EndItems.BLOSSOM_BERRY_JELLY, 1));
+            helper.useBlock(POS, player);
+            helper.assertTrue(helper.getBlockState(POS).getValue(ComposterBlock.LEVEL) == 1,
+                    "Composting Blossom Berry Jelly must fill " + composter + " to level 1");
+            helper.assertTrue(player.getMainHandItem().isEmpty(),
+                    "Composting Blossom Berry Jelly must consume the item in " + composter);
         }
         helper.succeed();
     }

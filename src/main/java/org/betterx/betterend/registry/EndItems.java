@@ -322,11 +322,16 @@ public class EndItems {
         return getItemRegistry().allItems().toList();
     }
 
+    public static float getFoodCompostChance(FoodProperties food) {
+        float chance = Math.clamp((food.saturation() * 0.5F) * 0.18F, 0.1F, 1.0F);
+        return Math.round(chance * 100.0F) / 100.0F;
+    }
+
     public static void registerCompostableFoods() {
         getModItems().forEach(item -> {
             FoodProperties food = item.components().get(DataComponents.FOOD);
             if (food != null) {
-                ComposterAPI.allowCompost(food.nutrition() * food.saturation() * 0.18F, item);
+                ComposterAPI.allowCompost(getFoodCompostChance(food), item);
             }
         });
     }
