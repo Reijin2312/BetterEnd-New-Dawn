@@ -2,7 +2,6 @@ package org.betterx.betterend.mixin.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SkyRenderer;
-import com.mojang.blaze3d.pipeline.RenderTarget;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.world.level.Level;
@@ -29,7 +28,6 @@ public class EndSkyRendererMixin {
     private void betterend$initialiseTextures(
             TextureManager textureManager,
             AtlasManager atlasManager,
-            RenderTarget renderTarget,
             CallbackInfo info
     ) {
         betterend$skyRenderer.initialiseResources(textureManager);

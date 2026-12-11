@@ -10,6 +10,7 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.renderer.BindGroupLayouts;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 
@@ -42,7 +43,7 @@ public class BetterEndRenderPipelines {
     }
 
     public static void register(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(SKY_TEXTURED);
-        event.registerPipeline(SKY_STARS);
+        event.registerStaticPipeline(SKY_TEXTURED, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(SKY_STARS, RenderPassLayouts.COLOR_DEPTH);
     }
 }

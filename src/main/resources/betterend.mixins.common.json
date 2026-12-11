@@ -32,7 +32,6 @@
     "RegistrationEventsMixin",
     "ServerLevelMixin",
     "ServerPlayerGameModeMixin",
-    "SlimeMixin",
     "SpikeFeatureMixin",
     "StructureMixin",
     "WorldGenRegionMixin",
