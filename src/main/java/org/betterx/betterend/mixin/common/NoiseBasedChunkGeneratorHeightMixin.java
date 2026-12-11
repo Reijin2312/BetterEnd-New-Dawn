@@ -43,7 +43,12 @@ public abstract class NoiseBasedChunkGeneratorHeightMixin {
                           .call(() -> original.call(random, volume, context));
     }
 
-    @Inject(method = "getBaseColumn", at = @At("HEAD"), cancellable = true)
+    @Inject(
+            method = "getBaseColumn(IILnet/minecraft/world/level/LevelHeightAccessor;Lnet/minecraft/world/level/levelgen/RandomState;)Lnet/minecraft/world/level/levelgen/NoiseColumn;",
+            at = @At("HEAD"),
+            cancellable = true,
+            remap = false
+    )
     private void be_getBaseColumn(
             int x,
             int z,
