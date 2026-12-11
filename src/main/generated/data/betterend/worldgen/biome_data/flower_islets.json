@@ -1,0 +1,16 @@
+{
+  "type": "betterend:biome",
+  "biome": "betterend:flower_islets",
+  "fogDensity": 1.2,
+  "genChance": 0.4,
+  "generation_data": {
+    "intended_placement": "wover:is_end/small_island"
+  },
+  "has_caves": false,
+  "surface": {
+    "alt": "betterend:end_moss",
+    "floor_rule": true,
+    "top": "betterend:end_moss",
+    "under": "minecraft:end_stone"
+  }
+}
