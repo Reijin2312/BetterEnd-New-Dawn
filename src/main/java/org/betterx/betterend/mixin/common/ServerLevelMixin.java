@@ -5,6 +5,8 @@ import org.betterx.betterend.registry.EndBlocks;
 import org.betterx.betterend.world.generator.GeneratorOptions;
 import org.betterx.betterend.world.generator.TerrainGenerator;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
@@ -16,6 +18,8 @@ import net.minecraft.server.level.progress.ChunkProgressListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.RandomSequences;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
@@ -95,5 +99,13 @@ public abstract class ServerLevelMixin extends Level {
             }
         }
         return state;
+    }
+
+    @WrapOperation(
+            method = "tickPrecipitation",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;shouldSnow(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z")
+    )
+    private boolean be_checkEndPrecipitation(Biome biome, LevelReader level, BlockPos pos, Operation<Boolean> original) {
+        return (!this.dimension().equals(Level.END) || biome.hasPrecipitation()) && original.call(biome, level, pos);
     }
 }

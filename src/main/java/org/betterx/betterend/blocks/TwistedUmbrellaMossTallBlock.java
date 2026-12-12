@@ -1,9 +1,6 @@
 package org.betterx.betterend.blocks;
 
-import org.betterx.bclib.behaviours.interfaces.BehaviourPlant;
-import org.betterx.bclib.blocks.BaseDoublePlantBlock;
 import org.betterx.betterend.BetterEnd;
-import org.betterx.betterend.interfaces.survives.SurvivesOnJungleMossOrMycelium;
 import org.betterx.betterend.registry.EndBlocks;
 import org.betterx.wover.block.api.model.BlockModelProvider;
 import org.betterx.wover.block.api.model.WoverBlockModelGenerators;
@@ -18,11 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 
-public class TwistedUmbrellaMossTallBlock extends BaseDoublePlantBlock implements BehaviourPlant, SurvivesOnJungleMossOrMycelium, BlockModelProvider {
-    public TwistedUmbrellaMossTallBlock() {
-        super(12);
-    }
-
+public class TwistedUmbrellaMossTallBlock extends UmbrellaMossTallBlock implements BlockModelProvider {
     @Override
     public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
         ItemEntity item = new ItemEntity(
@@ -33,11 +26,6 @@ public class TwistedUmbrellaMossTallBlock extends BaseDoublePlantBlock implement
                 new ItemStack(EndBlocks.TWISTED_UMBRELLA_MOSS)
         );
         world.addFreshEntity(item);
-    }
-
-    @Override
-    public boolean isTerrain(BlockState state) {
-        return SurvivesOnJungleMossOrMycelium.super.isTerrain(state);
     }
 
     @Override

@@ -76,6 +76,13 @@ sourceSets {
 
 loom {
     runs {
+        portalRegression {
+            client()
+            name "NetherPortalFix regression"
+            runDir "build/portal-regression"
+            vmArg "-Dbetterx.test.netherPortalFix=true"
+            source sourceSets.testmod
+        }
         gametest {
             server()
             name "GameTest"
