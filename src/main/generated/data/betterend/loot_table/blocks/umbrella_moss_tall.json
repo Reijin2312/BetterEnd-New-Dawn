@@ -8,14 +8,17 @@
           "name": "betterend:umbrella_moss_tall",
           "condition": {
             "type": "minecraft:survives_explosion"
-          },
-          "modifier": {
-            "count": 2,
-            "type": "minecraft:set_count"
           }
         }
       ],
-      "rolls": 1
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "betterend:umbrella_moss_tall",
+        "state": {
+          "top": "false"
+        }
+      }
     }
   ],
   "random_sequence": "betterend:blocks/umbrella_moss_tall"
