@@ -99,6 +99,7 @@ public final class BetterEndGameTests {
         register(event, environment, "crystalite_armor_grants_individual_and_full_set_effects", BetterEndSurvivalGameTests::crystaliteArmorGrantsIndividualAndFullSetEffects);
         register(event, environment, "crashed_ship_template_supplies_loot_for_normal_and_trapped_chests", BetterEndSurvivalGameTests::crashedShipTemplateSuppliesLootForNormalAndTrappedChests);
         register(event, environment, "hydrothermal_vent_builds_and_loses_its_bubble_column", BetterEndGameTests::hydrothermalVentBuildsAndLosesItsBubbleColumn);
+        register(event, environment, "tall_umbrella_moss_drops_once", BetterEndGameTests::tallUmbrellaMossDropsOnce);
         register(event, environment, "shearing_silk_moth_hive_harvests_once", BetterEndGameTests::shearingSilkMothHiveHarvestsOnce);
         register(event, environment, "end_slime_children_keep_the_parent_variant", BetterEndGameTests::endSlimeChildrenKeepTheParentVariant);
         register(event, environment, "dimension_uses_multiple_mod_biomes", BetterEndGameTests::dimensionUsesMultipleModBiomes);
@@ -620,6 +621,30 @@ public final class BetterEndGameTests {
                         && helper.getBlockState(water).is(Blocks.WATER),
                         "The vent and its column must turn back into water when the sulphuric rock is removed"))
                 .thenSucceed();
+    }
+
+    public static void tallUmbrellaMossDropsOnce(GameTestHelper helper) {
+        var lower = new BlockPos(1, 2, 1);
+        var upper = lower.above();
+        helper.setBlock(lower.below(), EndBlocks.END_MOSS);
+        var level = helper.getLevel();
+        var area = new net.minecraft.world.phys.AABB(helper.absolutePos(lower)).inflate(2);
+        for (var moss : java.util.List.of(EndBlocks.UMBRELLA_MOSS_TALL, EndBlocks.TWISTED_UMBRELLA_MOSS_TALL)) {
+            for (var broken : java.util.List.of(lower, upper)) {
+                var state = moss.defaultBlockState();
+                helper.setBlock(lower, state.setValue(org.betterx.bclib.blocks.BaseDoublePlantBlock.TOP, false));
+                helper.setBlock(upper, state.setValue(org.betterx.bclib.blocks.BaseDoublePlantBlock.TOP, true));
+                helper.assertTrue(level.destroyBlock(helper.absolutePos(broken), true), "Expected to break tall moss");
+                helper.assertTrue(helper.getBlockState(lower).isAir() && helper.getBlockState(upper).isAir(),
+                        "Breaking either half must remove the whole plant");
+                var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area,
+                        entity -> entity.getItem().is(moss.asItem()));
+                int count = drops.stream().mapToInt(entity -> entity.getItem().getCount()).sum();
+                helper.assertTrue(count == 1, "Expected one tall moss from " + moss + " at " + broken + ", got " + count);
+                drops.forEach(net.minecraft.world.entity.item.ItemEntity::discard);
+            }
+        }
+        helper.succeed();
     }
 
     public static void shearingSilkMothHiveHarvestsOnce(GameTestHelper helper) {
