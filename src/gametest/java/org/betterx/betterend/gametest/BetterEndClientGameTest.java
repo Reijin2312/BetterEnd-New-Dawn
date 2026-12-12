@@ -39,6 +39,9 @@ public final class BetterEndClientGameTest {
             server.runCommand("tp @a 0.5 100 2.5");
             test.waitFor(client -> client.player != null && client.player.getY() == 100);
             checkAnvil(test, server);
+            if (net.neoforged.fml.ModList.get().isLoaded("emi")) {
+                checkEmiAlloying(test);
+            }
             server.runCommand("setblock 0 100 0 minecraft:smithing_table");
             test.waitFor(client -> client.level.getBlockState(WORKBENCH).is(net.minecraft.world.level.block.Blocks.SMITHING_TABLE));
             for (String fixture : SMITHING_CASES) {
@@ -53,6 +56,30 @@ public final class BetterEndClientGameTest {
             checkWoodenChest(test, server);
             checkPortal(test, server);
         }
+    }
+
+    void runEmiRegression(ClientTestContext test) throws Exception {
+        if (!net.neoforged.fml.ModList.get().isLoaded("emi")) {
+            throw new IllegalStateException("The alloying regression requires EMI");
+        }
+        try (var world = test.openWorld()) {
+            checkEmiAlloying(test);
+            test.computeOnClient(net.minecraft.client.Minecraft::reloadResourcePacks)
+                    .get(90, java.util.concurrent.TimeUnit.SECONDS);
+            checkEmiAlloying(test);
+        }
+    }
+
+    private static void checkEmiAlloying(ClientTestContext test) {
+        var categoryId = net.minecraft.resources.ResourceLocation.tryParse("bclib:alloying");
+        test.waitFor(client -> {
+            var manager = dev.emi.emi.api.EmiApi.getRecipeManager();
+            var categories = manager.getCategories().stream()
+                    .filter(category -> category.getId().equals(categoryId)).toList();
+            return categories.size() == 1 && manager.getRecipes(categories.getFirst()).stream()
+                    .anyMatch(recipe -> recipe instanceof org.betterx.betterend.integration.emi.EMIBlastingRecipe);
+        }, 1200);
+        LoggerFactory.getLogger(BetterEndClientGameTest.class).info("EMI displays BetterEnd blasting recipes in the registered alloying category");
     }
 
     private static void checkAnvil(ClientTestContext test, TestServerContext server) {

@@ -54,6 +54,8 @@ public final class ClientTestRunner {
             var test = new ClientTestContext(client);
             if (Boolean.getBoolean("betterx.clientGameTest.integrationAssetsOnly")) {
                 new BetterEndModelsClientTest().runIntegrationTest(test);
+            } else if (Boolean.getBoolean("betterx.test.emiAlloying")) {
+                new BetterEndClientGameTest().runEmiRegression(test);
             } else {
                 new BetterEndClientGameTest().runTest(test);
             }
