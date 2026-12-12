@@ -15,9 +15,9 @@
         "Raijin2312"
     ],
     "contact": {
-        "homepage": "https://modrinth.com/mod/betterend",
-        "issues": "https://github.com/quiqueck/BetterEnd/issues",
-        "sources": "https://github.com/quiqueck/BetterEnd"
+        "homepage": "https://modrinth.com/mod/betterend-neoforge",
+        "issues": "https://github.com/Reijin2312/BetterEnd-New-Dawn/issues",
+        "sources": "https://github.com/Reijin2312/BetterEnd-New-Dawn"
     },
     "license": "MIT (CC BY-NC-SA 4.0 for some Assets)",
     "icon": "assets/betterend/icon.png",
@@ -46,11 +46,11 @@
         "fabric-api": ">=0.155.2",
         "java": ">=25",
         "minecraft": [
-            "26.4-pre.3"
+            "26.4"
         ],
-        "bclib": ">=26.4.0-beta.1 <26.5",
-        "wover": ">=26.4.0-beta.1 <26.5",
-        "wunderlib": ">=26.4.0-beta.1 <26.5"
+        "bclib": ">=26.4.0 <26.5",
+        "wover": ">=26.4.0 <26.5",
+        "wunderlib": ">=26.4.0 <26.5"
     },
     "breaks": {
         "bclib": "<26.1.0",
