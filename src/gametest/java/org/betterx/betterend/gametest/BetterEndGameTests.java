@@ -28,6 +28,14 @@ import org.betterx.betterend.rituals.EternalRitual;
 import org.betterx.datagen.betterend.worldgen.EndBiomesProvider;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.levelgen.FlatLevelSource;
+import net.minecraft.world.level.levelgen.flat.FlatLayerInfo;
+import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
+import java.util.Optional;
+import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -604,6 +612,31 @@ public final class BetterEndGameTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 200)
+    public static void tallUmbrellaMossDropsOnce(GameTestHelper helper) {
+        var lower = new BlockPos(1, 2, 1);
+        var upper = lower.above();
+        helper.setBlock(lower.below(), EndBlocks.END_MOSS);
+        var level = helper.getLevel();
+        var area = new net.minecraft.world.phys.AABB(helper.absolutePos(lower)).inflate(2);
+        for (var moss : java.util.List.of(EndBlocks.UMBRELLA_MOSS_TALL, EndBlocks.TWISTED_UMBRELLA_MOSS_TALL)) {
+            for (var broken : java.util.List.of(lower, upper)) {
+                var state = moss.defaultBlockState();
+                helper.setBlock(lower, state.setValue(org.betterx.bclib.blocks.BaseDoublePlantBlock.TOP, false));
+                helper.setBlock(upper, state.setValue(org.betterx.bclib.blocks.BaseDoublePlantBlock.TOP, true));
+                helper.assertTrue(level.destroyBlock(helper.absolutePos(broken), true), "Expected to break tall moss");
+                helper.assertTrue(helper.getBlockState(lower).isAir() && helper.getBlockState(upper).isAir(),
+                        "Breaking either half must remove the whole plant");
+                var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area,
+                        entity -> entity.getItem().is(moss.asItem()));
+                int count = drops.stream().mapToInt(entity -> entity.getItem().getCount()).sum();
+                helper.assertTrue(count == 1, "Expected one tall moss from " + moss + " at " + broken + ", got " + count);
+                drops.forEach(net.minecraft.world.entity.item.ItemEntity::discard);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 200)
     public static void shearingSilkMothHiveHarvestsOnce(GameTestHelper helper) {
         var pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, EndBlocks.SILK_MOTH_HIVE.defaultBlockState()
@@ -711,6 +744,76 @@ public final class BetterEndGameTests {
             throw new AssertionError("Packaged data failed to load. Recipes: " + missingRecipes + ", loot tables: " + missingLoot);
         }
         org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("Loaded all {} mod recipes and {} loot tables", recipeIds.size(), lootIds.size());
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void dragonTreeFoliageCompostsInBothComposterTypes(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(1, 2, 1));
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var endComposter = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.tryParse("betterend:dragon_tree_composter"))
+                .orElseThrow();
+        for (var composter : new Block[]{Blocks.COMPOSTER, endComposter}) {
+            for (var foliage : new Block[]{EndBlocks.DRAGON_TREE_SAPLING, EndBlocks.DRAGON_TREE_LEAVES}) {
+                level.setBlockAndUpdate(pos, composter.defaultBlockState());
+                var stack = new ItemStack(foliage);
+                var state = ComposterBlock.insertItem(player, level.getBlockState(pos), level, stack, pos);
+                helper.assertTrue(state.getValue(ComposterBlock.LEVEL) == 1 && stack.isEmpty(),
+                        foliage + " must compost in " + composter);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void iceStarfieldDoesNotAccumulateSnowDuringRain(GameTestHelper helper) {
+        var end = helper.getLevel().getServer().getLevel(net.minecraft.world.level.Level.END);
+        helper.assertTrue(end != null, "The test server must have an End dimension");
+        var pos = new BlockPos(56, 200, 56);
+        var chunk = end.getChunkAt(pos);
+        var iceStarfield = end.registryAccess().registryOrThrow(Registries.BIOME)
+                .getHolderOrThrow(org.betterx.betterend.registry.EndBiomes.ICE_STARFIELD.key);
+        var sampler = end.getChunkSource().randomState().sampler();
+        chunk.fillBiomesFromNoise((x, y, z, noise) -> iceStarfield, sampler);
+        end.setBlockAndUpdate(pos.below(), Blocks.END_STONE.defaultBlockState());
+        helper.assertTrue(end.getBiome(pos).is(iceStarfield.unwrapKey().orElseThrow()),
+                "The precipitation column must be in Ice Starfield");
+        float previousRain = end.getRainLevel(1.0F);
+        try {
+            end.setRainLevel(1.0F);
+            end.tickPrecipitation(pos);
+            helper.assertTrue(end.getBlockState(pos).isAir(), "A dry End biome must not accumulate snow");
+        } finally {
+            end.setRainLevel(previousRain);
+            end.removeBlock(pos, false);
+            end.removeBlock(pos.below(), false);
+            chunk.fillBiomesFromNoise(end.getChunkSource().getGenerator().getBiomeSource(), sampler);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void groundedShipRejectsAnEmptyGenerationColumn(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var registries = level.registryAccess();
+        var ship = (JigsawStructure) registries.registryOrThrow(Registries.STRUCTURE)
+                .getOptional(ResourceLocation.tryParse("betterend:crashed_ship")).orElseThrow();
+        var biome = level.getBiome(helper.absolutePos(BlockPos.ZERO));
+        var settings = new FlatLevelGeneratorSettings(Optional.empty(), biome, List.of());
+        var random = level.getChunkSource().randomState();
+        var chunk = new ChunkPos(20, 20);
+        for (boolean hasGround : new boolean[]{false, true}) {
+            if (hasGround) {
+                settings.getLayersInfo().add(new FlatLayerInfo(80, Blocks.END_STONE));
+                settings.updateLayers();
+            }
+            var generator = new FlatLevelSource(settings);
+            var context = new Structure.GenerationContext(registries, generator, generator.getBiomeSource(),
+                    random, level.getStructureManager(), 42L, chunk, level, ignored -> true);
+            helper.assertTrue(ship.findGenerationPoint(context).isPresent() == hasGround,
+                    "Crashed Ships require an actual surface at the projected starting piece");
+        }
         helper.succeed();
     }
 }

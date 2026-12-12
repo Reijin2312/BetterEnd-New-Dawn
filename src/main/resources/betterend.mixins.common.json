@@ -18,6 +18,7 @@
     "EndPodiumFeatureMixin",
     "EndPortalBlockMixin",
     "EndSpikeMixin",
+    "JigsawPlacementMixin",
     "LevelMixin",
     "LivingEntityMixin",
     "NoiseBasedChunkGeneratorAccessor",
