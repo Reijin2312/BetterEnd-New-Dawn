@@ -130,6 +130,7 @@ public class EndModelProvider extends WoverModelProvider {
                              })
                              .ignore(EndBlocks.CRYSTAL_GRASS)
                              .ignore(EndBlocks.CYAN_MOSS)
+                             .ignore(EndBlocks.CAVE_MOSS)
                              .override(EndBlocks.AERIDIUM, generator::createFlatItem)
                              .ignore(EndBlocks.BUSHY_GRASS)
                              .ignore(EndBlocks.JUNGLE_FERN)

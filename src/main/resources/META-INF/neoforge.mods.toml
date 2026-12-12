@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="MIT (CC BY-NC-SA 4.0 for some Assets)"
-issueTrackerURL="https://github.com/quiqueck/BetterEnd/issues"
+issueTrackerURL="https://github.com/Reijin2312/BetterEnd-New-Dawn/issues"
 
 [[mods]]
 modId="${mod_id}"
@@ -9,7 +9,7 @@ version="${version}"
 displayName="Better End"
 description="More content for The End dimension, including new biomes, plants, mobs, mechanics, terrain generation and more."
 authors="quiqueck, paulevs (original author), Bulldog83, Edos, Yuki, Seaward, Firel, Raijin2312"
-displayURL="https://www.curseforge.com/minecraft/mc-mods/betterend"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge"
 logoFile="assets/betterend/icon.png"
 
 [[dependencies.${mod_id}]]
