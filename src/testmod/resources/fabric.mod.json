@@ -5,6 +5,7 @@
   "name": "BetterEnd regression tests",
   "environment": "*",
   "entrypoints": {
+    "client": ["org.betterx.betterend.gametest.NetherPortalFixClientTest"],
     "fabric-gametest": [
       "org.betterx.betterend.gametest.BetterEndGameTests",
       "org.betterx.betterend.gametest.BetterEndSurvivalGameTests",
