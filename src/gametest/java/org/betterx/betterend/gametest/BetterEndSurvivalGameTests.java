@@ -42,7 +42,7 @@ public final class BetterEndSurvivalGameTests {
         }
         helper.assertTrue(!BoneMealItem.growCrop(boneMeal, level, pos) && boneMeal.getCount() == 1,
                 "A mature crop must not consume any more bone meal");
-        var drops = Block.getDrops(level.getBlockState(pos), level, pos, null);
+        var drops = Block.getDrops(level.getBlockState(pos), level, pos, null, null, ItemStack.EMPTY);
         helper.assertTrue(drops.stream().anyMatch(stack -> stack.is(EndItems.SHADOW_BERRY_RAW)),
                 "Harvesting mature Shadow Berries must yield berries");
         helper.succeed();
