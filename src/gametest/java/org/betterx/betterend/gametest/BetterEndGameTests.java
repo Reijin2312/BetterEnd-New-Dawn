@@ -66,6 +66,7 @@ public final class BetterEndGameTests {
 
     @SubscribeEvent
     public static void registerGameTests(RegisterGameTestsEvent event) {
+        if (System.getProperty("betterx.clientGameTest.result") != null) return;
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(
                 id("upstream_regressions"), new TestEnvironmentDefinition.AllOf());
         register(event, environment, "november_structures_and_worldgen_tuning_are_loaded", BetterEndGameTests::novemberStructuresAndWorldgenTuningAreLoaded);
@@ -93,9 +94,10 @@ public final class BetterEndGameTests {
         register(event, environment, "crystalite_armor_grants_individual_and_full_set_effects", BetterEndSurvivalGameTests::crystaliteArmorGrantsIndividualAndFullSetEffects);
         register(event, environment, "crashed_ship_template_supplies_loot_for_normal_and_trapped_chests", BetterEndSurvivalGameTests::crashedShipTemplateSuppliesLootForNormalAndTrappedChests);
         register(event, environment, "hydrothermal_vent_builds_and_loses_its_bubble_column", BetterEndGameTests::hydrothermalVentBuildsAndLosesItsBubbleColumn);
+        register(event, environment, "tall_umbrella_moss_drops_once", BetterEndGameTests::tallUmbrellaMossDropsOnce);
         register(event, environment, "shearing_silk_moth_hive_harvests_once", BetterEndGameTests::shearingSilkMothHiveHarvestsOnce);
         register(event, environment, "end_slime_children_keep_the_parent_variant", BetterEndGameTests::endSlimeChildrenKeepTheParentVariant);
-        register(event, environment, "dimension_uses_multiple_mod_biomes", BetterEndGameTests::dimensionUsesMultipleModBiomes);
+        register(event, environment, "dimension_selects_all_mod_biomes", BetterEndGameTests::dimensionSelectsAllModBiomes);
         register(event, environment, "packaged_recipes_and_loot_tables_load", BetterEndGameTests::packagedRecipesAndLootTablesLoad);
     }
 
@@ -575,6 +577,30 @@ public final class BetterEndGameTests {
                 .thenSucceed();
     }
 
+    public static void tallUmbrellaMossDropsOnce(GameTestHelper helper) {
+        var lower = new BlockPos(1, 2, 1);
+        var upper = lower.above();
+        helper.setBlock(lower.below(), EndBlocks.END_MOSS);
+        var level = helper.getLevel();
+        var area = new net.minecraft.world.phys.AABB(helper.absolutePos(lower)).inflate(2);
+        for (var moss : java.util.List.of(EndBlocks.UMBRELLA_MOSS_TALL, EndBlocks.TWISTED_UMBRELLA_MOSS_TALL)) {
+            for (var broken : java.util.List.of(lower, upper)) {
+                var state = moss.defaultBlockState();
+                helper.setBlock(lower, state.setValue(org.betterx.bclib.blocks.BaseDoublePlantBlock.TOP, false));
+                helper.setBlock(upper, state.setValue(org.betterx.bclib.blocks.BaseDoublePlantBlock.TOP, true));
+                helper.assertTrue(level.destroyBlock(helper.absolutePos(broken), true), "Expected to break tall moss");
+                helper.assertTrue(helper.getBlockState(lower).isAir() && helper.getBlockState(upper).isAir(),
+                        "Breaking either half must remove the whole plant");
+                var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area,
+                        entity -> entity.getItem().is(moss.asItem()));
+                int count = drops.stream().mapToInt(entity -> entity.getItem().getCount()).sum();
+                helper.assertTrue(count == 1, "Expected one tall moss from " + moss + " at " + broken + ", got " + count);
+                drops.forEach(net.minecraft.world.entity.item.ItemEntity::discard);
+            }
+        }
+        helper.succeed();
+    }
+
     public static void shearingSilkMothHiveHarvestsOnce(GameTestHelper helper) {
         var pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, EndBlocks.SILK_MOTH_HIVE.defaultBlockState()
@@ -614,20 +640,48 @@ public final class BetterEndGameTests {
         });
     }
 
-    public static void dimensionUsesMultipleModBiomes(GameTestHelper helper) {
+    public static void dimensionSelectsAllModBiomes(GameTestHelper helper) {
         var level = helper.getLevel().getServer().getLevel(net.minecraft.world.level.Level.END);
         helper.assertTrue(level != null, "Missing End dimension");
         var source = level.getChunkSource().getGenerator().getBiomeSource();
         var resolver = source.createUncachedResolver(level.getChunkSource().randomState());
-        var observed = new java.util.TreeSet<Identifier>();
-        for (int quartX = -512; quartX <= 512; quartX += 32) {
-            for (int quartZ = -512; quartZ <= 512; quartZ += 32) {
-                resolver.getNoiseBiome(quartX, 24, quartZ).unwrapKey().map(net.minecraft.resources.ResourceKey::identifier)
-                        .filter(id -> id.getNamespace().equals("betterend")).ifPresent(observed::add);
+        var expected = new java.util.TreeSet<Identifier>();
+        level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME).listElements()
+                .filter(biome -> !biome.is(EndTags.IS_END_CAVE))
+                .map(biome -> biome.key().identifier())
+                .filter(id -> id.getNamespace().equals("betterend")).forEach(expected::add);
+        var remaining = new java.util.TreeSet<>(expected);
+        var samples = new java.util.TreeMap<Identifier, BlockPos>();
+        var caves = new java.util.TreeSet<Identifier>();
+        level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME).get(EndTags.IS_END_CAVE)
+                .orElseThrow().forEach(biome -> biome.unwrapKey().map(ResourceKey::identifier)
+                        .filter(id -> id.getNamespace().equals("betterend")).ifPresent(caves::add));
+        helper.assertTrue(caves.size() == 6, "Expected six BetterEnd cave biomes, got " + caves);
+        var remainingCaves = new java.util.TreeSet<>(caves);
+        for (int radius = 512; radius <= 4096 && (!remaining.isEmpty() || !remainingCaves.isEmpty()); radius *= 2) {
+            for (int quartX = -radius + 7; quartX <= radius; quartX += 37) {
+                for (int quartZ = -radius + 11; quartZ <= radius; quartZ += 39) {
+                    var sampled = resolver.getNoiseBiome(quartX, 24, quartZ).unwrapKey()
+                            .map(ResourceKey::identifier).orElseThrow();
+                    if (remaining.remove(sampled)) samples.put(sampled, new BlockPos(quartX, 24, quartZ));
+                    EndBiomes.getCaveBiome(quartX * 4, quartZ * 4).biome.unwrapKey().map(ResourceKey::identifier)
+                            .ifPresent(remainingCaves::remove);
+                }
             }
         }
-        helper.assertTrue(observed.size() >= 3, "Expected distinct BetterEnd biomes from the active generator, got " + observed);
-        org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("Active End biome resolver selected {} mod biomes", observed.size());
+        helper.assertTrue(expected.size() >= 21, "Incomplete End biome pool: " + expected);
+        helper.assertTrue(remaining.isEmpty(), "Active End biome resolver never selected " + remaining);
+        samples.forEach((id, pos) -> {
+            var chunk = level.getChunk(pos.getX() >> 2, pos.getZ() >> 2,
+                    net.minecraft.world.level.chunk.status.ChunkStatus.BIOMES, true);
+            var generated = chunk.getBiome(pos.getX() * 4, pos.getY() * 4, pos.getZ() * 4).unwrapKey()
+                    .map(ResourceKey::identifier).orElseThrow();
+            helper.assertTrue(id.equals(generated), "Expected " + id + " in generated chunk at " + pos + ", got " + generated);
+        });
+        org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("Active End generation verified all {} mod biomes: {}",
+                expected.size(), expected);
+        helper.assertTrue(remainingCaves.isEmpty(), "End cave picker never selected " + remainingCaves);
+        org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("End cave picker selected all six cave biomes: {}", caves);
         helper.succeed();
     }
 
