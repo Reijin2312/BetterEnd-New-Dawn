@@ -51,6 +51,51 @@ import java.util.List;
 
 public final class BetterEndGameTests {
     @GameTest
+    public void caveMossKeepsItsMiddleStateWithOpenFaces(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 2, 1);
+        helper.setBlock(pos.above(), Blocks.AIR);
+        helper.setBlock(pos.below(), Blocks.AIR);
+        var moss = (org.betterx.bclib.blocks.TripleTerrainBlock) EndBlocks.CAVE_MOSS;
+        var shape = org.betterx.bclib.blocks.TripleTerrainBlock.SHAPE;
+        var middle = org.betterx.wover.block.api.BlockProperties.TripleShape.MIDDLE;
+        helper.setBlock(pos, moss.defaultBlockState().setValue(shape, middle));
+        var random = net.minecraft.util.RandomSource.create(0);
+        for (int i = 0; i < 64; i++) {
+            moss.randomTick(helper.getBlockState(pos), helper.getLevel(), helper.absolutePos(pos), random);
+        }
+        helper.assertTrue(helper.getBlockState(pos).getValue(shape) == middle,
+                "Cave Moss lost the fully-covered state with both faces open");
+        helper.succeed();
+    }
+
+    @GameTest
+    public void boneMealAdvancesPallidiumAndConsumesOnlyInSurvival(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        BlockPos absolute = helper.absolutePos(pos);
+        var hit = new net.minecraft.world.phys.BlockHitResult(
+                net.minecraft.world.phys.Vec3.atCenterOf(absolute), Direction.UP, absolute, false);
+        var stages = List.of(EndBlocks.PALLIDIUM_TINY, EndBlocks.PALLIDIUM_THIN,
+                EndBlocks.PALLIDIUM_HEAVY, EndBlocks.PALLIDIUM_FULL);
+        for (GameType mode : List.of(GameType.SURVIVAL, GameType.CREATIVE)) {
+            var player = helper.makeMockPlayer(mode);
+            var meal = new ItemStack(Items.BONE_MEAL, stages.size());
+            helper.setBlock(pos, stages.getFirst());
+            for (int i = 0; i < stages.size() - 1; i++) {
+                var stage = (org.betterx.betterend.blocks.PallidiumBlock) stages.get(i);
+                stage.useItemOn(meal, helper.getBlockState(pos), helper.getLevel(), absolute,
+                        player, InteractionHand.MAIN_HAND, hit);
+                helper.assertTrue(helper.getBlockState(pos).is(stages.get(i + 1)), "Pallidium did not grow");
+            }
+            int remaining = mode == GameType.CREATIVE ? stages.size() : 1;
+            var full = (org.betterx.betterend.blocks.PallidiumBlock) stages.getLast();
+            full.useItemOn(meal, helper.getBlockState(pos), helper.getLevel(), absolute,
+                    player, InteractionHand.MAIN_HAND, hit);
+            helper.assertTrue(helper.getBlockState(pos).is(full) && meal.getCount() == remaining,
+                    "Bone meal consumption must match the game mode and stop at full Pallidium");
+        }
+        helper.succeed();
+    }
+    @GameTest
     public void farmersDelightCabinetsAndKnivesLoadInGame(GameTestHelper helper) {
         var level = helper.getLevel();
         var cabinetId = Identifier.tryParse("betterend:dragon_tree_cabinet");
@@ -541,6 +586,31 @@ public final class BetterEndGameTests {
     }
 
     @GameTest
+    public void tallUmbrellaMossDropsOnce(GameTestHelper helper) {
+        var lower = new BlockPos(1, 2, 1);
+        var upper = lower.above();
+        helper.setBlock(lower.below(), EndBlocks.END_MOSS);
+        var level = helper.getLevel();
+        var area = new net.minecraft.world.phys.AABB(helper.absolutePos(lower)).inflate(2);
+        for (var moss : java.util.List.of(EndBlocks.UMBRELLA_MOSS_TALL, EndBlocks.TWISTED_UMBRELLA_MOSS_TALL)) {
+            for (var broken : java.util.List.of(lower, upper)) {
+                var state = moss.defaultBlockState();
+                helper.setBlock(lower, state.setValue(org.betterx.bclib.blocks.BaseDoublePlantBlock.TOP, false));
+                helper.setBlock(upper, state.setValue(org.betterx.bclib.blocks.BaseDoublePlantBlock.TOP, true));
+                helper.assertTrue(level.destroyBlock(helper.absolutePos(broken), true), "Expected to break tall moss");
+                helper.assertTrue(helper.getBlockState(lower).isAir() && helper.getBlockState(upper).isAir(),
+                        "Breaking either half must remove the whole plant");
+                var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area,
+                        entity -> entity.getItem().is(moss.asItem()));
+                int count = drops.stream().mapToInt(entity -> entity.getItem().getCount()).sum();
+                helper.assertTrue(count == 1, "Expected one tall moss from " + moss + " at " + broken + ", got " + count);
+                drops.forEach(net.minecraft.world.entity.item.ItemEntity::discard);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest
     public void shearingSilkMothHiveHarvestsOnce(GameTestHelper helper) {
         var pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, EndBlocks.SILK_MOTH_HIVE.defaultBlockState()
@@ -595,6 +665,10 @@ public final class BetterEndGameTests {
             }
         }
         helper.assertTrue(observed.size() >= 3, "Expected distinct BetterEnd biomes from the active generator, got " + observed);
+        for (String biome : new String[]{"flower_islets", "waterfall_ponds"}) {
+            var id = Identifier.fromNamespaceAndPath("betterend", biome);
+            helper.assertTrue(observed.contains(id), "Active End biome resolver never selected " + id);
+        }
         org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("Active End biome resolver selected {} mod biomes", observed.size());
         helper.succeed();
     }
