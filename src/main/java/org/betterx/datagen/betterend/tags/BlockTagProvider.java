@@ -31,6 +31,7 @@ public class BlockTagProvider extends WoverTagProvider.ForBlocks {
 
     @Override
     public void prepareTags(TagBootstrapContext<Block> context) {
+        context.add(EndTags.PORTALS, EndBlocks.END_PORTAL_BLOCK);
         context.addOptional(BlockTags.MINEABLE_WITH_AXE,
                 TagManager.BLOCKS.makeTag(BetterEnd.C, "farmers_delight_cabinets"));
         context.add(MineableTags.HAMMER, BlockTags.MINEABLE_WITH_PICKAXE);

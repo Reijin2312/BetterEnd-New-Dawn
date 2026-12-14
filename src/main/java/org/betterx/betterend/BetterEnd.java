@@ -1,12 +1,12 @@
 package org.betterx.betterend;
 
+import org.betterx.betterend.integration.Integrations;
 import de.ambertation.wunderlib.network.ClientBoundPacketHandler;
 import org.betterx.betterend.advancements.BECriteria;
 import org.betterx.betterend.api.BetterEndPlugin;
 import org.betterx.betterend.commands.CommandRegistry;
 import org.betterx.betterend.config.Configs;
 import org.betterx.betterend.effects.EndPotions;
-import org.betterx.betterend.integration.Integrations;
 import org.betterx.betterend.network.RitualUpdate;
 import org.betterx.betterend.recipe.builders.InfusionRecipe;
 import org.betterx.betterend.registry.*;
@@ -38,12 +38,9 @@ public class BetterEnd implements ModInitializer {
     public static final ModCore FLAMBOYANT = ModCore.create("flamboyant");
     public static final ModCore HYDROGEN = ModCore.create("hydrogen");
     public static final ModCore DYE_DEPOT = ModCore.create("dye_depot");
-    public static final ModCore PATCHOULI = ModCore.create("patchouli");
-    public static final boolean ENABLE_GUIDEBOOK = false;
     public static final Identifier BYG_ADDITIONS_PACK = C.addDatapack(BYG);
     public static final Identifier NOURISH_ADDITIONS_PACK = C.addDatapack(NOURISH);
     public static final Identifier FLAMBOYANT_ADDITIONS_PACK = C.addDatapack(FLAMBOYANT);
-    public static final Identifier PATCHOULI_ADDITIONS_PACK = ENABLE_GUIDEBOOK ? C.addDatapack(PATCHOULI) : null;
 
     @Override
     public void onInitialize() {
