@@ -6,7 +6,7 @@
       "item": "betterend:thallasium_ingot"
     },
     {
-      "item": "betterend:ender_dust"
+      "tag": "c:dusts/ender_pearl"
     }
   ],
   "result": {

@@ -71,9 +71,6 @@ public class BetterEndDatagen extends WoverDataGenEntryPoint {
         addDatapack(BetterEnd.NOURISH_ADDITIONS_PACK)
                 .addProvider(NourishItemTagProvider::new);
 
-        //Add providers for the patchouli integration
-        addDatapack(BetterEnd.PATCHOULI_ADDITIONS_PACK)
-                .addProvider(PatchouliBookProvider::new);
     }
 
     @Override

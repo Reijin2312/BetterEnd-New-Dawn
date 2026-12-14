@@ -1,5 +1,6 @@
 package org.betterx.betterend.registry;
 
+import org.betterx.betterend.config.FarmersDelightConfig;
 import org.betterx.betterend.integration.FarmersDelightCompat;
 import org.betterx.bclib.api.v3.tag.BCLBlockTags;
 import org.betterx.bclib.blocks.*;
@@ -810,7 +811,7 @@ public class EndBlocks {
     }
 
     static {
-        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
+        if (FarmersDelightConfig.isEnabled() && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
             FarmersDelightCompat.registerCabinets();
         }
     }
