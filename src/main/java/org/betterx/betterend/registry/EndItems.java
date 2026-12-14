@@ -79,9 +79,6 @@ public class EndItems {
             EndItems.prepareItemPath("enchanted_membrane"),
             new EnchantedItem(Items.PHANTOM_MEMBRANE)
     );
-    public static final Item GUIDE_BOOK = BetterEnd.ENABLE_GUIDEBOOK
-            ? registerEndItem(EndItems.prepareItemPath("guidebook"), new GuideBookItem())
-            : Items.AIR;
 
     // Music Discs
     public final static Item MUSIC_DISC_STRANGE_AND_ALIEN = registerEndDisc(

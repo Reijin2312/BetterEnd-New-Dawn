@@ -28,6 +28,7 @@ public class BlockTagProvider extends WoverTagProvider.ForBlocks {
 
     @Override
     public void prepareTags(TagBootstrapContext<Block> context) {
+        context.add(EndTags.PORTALS, EndBlocks.END_PORTAL_BLOCK);
         context.add(CommonBlockTags.END_STONES, Blocks.END_STONE);
         context.add(EndTags.SURVIVES_ON_SHADOW_GRASS, EndBlocks.SHADOW_GRASS);
         context.add(EndTags.SURVIVES_ON_AMBER_MOSS, EndBlocks.AMBER_MOSS);
