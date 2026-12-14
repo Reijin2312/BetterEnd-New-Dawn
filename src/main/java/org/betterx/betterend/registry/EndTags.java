@@ -3,6 +3,7 @@ package org.betterx.betterend.registry;
 import org.betterx.betterend.BetterEnd;
 import org.betterx.wover.tag.api.TagManager;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
@@ -16,6 +17,7 @@ public class EndTags {
     public static final TagKey<Biome> IS_END_HIGH_OR_MIDLAND = TagManager.BIOMES.makeTag(BetterEnd.C, "is_end/high_or_midland");
 
     // Block Tags
+    public static final TagKey<Block> PORTALS = TagManager.BLOCKS.makeTag(Identifier.withDefaultNamespace("portals"));
     public static final TagKey<Block> PEDESTALS = TagManager.BLOCKS.makeTag(BetterEnd.C, "pedestal");
     public static final TagKey<Block> FURNACES = TagManager.BLOCKS.makeCommonTag("player_workstations/furnaces");
     public static final TagKey<Block> SURVIVES_ON_END_MOSS = TagManager.BLOCKS.makeTag(BetterEnd.C, "survives_on/end_moss");
@@ -24,6 +26,7 @@ public class EndTags {
     public static final TagKey<Block> SURVIVES_ON_RUTISCUS = TagManager.BLOCKS.makeTag(BetterEnd.C, "survives_on/rutiscus");
 
     // Item Tags
+    public static final TagKey<Item> ENDER_PEARL_DUSTS = TagManager.ITEMS.makeCommonTag("dusts/ender_pearl");
     public static final TagKey<Item> ALLOYING_IRON = TagManager.ITEMS.makeTag(BetterEnd.C, "alloying_iron");
     public static final TagKey<Item> ALLOYING_GOLD = TagManager.ITEMS.makeTag(BetterEnd.C, "alloying_gold");
     public static final TagKey<Item> ALLOYING_COPPER = TagManager.ITEMS.makeTag(BetterEnd.C, "alloying_copper");
