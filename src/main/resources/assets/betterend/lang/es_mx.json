@@ -784,8 +784,7 @@
     "block.betterend.virid_jadestone_stairs":  "Escaleras de Jadeno Viridis",
     "block.betterend.virid_jadestone_tiles":  "Azulejos de Jadeno Viridis",
     "block.betterend.virid_jadestone_wall":  "Muro de Jadeno Viridis",
-    "book.betterend.landing":  "Una breve guía sobre cómo sobrevivir en las condiciones extremas del End",
-    "book.betterend.subtitle":  "Sobrevive en el End",
+
     "category.rei.damage.amount\u0026dmg":  "Daño de herramienta: %s",
     "category.rei.infusion.time\u0026val":  "Tiempo: %s",
     "effect.betterend.end_veil":  "Velocidad del End",
@@ -848,7 +847,7 @@
     "item.betterend.gelatine":  "Gelatina",
     "item.betterend.glowing_bulb":  "Bulbo Brillante",
     "item.betterend.golden_hammer":  "Martillo de Oro",
-    "item.betterend.guidebook":  "El End para Principiantes",
+
     "item.betterend.hydralux_petal":  "Pétalo de Hidralux",
     "item.betterend.iron_hammer":  "Martillo de Hierro",
     "item.betterend.leather_stripe":  "Tira de Cuero",

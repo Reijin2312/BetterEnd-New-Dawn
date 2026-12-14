@@ -1,5 +1,6 @@
 package org.betterx.betterend.registry;
 
+import org.betterx.betterend.config.FarmersDelightConfig;
 import org.betterx.betterend.integration.FarmersDelightCompat;
 import org.betterx.betterend.integration.VanillaBackportSpears;
 import net.neoforged.fml.ModList;
@@ -76,9 +77,6 @@ public class EndItems {
             "enchanted_membrane",
             new EnchantedItem(Items.PHANTOM_MEMBRANE)
     );
-    public static final Item GUIDE_BOOK = BetterEnd.ENABLE_GUIDEBOOK
-            ? registerEndItem("guidebook", new GuideBookItem())
-            : Items.AIR;
 
     // Music Discs
     public final static Item MUSIC_DISC_STRANGE_AND_ALIEN = registerEndDisc(
@@ -403,7 +401,7 @@ public class EndItems {
     }
 
     static {
-        if (net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) {
+        if (FarmersDelightConfig.isEnabled() && net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) {
             FarmersDelightCompat.registerKnives();
         }
     }

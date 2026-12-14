@@ -887,8 +887,7 @@
     "block.betterend.virid_jadestone_stairs": "Escalier en pierre de jade verte",
     "block.betterend.virid_jadestone_tiles": "Pierre de jade verte carrelée",
     "block.betterend.virid_jadestone_wall": "Muret de pierre de jade verte",
-    "book.betterend.landing": "Un petit guide pour survivre dans les conditions extrêmes de l'End.",
-    "book.betterend.subtitle": "Survivre dans l'End",
+
     "category.rei.damage.amount&dmg": "Dégâts de l'outil : %s",
     "category.rei.infusion.time&val": "Temps : %s",
     "description.config.betterend.generator.structure.generate_central_island": "Générer l'île centrale de l'End.",
@@ -968,7 +967,7 @@
     "item.betterend.gelatine": "Gélatine",
     "item.betterend.glowing_bulb": "Bulbe lumineux",
     "item.betterend.golden_hammer": "Marteau de forgeron en or",
-    "item.betterend.guidebook": "L'End pour les nuls",
+
     "item.betterend.handle_attachment_smithing_template": "Modèle de forge",
     "item.betterend.hydralux_petal": "Pétale d'hydralux",
     "item.betterend.iron_hammer": "Marteau de forgeron en fer",
@@ -1139,7 +1138,7 @@
     "title.config.betterend.client.rendering.custom_sky": "Ciel personnalisé",
     "title.config.betterend.client.rendering.sulfur_water_color": "Colorer l'eau soufrée",
     "title.config.betterend.generator.cosmetic.change_chorus_plant": "Changer la plante de chorus",
-    "title.config.betterend.generator.entity.give_guide_book": "Donner le guide en entrant dans une passerelle de l'End",
+
     "title.config.betterend.generator.entity.has_dragon_fights": "Autoriser les combats contre le dragon",
     "title.config.betterend.generator.entity.spawn.has_spawn": "Remplacer le point d'apparition par défaut",
     "title.config.betterend.generator.generator.use_new_generator": "Utiliser les règles de génération améliorées",

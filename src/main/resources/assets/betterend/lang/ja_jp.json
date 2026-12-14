@@ -818,8 +818,7 @@
     "block.betterend.virid_jadestone_stairs":  "トキワヒスイの階段",
     "block.betterend.virid_jadestone_tiles":  "トキワヒスイのタイル",
     "block.betterend.virid_jadestone_wall":  "トキワヒスイの塀",
-    "book.betterend.landing":  "エンドにおける過酷な環境で生き残る為の短いガイドブック",
-    "book.betterend.subtitle":  "ジ・エンドを生き延びる",
+
     "category.rei.damage.amount\u0026dmg":  "ツールダメージ: %s",
     "category.rei.infusion.time\u0026val":  "時間: %s",
     "category.betterend.jei.alloying_fuel":  "合金燃料",
@@ -915,7 +914,7 @@
     "item.betterend.gelatine":  "ゼラチン",
     "item.betterend.glowing_bulb":  "煌めく球根",
     "item.betterend.golden_hammer":  "金の鍛冶ハンマー",
-    "item.betterend.guidebook":  "ジ・エンドの歩き方",
+
     "item.betterend.handle_attachment_smithing_template":  "鍛冶型",
     "item.betterend.helix_tree_boat":  "ヘリクスツリーのボート",
     "item.betterend.helix_tree_chest_boat":  "チェスト付きのヘリクスツリーのボート",
@@ -1112,7 +1111,7 @@
     "title.config.betterend.client.rendering.custom_sky":  "カスタムスカイ",
     "title.config.betterend.client.rendering.sulfur_water_color":  "硫黄の水の色合いを有効化",
     "title.config.betterend.generator.cosmetic.change_chorus_plant":  "コーラスプラントの見た目を変更",
-    "title.config.betterend.generator.entity.give_guide_book":  "エンドゲートウェイに入った際にガイドブックを与える",
+
     "title.config.betterend.generator.entity.has_dragon_fights":  "ドラゴンとの戦闘を許可",
     "title.config.betterend.generator.entity.spawn.has_spawn":  "デフォルトのスポーン位置を上書き",
     "title.config.betterend.generator.generator.use_new_generator":  "改良された生成ルールを使用",
