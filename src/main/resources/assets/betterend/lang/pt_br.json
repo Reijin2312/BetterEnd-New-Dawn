@@ -1,9 +1,6 @@
 {
     "itemGroup.betterend.end_items":  "Better End: Itens",
     "itemGroup.betterend.end_blocks":  "Better End: Blocos",
-    "item.betterend.guidebook":  "The End para Leigos",
-    "book.betterend.landing":  "Um pequeno guia sobre como sobreviver nas condições extremas do End.",
-    "book.betterend.subtitle":  "Sobreviva no End",
     "category.rei.damage.amount\u0026dmg":  "Danos na ferramenta: %s",
     "category.rei.infusion.time\u0026val":  "Tempo: %s",
     "biome.betterend.foggy_mushroomland":  "Terras de Cogumelos Neovoada",
