@@ -864,8 +864,7 @@
     "block.betterend.virid_jadestone_stairs":  "Сходи з зеленого жадеїту",
     "block.betterend.virid_jadestone_tiles":  "Кахлі з зеленого жадеїту",
     "block.betterend.virid_jadestone_wall":  "Огорожа з зеленого жадеїту",
-    "book.betterend.landing":  "Короткий посібник із виживання в екстремальних умовах Енду.",
-    "book.betterend.subtitle":  "Вижити в Енді",
+
     "betterend.jei.alloying.experience_time":  "%s XP | %s s",
     "betterend.jei.container.alloying":  "РЎРїР»Р°РІР»РµРЅРЅСЏ С‚Р° РїРµСЂРµРїР»Р°РІРєР°",
     "betterend.jei.container.anvil":  "Р РµС†РµРїС‚Рё РЅР° РєРѕРІР°РґР»С–",
@@ -951,7 +950,7 @@
     "item.betterend.gelatine":  "Желатин",
     "item.betterend.glowing_bulb":  "Сяюча цибулина",
     "item.betterend.golden_hammer":  "Золотий молот",
-    "item.betterend.guidebook":  "Енд для чайників",
+
     "item.betterend.handle_attachment_smithing_template":  "РљРѕРІР°Р»СЊСЃСЊРєРёР№ С€Р°Р±Р»РѕРЅ",
     "item.betterend.hydralux_petal":  "Пелюстка гідралюксу",
     "item.betterend.iron_hammer":  "Залізний молот",

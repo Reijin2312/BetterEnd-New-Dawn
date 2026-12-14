@@ -2,8 +2,8 @@
   "type": "minecraft:block",
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "farmersdelight"
+      "type": "neoforge:item_exists",
+      "item": "betterend:jellyshroom_cabinet"
     }
   ],
   "pools": [
