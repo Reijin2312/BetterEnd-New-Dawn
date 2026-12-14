@@ -1,9 +1,6 @@
 {
     "itemGroup.betterend.end_items":  "Better End: Objetos",
     "itemGroup.betterend.end_blocks":  "Better End: Bloques",
-    "item.betterend.guidebook":  "El End para Bobos",
-    "book.betterend.landing":  "Una pequeña guía para sobrevivir en las condiciones exstremas del End.",
-    "book.betterend.subtitle":  "Sobrevivir en el End",
     "category.rei.damage.amount\u0026dmg":  "Daño de la herramienta: %s",
     "category.rei.infusion.time\u0026val":  "Tiempo: %s",
     "biome.betterend.foggy_mushroomland":  "Tierra de Setas Nublada",
