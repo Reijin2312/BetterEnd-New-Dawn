@@ -4,6 +4,7 @@ import org.betterx.bclib.recipes.BCLRecipeBuilder;
 import org.betterx.betterend.BetterEnd;
 import org.betterx.betterend.registry.EndBlocks;
 import org.betterx.betterend.registry.EndItems;
+import org.betterx.betterend.registry.EndTags;
 import org.betterx.wover.core.api.ModCore;
 import org.betterx.wover.datagen.api.provider.WoverRecipeProvider;
 
@@ -72,7 +73,8 @@ public class AlloyingRecipesProvider extends WoverRecipeProvider {
                         .setSmeltTime(1000)
                         .build(context);
         BCLRecipeBuilder.alloying(BetterEnd.C.mk("terminite_ingot"), EndBlocks.TERMINITE.ingot)
-                        .setInput(Items.IRON_INGOT, EndItems.ENDER_DUST)
+                        .setPrimaryInput(Items.IRON_INGOT)
+                        .setSecondaryInput(EndTags.ENDER_PEARL_DUSTS)
                         .outputCount(1)
                         .setExperience(2.5F)
                         .setSmeltTime(450)
@@ -84,7 +86,8 @@ public class AlloyingRecipesProvider extends WoverRecipeProvider {
                         .setSmeltTime(850)
                         .build(context);
         BCLRecipeBuilder.alloying(BetterEnd.C.mk("terminite_ingot_thallasium"), EndBlocks.TERMINITE.ingot)
-                        .setInput(EndBlocks.THALLASIUM.ingot, EndItems.ENDER_DUST)
+                        .setPrimaryInput(EndBlocks.THALLASIUM.ingot)
+                        .setSecondaryInput(EndTags.ENDER_PEARL_DUSTS)
                         .outputCount(1)
                         .setExperience(2.5F)
                         .setSmeltTime(450)
