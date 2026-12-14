@@ -3,7 +3,7 @@
   "experience": 2.5,
   "ingredients": [
     "betterend:thallasium_ingot",
-    "betterend:ender_dust"
+    "#c:dusts/ender_pearl"
   ],
   "result": {
     "item": "betterend:terminite_ingot"

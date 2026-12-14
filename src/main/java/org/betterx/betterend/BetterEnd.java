@@ -5,6 +5,7 @@ import org.betterx.betterend.advancements.BECriteria;
 import org.betterx.betterend.api.BetterEndPlugin;
 import org.betterx.betterend.commands.CommandRegistry;
 import org.betterx.betterend.config.Configs;
+import org.betterx.betterend.config.FarmersDelightConfig;
 import org.betterx.betterend.effects.EndPotions;
 import org.betterx.betterend.effects.EndStatusEffects;
 import org.betterx.betterend.integration.Integrations;
@@ -38,19 +39,14 @@ public class BetterEnd {
     public static final ModCore NOURISH = ModCore.create("nourish");
     public static final ModCore FLAMBOYANT = ModCore.create("flamboyant");
     public static final ModCore DYE_DEPOT = ModCore.create("dye_depot");
-    public static final ModCore PATCHOULI = ModCore.create("patchouli");
     public static final ModCore HYDROGEN = ModCore.create("hydrogen");
     public static final ModCore TRINKETS_CORE = ModCore.create("trinkets");
-    public static final boolean ENABLE_GUIDEBOOK = false;
     public static final Identifier BYG_ADDITIONS_PACK = C.addDatapack(BYG);
     public static final Identifier NOURISH_ADDITIONS_PACK = C.addDatapack(NOURISH);
     public static final Identifier FLAMBOYANT_ADDITIONS_PACK = C.addDatapack(FLAMBOYANT);
-    public static final Identifier PATCHOULI_ADDITIONS_PACK = ENABLE_GUIDEBOOK
-            ? C.addDatapack(PATCHOULI)
-            : null;
 
     public BetterEnd(IEventBus modBus) {
-        if (net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) {
+        if (FarmersDelightConfig.isEnabled() && net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) {
             modBus.addListener(org.betterx.betterend.integration.FarmersDelightCompat::addCabinetsToBlockEntityType);
         }
         C.registerDatapackListener(modBus);
