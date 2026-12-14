@@ -18,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.level.Level;
 import org.betterx.betterend.blocks.entities.EternalPedestalEntity;
+import org.betterx.betterend.config.FarmersDelightConfig;
 import org.betterx.betterend.registry.EndBlocks;
 import org.slf4j.LoggerFactory;
 
@@ -59,7 +60,7 @@ public final class BetterEndClientGameTest implements FabricClientGameTest {
             BetterEndWorkshopClientTest.run(test, server, WORKBENCH);
             checkWoodenContentTabs(test);
             checkWoodenChest(test, server, "betterend:dragon_tree_chest");
-            if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
+            if (FarmersDelightConfig.isEnabled() && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
                 checkWoodenChest(test, server, "betterend:dragon_tree_cabinet");
             }
             checkPortal(test, server);

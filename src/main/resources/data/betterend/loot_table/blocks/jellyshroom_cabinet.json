@@ -16,10 +16,9 @@
   ],
   "fabric:load_conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "farmersdelight"
-      ]
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": ["betterend:jellyshroom_cabinet"]
     }
   ]
 }
