@@ -1,6 +1,7 @@
 package org.betterx.betterend.registry;
 import java.util.List;
 
+import org.betterx.betterend.config.FarmersDelightConfig;
 import org.betterx.betterend.integration.FarmersDelightCompat;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -345,7 +346,7 @@ public class EndBlocks {
         if (blocksRegistered) return;
         blocksRegistered = true;
 
-        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
+        if (FarmersDelightConfig.isEnabled() && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
             FarmersDelightCompat.registerCabinets();
         }
         ENDSTONE_DUST = registerBlock(EndBlocks.prepareBlockPath("endstone_dust"), new EndstoneDustBlock());
