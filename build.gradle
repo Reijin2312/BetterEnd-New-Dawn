@@ -199,7 +199,6 @@ dependencies {
     // run against the full jar
     modRuntimeOnly "mcp.mobius.waila:wthit:fabric-${project.wthit_version}"
 
-    //1.19.3 modApi "vazkii.patchouli:Patchouli:${project.patchouli_version}"
     println "Using local BCLib: ${local_bclib}"
     if (local_bclib) {
         implementation project(path: ":BCLib", configuration: 'dev')

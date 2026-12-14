@@ -26,6 +26,7 @@ public class ItemTagProvider extends WoverTagProvider.ForItems {
 
     @Override
     public void prepareTags(ItemTagBootstrapContext context) {
+        context.add(EndTags.ENDER_PEARL_DUSTS, EndItems.ENDER_DUST);
         EndItems.getModItems().forEach(item -> {
             if (item instanceof EndHammerItem) {
                 context.add(CommonItemTags.HAMMERS, item);

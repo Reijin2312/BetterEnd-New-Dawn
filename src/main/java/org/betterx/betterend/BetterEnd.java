@@ -35,12 +35,10 @@ public class BetterEnd implements ModInitializer {
     public static final ModCore BYG = ModCore.create("byg");
     public static final ModCore NOURISH = ModCore.create("nourish");
     public static final ModCore FLAMBOYANT = ModCore.create("flamboyant");
-    public static final ModCore PATCHOULI = ModCore.create("patchouli");
     public static final ModCore HYDROGEN = ModCore.create("hydrogen");
     public static final ResourceLocation BYG_ADDITIONS_PACK = C.addDatapack(BYG);
     public static final ResourceLocation NOURISH_ADDITIONS_PACK = C.addDatapack(NOURISH);
     public static final ResourceLocation FLAMBOYANT_ADDITIONS_PACK = C.addDatapack(FLAMBOYANT);
-    public static final ResourceLocation PATCHOULI_ADDITIONS_PACK = C.addDatapack(PATCHOULI);
 
     @Override
     public void onInitialize() {
