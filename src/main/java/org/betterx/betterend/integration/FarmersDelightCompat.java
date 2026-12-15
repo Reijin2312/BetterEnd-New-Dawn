@@ -51,9 +51,14 @@ public final class FarmersDelightCompat {
     }
 
     public static void registerKnives() {
-        EndItems.registerEndTool(EndItems.prepareItemPath("thallasium_knife"), knife("thallasium_knife", EndToolMaterial.THALLASIUM.toolMaterial(), false));
-        EndItems.registerEndTool(EndItems.prepareItemPath("terminite_knife"), knife("terminite_knife", EndToolMaterial.TERMINITE.toolMaterial(), false));
-        EndItems.registerEndTool(EndItems.prepareItemPath("aeternium_knife"), knife("aeternium_knife", EndToolMaterial.AETERNIUM.toolMaterial(), true));
+        registerKnife("thallasium_knife", EndToolMaterial.THALLASIUM.toolMaterial(), false);
+        registerKnife("terminite_knife", EndToolMaterial.TERMINITE.toolMaterial(), false);
+        registerKnife("aeternium_knife", EndToolMaterial.AETERNIUM.toolMaterial(), true);
+    }
+
+    private static void registerKnife(String name, ToolMaterial tier, boolean fireResistant) {
+        var item = knife(name, tier, fireResistant);
+        EndItems.getItemRegistry().registerAsTool(name, item);
     }
 
     private static KnifeItem knife(String name, ToolMaterial tier, boolean fireResistant) {
