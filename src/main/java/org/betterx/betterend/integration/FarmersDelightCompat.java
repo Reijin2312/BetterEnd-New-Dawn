@@ -1,5 +1,6 @@
 package org.betterx.betterend.integration;
 
+import org.betterx.betterend.BetterEnd;
 import org.betterx.betterend.item.material.EndToolMaterial;
 import org.betterx.betterend.registry.EndBlocks;
 import org.betterx.betterend.registry.EndItems;
@@ -42,13 +43,19 @@ public final class FarmersDelightCompat {
     }
 
     public static void registerKnives() {
-        EndItems.registerEndTool(EndItems.prepareItemPath("thallasium_knife"), knife(EndToolMaterial.THALLASIUM.toolMaterial(), false));
-        EndItems.registerEndTool(EndItems.prepareItemPath("terminite_knife"), knife(EndToolMaterial.TERMINITE.toolMaterial(), false));
-        EndItems.registerEndTool(EndItems.prepareItemPath("aeternium_knife"), knife(EndToolMaterial.AETERNIUM.toolMaterial(), true));
+        registerKnife("thallasium_knife", EndToolMaterial.THALLASIUM.toolMaterial(), false);
+        registerKnife("terminite_knife", EndToolMaterial.TERMINITE.toolMaterial(), false);
+        registerKnife("aeternium_knife", EndToolMaterial.AETERNIUM.toolMaterial(), true);
     }
 
-    private static KnifeItem knife(ToolMaterial tier, boolean fireResistant) {
-        var properties = new Item.Properties();
+    private static void registerKnife(String name, ToolMaterial tier, boolean fireResistant) {
+        var item = knife(name, tier, fireResistant);
+        EndItems.getItemRegistry().registerAsTool(name, item);
+    }
+
+    private static KnifeItem knife(String name, ToolMaterial tier, boolean fireResistant) {
+        var id = ResourceKey.create(Registries.ITEM, BetterEnd.C.mk(name));
+        var properties = new Item.Properties().setId(id);
         if (fireResistant) properties.fireResistant();
         return new KnifeItem(tier, properties);
     }
