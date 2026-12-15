@@ -47,19 +47,24 @@ public final class FarmersDelightCompat {
     }
 
     public static void registerKnives() {
-        EndItems.registerEndTool(EndItems.prepareItemPath("thallasium_knife"), knife("thallasium_knife", EndToolMaterial.THALLASIUM.toolMaterial(), false));
-        EndItems.registerEndTool(EndItems.prepareItemPath("terminite_knife"), knife("terminite_knife", EndToolMaterial.TERMINITE.toolMaterial(), false));
-        EndItems.registerEndTool(EndItems.prepareItemPath("aeternium_knife"), knife("aeternium_knife", EndToolMaterial.AETERNIUM.toolMaterial(), true));
+        registerKnife("thallasium_knife", EndToolMaterial.THALLASIUM.toolMaterial(), false);
+        registerKnife("terminite_knife", EndToolMaterial.TERMINITE.toolMaterial(), false);
+        registerKnife("aeternium_knife", EndToolMaterial.AETERNIUM.toolMaterial(), true);
+    }
+
+    private static void registerKnife(String name, ToolMaterial tier, boolean fireResistant) {
+        var item = knife(name, tier, fireResistant);
+        EndItems.getItemRegistry().registerAsTool(name, item);
     }
 
     private static KnifeItem knife(String name, ToolMaterial tier, boolean fireResistant) {
+        var id = ResourceKey.create(Registries.ITEM, BetterEnd.C.mk(name));
         if (NEO_VER_KNIFE == null) {
-            var properties = ModItems.knifeItem(tier);
+            var properties = ModItems.knifeItem(tier).setId(id);
             if (fireResistant) properties.fireResistant();
             return new KnifeItem(properties);
         }
 
-        var id = ResourceKey.create(Registries.ITEM, BetterEnd.C.mk(name));
         var properties = tier.applyToolProperties(
                 new Item.Properties().setId(id).useItemDescriptionPrefix(),
                 ModTags.Blocks.MINEABLE_WITH_KNIFE,
