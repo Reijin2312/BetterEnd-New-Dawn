@@ -18,17 +18,21 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      TARGET_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
       - name: Publish completed mirrors
         shell: bash
         run: |
           set -euo pipefail
           gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '
-            .[] | select(.draft and (.tag_name | startswith("modrinth/")) and
-            ((.body // "") | endswith("<!-- modrinth-mirror-ready -->")) and
-            (.assets | length > 0) and all(.assets[]; .state == "uploaded")) | .id
-          ' | while read -r id; do
+            .[] | select(.draft and ((.body // "") | endswith("<!-- modrinth-mirror-ready -->"))
+            and (.assets | length > 0) and all(.assets[]; .state == "uploaded"))
+            | . as $release
+            | (($release.body // "") | capture("(?m)^<!-- mirror-tag: (?<tag>v[A-Za-z0-9._+-]+-modrinth-[A-Za-z0-9]+) -->$")) as $metadata
+            | [$release.id, $metadata.tag] | @tsv
+          ' | while IFS=$'\t' read -r id tag; do
             gh api "repos/$GH_REPO/releases/$id" -X PATCH \
+              -f tag_name="$tag" -f target_commitish="$TARGET_BRANCH" \
               -F draft=false -f make_latest=false --jq '"Published " + .html_url'
             sleep 2
           done
