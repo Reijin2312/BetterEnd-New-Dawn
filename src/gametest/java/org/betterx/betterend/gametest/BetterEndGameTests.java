@@ -74,6 +74,7 @@ public final class BetterEndGameTests {
         if (System.getProperty("betterx.clientGameTest.result") != null) return;
         Holder<TestEnvironmentDefinition> environment = event.registerEnvironment(
                 id("upstream_regressions"), new TestEnvironmentDefinition.AllOf());
+        register(event, environment, "biome_config_keeps_disabled_biomes", BetterEndGameTests::biomeConfigKeepsDisabledBiomes);
         register(event, environment, "november_structures_and_worldgen_tuning_are_loaded", BetterEndGameTests::novemberStructuresAndWorldgenTuningAreLoaded);
         register(event, environment, "paths_restore_their_end_terrain", BetterEndGameTests::pathsRestoreTheirEndTerrain);
         register(event, environment, "late_pedestal_has_block_entity", BetterEndGameTests::latePedestalHasBlockEntity);
@@ -743,6 +744,15 @@ public final class BetterEndGameTests {
             throw new AssertionError("Packaged data failed to load. Recipes: " + missingRecipes + ", loot tables: " + missingLoot);
         }
         org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("Loaded all {} mod recipes and {} loot tables", recipeIds.size(), lootIds.size());
+        helper.succeed();
+    }
+
+    public static void biomeConfigKeepsDisabledBiomes(GameTestHelper helper) {
+        try {
+            org.betterx.betterend.config.BiomeConfigMigrationTest.run();
+        } catch (java.io.IOException exception) {
+            throw new java.io.UncheckedIOException(exception);
+        }
         helper.succeed();
     }
 }
