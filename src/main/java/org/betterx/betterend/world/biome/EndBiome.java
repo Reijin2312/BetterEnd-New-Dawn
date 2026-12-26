@@ -65,6 +65,16 @@ public class EndBiome extends WoverBiomeData implements SurfaceMaterialProvider 
         return CODEC;
     }
 
+    @Override
+    public float genChance() {
+        return super.genChance() * Configs.BIOMES_TOGGLE.frequency(biomeKey);
+    }
+
+    @Override
+    public float horizontalSizeMultiplier() {
+        return Configs.BIOMES_TOGGLE.size(biomeKey);
+    }
+
     public boolean isEnabled() {
         return Configs.BIOMES_TOGGLE.isEnabled(biomeKey);
     }
