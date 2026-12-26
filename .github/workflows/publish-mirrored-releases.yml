@@ -1,0 +1,34 @@
+name: Publish mirrored releases
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '29 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-mirrored-releases
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish completed mirrors
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '
+            .[] | select(.draft and (.tag_name | startswith("modrinth/")) and
+            ((.body // "") | endswith("<!-- modrinth-mirror-ready -->")) and
+            (.assets | length > 0) and all(.assets[]; .state == "uploaded")) | .id
+          ' | while read -r id; do
+            gh api "repos/$GH_REPO/releases/$id" -X PATCH \
+              -F draft=false -f make_latest=false --jq '"Published " + .html_url'
+            sleep 2
+          done
