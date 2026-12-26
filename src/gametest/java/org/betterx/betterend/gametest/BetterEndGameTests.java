@@ -1,5 +1,9 @@
 package org.betterx.betterend.gametest;
 
+import org.betterx.betterend.config.FarmersDelightConfig;
+import net.neoforged.fml.ModList;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.component.DataComponents;
 import org.betterx.bclib.config.Configs;
 import org.betterx.bclib.config.WoodenContent;
 import net.minecraft.world.item.BlockItem;
@@ -69,6 +73,8 @@ public final class BetterEndGameTests {
         if (System.getProperty("betterx.clientGameTest.result") != null) return;
         Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(
                 id("upstream_regressions"), new TestEnvironmentDefinition.AllOf());
+        register(event, environment, "farmers_delight_cabinets_and_knives_load_in_game", BetterEndGameTests::farmersDelightCabinetsAndKnivesLoadInGame);
+        register(event, environment, "biome_config_keeps_disabled_biomes", BetterEndGameTests::biomeConfigKeepsDisabledBiomes);
         register(event, environment, "november_structures_and_worldgen_tuning_are_loaded", BetterEndGameTests::novemberStructuresAndWorldgenTuningAreLoaded);
         register(event, environment, "paths_restore_their_end_terrain", BetterEndGameTests::pathsRestoreTheirEndTerrain);
         register(event, environment, "late_pedestal_has_block_entity", BetterEndGameTests::latePedestalHasBlockEntity);
@@ -718,5 +724,88 @@ public final class BetterEndGameTests {
         }
         org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("Loaded all {} mod recipes and {} loot tables", recipeIds.size(), lootIds.size());
         helper.succeed();
+    }
+
+    public static void biomeConfigKeepsDisabledBiomes(GameTestHelper helper) {
+        try {
+            org.betterx.betterend.config.BiomeConfigMigrationTest.run();
+        } catch (java.io.IOException exception) {
+            throw new java.io.UncheckedIOException(exception);
+        }
+        helper.succeed();
+    }
+
+    public static void farmersDelightCabinetsAndKnivesLoadInGame(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var cabinetId = Identifier.tryParse("betterend:dragon_tree_cabinet");
+        var knifeId = Identifier.tryParse("betterend:thallasium_knife");
+        boolean installed = (FarmersDelightConfig.isEnabled() && ModList.get().isLoaded("farmersdelight"));
+        var cabinet = BuiltInRegistries.BLOCK.getOptional(cabinetId);
+        var knife = BuiltInRegistries.ITEM.getOptional(knifeId);
+        helper.assertTrue(cabinet.isPresent() == installed && knife.isPresent() == installed,
+                "Farmer's Delight entries must follow the installed mod");
+        for (var itemId : java.util.List.of(cabinetId, knifeId)) {
+            var recipeId = itemId.withPath("compat/farmersdelight/" + itemId.getPath());
+            helper.assertTrue(level.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, recipeId)).isPresent() == installed,
+                    "Wrong availability of " + recipeId);
+        }
+        if (installed) {
+            var pos = new BlockPos(1, 1, 1);
+            helper.setBlock(pos, cabinet.orElseThrow());
+            helper.assertTrue(level.getBlockState(helper.absolutePos(pos)).is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE),
+                    "The Farmer's Delight cabinet must be mineable with an axe");
+            var blockEntity = level.getBlockEntity(helper.absolutePos(pos));
+            helper.assertTrue(blockEntity instanceof Container && blockEntity.getType().isValid(level.getBlockState(helper.absolutePos(pos))),
+                    "The Farmer's Delight cabinet block entity must support the new block");
+            var storage = (Container) blockEntity;
+            storage.setItem(0, new ItemStack(net.minecraft.world.item.Items.STICK, 3));
+            helper.assertTrue(storage.getItem(0).getCount() == 3, "Cabinet must store its inventory");
+            var stoveId = Identifier.tryParse("farmersdelight:stove");
+            var stove = BuiltInRegistries.ITEM.getOptional(stoveId).orElseThrow().getDefaultInstance();
+            helper.assertTrue(stoveId.equals(stove.get(DataComponents.ITEM_MODEL)),
+                    "Farmer's Delight stove must keep its own item model when knives are registered");
+            var stack = new ItemStack(knife.orElseThrow());
+            helper.assertTrue(knifeId.equals(stack.get(DataComponents.ITEM_MODEL)),
+                    "The knife must keep its own item model");
+            var attributes = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
+            helper.assertTrue(attributes != null && !attributes.modifiers().isEmpty(),
+                    "The knife must keep its attack attributes");
+            var knives = TagKey.create(Registries.ITEM, Identifier.tryParse("c:tools/knife"));
+            helper.assertTrue(stack.is(knives) && stack.isDamageableItem(), "The knife must support durability and cutting recipes");
+            var ironKnife = BuiltInRegistries.ITEM.getOptional(Identifier.tryParse("farmersdelight:iron_knife")).orElseThrow();
+            helper.assertTrue(stack.getItem().getClass() == ironKnife.getClass(),
+                    "The knife must use the installed Farmer's Delight implementation");
+            helper.assertTrue(stack.getMaxDamage() == org.betterx.betterend.item.material.EndToolMaterial.THALLASIUM.toolMaterial().durability(),
+                    "The knife must keep the durability of its BetterX material");
+            var referenceWeapon = ironKnife.getDefaultInstance().get(DataComponents.WEAPON);
+            helper.assertTrue(referenceWeapon != null && referenceWeapon.equals(stack.get(DataComponents.WEAPON)),
+                    "The knife must take the same durability loss on attack as Farmer's Delight knives");
+            cutBeefOnFarmersDelightBoard(helper, stack);
+        }
+        helper.succeed();
+    }
+
+    private static void cutBeefOnFarmersDelightBoard(GameTestHelper helper, ItemStack knife) {
+        var level = helper.getLevel();
+        var boardId = Identifier.fromNamespaceAndPath("farmersdelight", "cutting_board");
+        var boardBlock = BuiltInRegistries.BLOCK.getOptional(boardId).orElseThrow();
+        var boardPos = new BlockPos(2, 1, 1);
+        helper.setBlock(boardPos.below(), net.minecraft.world.level.block.Blocks.STONE);
+        helper.setBlock(boardPos, boardBlock);
+        var board = (vectorwing.farmersdelight.common.block.entity.CuttingBoardBlockEntity)
+                level.getBlockEntity(helper.absolutePos(boardPos));
+        helper.assertTrue(board != null, "Missing Farmer's Delight cutting board entity");
+        var leftover = board.addItem(new ItemStack(net.minecraft.world.item.Items.BEEF));
+        helper.assertTrue(leftover.isEmpty(), "The cutting board must accept the test ingredient");
+        helper.assertTrue(board.processStoredItemUsingTool(knife, null), "The cutting board rejected the mod's knife");
+        helper.assertTrue(board.isEmpty() && knife.getDamageValue() == 1,
+                "A cut must consume the ingredient and use one point of durability");
+        var mincedBeef = BuiltInRegistries.ITEM.getOptional(
+                Identifier.fromNamespaceAndPath("farmersdelight", "minced_beef")).orElseThrow();
+        var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(helper.absolutePos(boardPos)).inflate(1.0),
+                item -> item.getItem().is(mincedBeef));
+        helper.assertTrue(drops.stream().mapToInt(drop -> drop.getItem().getCount()).sum() == 2,
+                "The actual Farmer's Delight recipe must drop two pieces of minced beef");
     }
 }

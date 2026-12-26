@@ -1,5 +1,8 @@
 package org.betterx.betterend.registry;
 
+import org.betterx.betterend.config.FarmersDelightConfig;
+import org.betterx.betterend.integration.FarmersDelightCompat;
+
 import org.betterx.bclib.BCLib;
 import org.betterx.bclib.api.v2.ComposterAPI;
 import org.betterx.bclib.behaviours.BehaviourBuilders;
@@ -423,5 +426,11 @@ public class EndItems {
 
     public static Item.Properties defaultSettings() {
         return new Item.Properties();
+    }
+
+    static {
+        if (FarmersDelightConfig.isEnabled() && net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) {
+            FarmersDelightCompat.registerKnives();
+        }
     }
 }

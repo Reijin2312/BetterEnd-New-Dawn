@@ -1,5 +1,7 @@
 package org.betterx.betterend;
 
+import org.betterx.betterend.config.FarmersDelightConfig;
+
 import de.ambertation.wunderlib.network.ClientBoundPacketHandler;
 import org.betterx.betterend.advancements.BECriteria;
 import org.betterx.betterend.api.BetterEndPlugin;
@@ -45,6 +47,9 @@ public class BetterEnd {
     public static final Identifier FLAMBOYANT_ADDITIONS_PACK = C.addDatapack(FLAMBOYANT);
 
     public BetterEnd(IEventBus modBus) {
+        if (FarmersDelightConfig.isEnabled() && net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) {
+            modBus.addListener(org.betterx.betterend.integration.FarmersDelightCompat::addCabinetsToBlockEntityType);
+        }
         C.registerDatapackListener(modBus);
         modBus.addListener(EndSounds::register);
         modBus.addListener(RegisterEvent.class, EndEntities::onRegister);

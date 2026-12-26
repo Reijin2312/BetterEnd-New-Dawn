@@ -1,5 +1,7 @@
 package org.betterx.datagen.betterend.tags;
 
+import org.betterx.betterend.BetterEnd;
+import org.betterx.wover.tag.api.TagManager;
 import org.betterx.betterend.complexmaterials.MaterialManager;
 import org.betterx.betterend.registry.EndBlocks;
 import org.betterx.betterend.registry.EndTags;
@@ -28,6 +30,8 @@ public class BlockTagProvider extends WoverTagProvider.ForBlocks {
 
     @Override
     public void prepareTags(TagBootstrapContext<Block> context) {
+        context.addOptional(BlockTags.MINEABLE_WITH_AXE,
+                TagManager.BLOCKS.makeTag(BetterEnd.C, "farmers_delight_cabinets"));
         context.add(EndTags.PORTALS, EndBlocks.END_PORTAL_BLOCK);
         context.add(CommonBlockTags.END_STONES, Blocks.END_STONE);
         context.add(EndTags.SURVIVES_ON_SHADOW_GRASS, EndBlocks.SHADOW_GRASS);
