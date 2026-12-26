@@ -6,10 +6,12 @@
 
 [![CurseForge Downloads](https://img.shields.io/curseforge/dt/1422294?logo=curseforge\&label=CurseForge%20Downloads\&color=F16436)](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge)
 [![GitHub Issues](https://img.shields.io/github/issues/Reijin2312/BetterEnd-New-Dawn?logo=github)](https://github.com/Reijin2312/BetterEnd-New-Dawn/issues)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%201.21.11%20%7C%2026.1.x-62B47A)](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge/files)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%201.21.11%20%7C%2026.1%E2%80%9326.4.1-62B47A)](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge/files)
 [![Loaders](https://img.shields.io/badge/Loaders-NeoForge%20%7C%20Fabric%20%7C%20Quilt-5C6BC0)](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge)
 [![Code License](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
+[Modrinth](https://modrinth.com/mod/betterend-neoforge)
+·
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge)
 ·
 [Downloads](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge/files)
@@ -39,19 +41,24 @@ BetterEnd expands and refreshes The End with new biomes, plants, mobs, structure
 
 ## Supported versions
 
-| Minecraft version | Mod loader     | Source branch                                                                          |
-| ----------------- | -------------- | -------------------------------------------------------------------------------------- |
-| 1.21.1            | NeoForge       | [`main`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/main)                   |
-| 1.21.1            | Fabric / Quilt | [`fabric-1.21.1`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/fabric-1.21.1) |
-| 1.21.11           | NeoForge       | [`port/1.21.11`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/port/1.21.11)   |
-| 26.1–26.1.2       | NeoForge       | [`26.1`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/26.1)                   |
+| Minecraft | Java | NeoForge source | Fabric source |
+| --- | --- | --- | --- |
+| 1.21.1 | 21 | [`main`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/main) | [`fabric-1.21.1`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/fabric-1.21.1) |
+| 1.21.11 | 21 | [`port/1.21.11`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/port/1.21.11) | [`1.21.11-fabric`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/1.21.11-fabric) |
+| 26.1–26.1.2 | 25 | [`26.1`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/26.1) | [`26.1-fabric`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/26.1-fabric) |
+| 26.2 | 25 | [`26.2`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/26.2) | [`26.2-fabric`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/26.2-fabric) |
+| 26.3 | 25 | [`26.3`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/26.3) | [`26.3-fabric`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/26.3-fabric) |
+| 26.4–26.4.1 | 25 | [`26.4`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/26.4) | [`26.4-fabric`](https://github.com/Reijin2312/BetterEnd-New-Dawn/tree/26.4-fabric) |
 
-Always check the [CurseForge files page](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge/files) and download the correct file for your Minecraft version and mod loader.
+Choose a file for your game version and loader on [Modrinth](https://modrinth.com/mod/betterend-neoforge/versions) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge/files).
+For Quilt, use a file that explicitly lists Quilt for your Minecraft version.
 
 ---
 
 ## Features
 
+* Choose which biomes can generate and adjust their size and frequency in the biome config
+* Use matching cabinets and knives when a supported Farmer’s Delight build is installed, including on 26.4 and 26.4.1
 * More than 24 End biomes, each with its own atmosphere, resources, vegetation, and ambience
 * Six new mobs, including biome-specific variations
 * Nine wood types and seven stone types
@@ -173,21 +180,17 @@ git clone https://github.com/Reijin2312/BetterEnd-New-Dawn.git
 cd BetterEnd-New-Dawn
 ```
 
-Select the branch for the version and loader you want to work on:
+Select a branch from the supported versions table. For example, for Minecraft 26.4 or 26.4.1:
 
 ```bash
-# NeoForge 1.21.1
-git checkout main
+# NeoForge
+git switch 26.4
 
-# Fabric / Quilt 1.21.1
-git checkout fabric-1.21.1
-
-# NeoForge 1.21.11
-git checkout port/1.21.11
-
-# NeoForge 26.1.x
-git checkout 26.1
+# Fabric
+git switch 26.4-fabric
 ```
+
+Use Java 21 for Minecraft 1.21.1 and 1.21.11, and Java 25 for Minecraft 26.x.
 
 Edit `gradle.properties` if necessary.
 
