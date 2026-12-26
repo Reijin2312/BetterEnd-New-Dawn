@@ -647,4 +647,14 @@ public final class BetterEndGameTests {
         org.slf4j.LoggerFactory.getLogger(BetterEndGameTests.class).info("Loaded all {} mod recipes and {} loot tables", recipeIds.size(), lootIds.size());
         helper.succeed();
     }
+
+    @GameTest
+    public void biomeConfigKeepsDisabledBiomes(GameTestHelper helper) {
+        try {
+            org.betterx.betterend.config.BiomeConfigMigrationTest.run();
+        } catch (java.io.IOException exception) {
+            throw new java.io.UncheckedIOException(exception);
+        }
+        helper.succeed();
+    }
 }
