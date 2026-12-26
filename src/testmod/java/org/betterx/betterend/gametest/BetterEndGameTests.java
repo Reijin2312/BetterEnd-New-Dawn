@@ -744,4 +744,14 @@ public final class BetterEndGameTests implements FabricGameTest {
         helper.succeed();
     }
 
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void biomeConfigKeepsDisabledBiomes(GameTestHelper helper) {
+        try {
+            org.betterx.betterend.config.BiomeConfigMigrationTest.run();
+        } catch (java.io.IOException exception) {
+            throw new java.io.UncheckedIOException(exception);
+        }
+        helper.succeed();
+    }
 }
