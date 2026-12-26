@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": "betterend:thallasium_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "M",
+    "S"
+  ],
+  "result": {
+    "id": "betterend:thallasium_knife"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": ["betterend:thallasium_knife"]
+    }
+  ]
+}
