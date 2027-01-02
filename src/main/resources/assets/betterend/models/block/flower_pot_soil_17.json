@@ -1,0 +1,7 @@
+{
+  "parent": "betterend:block/potted_vanilla/template_grass_soil",
+  "textures": {
+    "particle": "minecraft:block/grass_block_top",
+    "texture": "minecraft:block/grass_block_top"
+  }
+}

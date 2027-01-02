@@ -20,14 +20,14 @@ public class AnvilRecipesProvider extends WoverRecipeProvider {
         BCLRecipeBuilder.anvil(BetterEnd.C.mk("ender_pearl_to_dust"), EndItems.ENDER_DUST)
                         .setPrimaryInputAndUnlock(Items.ENDER_PEARL)
                         .setAnvilLevel(EndToolMaterial.THALLASIUM.getLevel())
-                        .setAllowedTools(EndTags.ANVIL_IRON_TOOL)
+                        .setAllowedTools(EndTags.ANVIL_STONE_TOOL)
                         .setDamage(5)
                         .build(context);
 
         BCLRecipeBuilder.anvil(BetterEnd.C.mk("ender_shard_to_dust"), EndItems.ENDER_DUST)
                         .setPrimaryInputAndUnlock(EndItems.ENDER_SHARD)
                         .setAnvilLevel(EndToolMaterial.THALLASIUM.getLevel())
-                        .setAllowedTools(EndTags.ANVIL_IRON_TOOL)
+                        .setAllowedTools(EndTags.ANVIL_STONE_TOOL)
                         .setDamage(3)
                         .build(context);
 

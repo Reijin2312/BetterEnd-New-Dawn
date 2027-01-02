@@ -15,6 +15,11 @@ public enum EndToolMaterial {
     AETERNIUM(EndTags.INCORRECT_FOR_AETERNIUM_TOOL, 5, 2196, 10.0F, 4.5F, 18, "ingots/aeternium",
             new SpearTuning(1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F));
 
+    public static final ToolMaterial CRYSTALITE = new ToolMaterial(
+            ToolMaterial.DIAMOND.incorrectBlocksForDrops(),
+            192, 11.0F, 2.0F, 22, TagManager.ITEMS.makeCommonTag("ingots/terminite")
+    );
+
     private final ToolMaterial toolMaterial;
     private final int level;
     public final TagKey<Block> incorrectBlocksForDrops;

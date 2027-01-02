@@ -1,0 +1,7 @@
+{
+  "parent": "betterend:block/potted_vanilla/template_tinted_cross",
+  "textures": {
+    "plant": "minecraft:block/fern",
+    "particle": "minecraft:block/fern"
+  }
+}

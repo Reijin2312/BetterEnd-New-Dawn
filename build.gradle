@@ -139,6 +139,7 @@ repositories {
 }
 
 dependencies {
+    compileOnly "maven.modrinth:vvuO3ImH:kSx3HRFK@jar"
     compileOnly "curse.maven:farmers-delight-neoforge-1870928:10258979@jar"
     // MixinExtras
     compileOnly "io.github.llamalad7:mixinextras-neoforge:0.5.0"
