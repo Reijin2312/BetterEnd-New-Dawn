@@ -33,6 +33,7 @@ public class EndTags {
 
     public static final TagKey<Item> ANVIL_AETERNIUM_TOOL = TagManager.ITEMS.makeTag(BetterEnd.C, "anvil_tool/aeternium");
     public static final TagKey<Item> ANVIL_IRON_TOOL = TagManager.ITEMS.makeTag(BetterEnd.C, "anvil_tool/iron");
+    public static final TagKey<Item> ANVIL_STONE_TOOL = TagManager.ITEMS.makeTag(BetterEnd.C, "anvil_tool/stone");
     public static final TagKey<Item> ANVIL_NETHERITE_TOOL = TagManager.ITEMS.makeTag(BetterEnd.C, "anvil_tool/netherite");
     public static final TagKey<Item> ANVIL_DIAMOND_TOOL = TagManager.ITEMS.makeTag(BetterEnd.C, "anvil_tool/diamond");
 

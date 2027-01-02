@@ -1,6 +1,9 @@
 package org.betterx.betterend.mixin.client;
 
 import org.betterx.betterend.client.render.ArmoredElytraLayer;
+import org.betterx.betterend.client.render.CuriosElytraRenderState;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.world.entity.Avatar;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -16,6 +19,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AvatarRenderer.class)
 public abstract class PlayerRendererMixin {
+    @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V",
+            at = @At("TAIL"))
+    private void betterend$extractCurioWings(Avatar avatar, AvatarRenderState state, float tickDelta, CallbackInfo info) {
+        CuriosElytraRenderState.extract(avatar, state);
+    }
+
     @Unique
     private boolean betterend$armoredElytraLayerAdded;
 
