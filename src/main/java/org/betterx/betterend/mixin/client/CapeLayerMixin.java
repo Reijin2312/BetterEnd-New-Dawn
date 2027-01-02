@@ -1,6 +1,7 @@
 package org.betterx.betterend.mixin.client;
 
 import org.betterx.betterend.item.ArmoredElytra;
+import org.betterx.betterend.client.render.CuriosElytraRenderState;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -32,7 +33,7 @@ public class CapeLayerMixin {
             CallbackInfo info
     ) {
         ItemStack itemStack = state.chestEquipment;
-        if (itemStack.getItem() instanceof ArmoredElytra) {
+        if (itemStack.getItem() instanceof ArmoredElytra || !CuriosElytraRenderState.getWings(state).isEmpty()) {
             info.cancel();
         }
     }

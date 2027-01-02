@@ -1,0 +1,7 @@
+{
+  "parent": "betterend:block/potted_vanilla/template_cross",
+  "textures": {
+    "plant": "minecraft:block/golden_dandelion",
+    "particle": "minecraft:block/golden_dandelion"
+  }
+}

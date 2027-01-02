@@ -9,6 +9,7 @@
     "BiomeColorsMixin",
     "BlockStateModelLoaderMixin",
     "CapeLayerMixin",
+    "CuriosWingsLayerMixin",
     "EndSkyRendererMixin",
     "GameRendererMixin",
     "HumanoidMobRendererMixin",
