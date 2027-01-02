@@ -4,6 +4,9 @@ import org.betterx.bclib.behaviours.interfaces.BehaviourStone;
 import org.betterx.bclib.blocks.BaseBlockNotFull;
 import org.betterx.bclib.client.render.BCLRenderLayer;
 import org.betterx.bclib.interfaces.PostInitable;
+import org.betterx.bclib.interfaces.CustomColorProvider;
+import org.betterx.bclib.interfaces.ItemColorProvider;
+import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.RenderLayerProvider;
 import org.betterx.bclib.util.BlocksHelper;
 import org.betterx.bclib.util.JsonFactory;
@@ -52,8 +55,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvider, PostInitable {
-    private static final IntegerProperty PLANT_ID = EndBlockProperties.PLANT_ID;
+public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvider, PostInitable, CustomColorProvider {
+    private static final PotPlantProperty PLANT_ID = EndBlockProperties.PLANT_ID;
     private static final IntegerProperty SOIL_ID = EndBlockProperties.SOIL_ID;
     public static final IntegerProperty POT_LIGHT = EndBlockProperties.POT_LIGHT;
     private static final VoxelShape SHAPE_EMPTY;
@@ -127,7 +130,7 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
         super(BlockBehaviour.Properties.ofLegacyCopy(source).lightLevel(state -> state.getValue(POT_LIGHT) * 5));
         this.registerDefaultState(
                 this.defaultBlockState()
-                    .setValue(PLANT_ID, 0)
+                    .setValue(PLANT_ID, PLANT_ID.slot(0))
                     .setValue(SOIL_ID, 0)
                     .setValue(POT_LIGHT, 0)
         );
@@ -157,7 +160,7 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
         if (id >= 0 && id < soils.length && soils[id] != null) {
             drop.add(new ItemStack(soils[id]));
         }
-        id = state.getValue(PLANT_ID) - 1;
+        id = state.getValue(PLANT_ID).id() - 1;
         if (id >= 0 && id < plants.length && plants[id] != null) {
             drop.add(new ItemStack(plants[id]));
         }
@@ -177,7 +180,7 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
             RandomSource random
     ) {
         ensureInit();
-        int plantID = state.getValue(PLANT_ID);
+        int plantID = state.getValue(PLANT_ID).id();
         if (plantID < 1 || plantID > plants.length || plants[plantID - 1] == null) {
             return state.getValue(POT_LIGHT) > 0 ? state.setValue(POT_LIGHT, 0) : state;
         }
@@ -212,16 +215,18 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
     }
 
     private static void initPottableLists() {
-        Block[] plants = new Block[128];
-        Block[] soils = new Block[16];
+        Block[] plants = new Block[VanillaFlowerPotPlants.PLANT_START];
+        Block[] soils = new Block[VanillaFlowerPotPlants.SOIL_START];
 
         Map<String, Integer> reservedPlantsIDs = defaultPottableIds(DEFAULT_PLANT_IDS);
         Map<String, Integer> reservedSoilIDs = defaultPottableIds(DEFAULT_SOIL_IDS);
 
-        JsonObject obj = JsonFactory.getJsonObject(new File(
-                FabricLoader.getInstance().getConfigDir().toFile(),
-                BetterEnd.MOD_ID + "/blocks.json"
-        ));
+        var configDir = FabricLoader.getInstance().getConfigDir().resolve(BetterEnd.MOD_ID);
+        File potIds = configDir.resolve("flower_pots.json").toFile();
+        if (!potIds.isFile()) {
+            potIds = configDir.resolve("blocks.json").toFile();
+        }
+        JsonObject obj = JsonFactory.getJsonObject(potIds);
         if (obj.get("flower_pots") != null) {
             JsonElement plantsObj = obj.get("flower_pots").getAsJsonObject().get("plants");
             JsonElement soilsObj = obj.get("flower_pots").getAsJsonObject().get("soils");
@@ -250,11 +255,8 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
                      }
                  });
 
-        FlowerPotBlock.plants = new Block[maxNotNull(plants) + 1];
-        System.arraycopy(plants, 0, FlowerPotBlock.plants, 0, FlowerPotBlock.plants.length);
-
-        FlowerPotBlock.soils = new Block[maxNotNull(soils) + 1];
-        System.arraycopy(soils, 0, FlowerPotBlock.soils, 0, FlowerPotBlock.soils.length);
+        FlowerPotBlock.plants = VanillaFlowerPotPlants.addPlants(plants);
+        FlowerPotBlock.soils = VanillaFlowerPotPlants.addSoils(soils);
 
     }
 
@@ -264,16 +266,6 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
     }
 
     public record PottableEntries(Block[] plants, Block[] soils) {
-    }
-
-    private static int maxNotNull(Block[] array) {
-        int max = 0;
-        for (int i = 0; i < array.length; i++) {
-            if (array[i] != null) {
-                max = i;
-            }
-        }
-        return max;
     }
 
     private static String blockId(Block block) {
@@ -294,8 +286,9 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
         if (location == null) {
             return;
         }
-        if (idMap.containsKey(location.getPath())) {
-            target[idMap.get(location.getPath())] = block;
+        Integer reserved = idMap.get(location.getPath());
+        if (reserved != null && reserved >= 0 && reserved < target.length) {
+            target[reserved] = block;
         } else {
             for (int i = 0; i < target.length; i++) {
                 if (!idMap.containsValue(i)) {
@@ -360,10 +353,10 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
             return InteractionResult.FAIL;
         }
 
-        int plantID = state.getValue(PLANT_ID);
+        int plantID = state.getValue(PLANT_ID).id();
         if (itemStack.isEmpty()) {
             if (plantID > 0 && plantID <= plants.length && plants[plantID - 1] != null) {
-                BlocksHelper.setWithUpdate(level, pos, state.setValue(PLANT_ID, 0).setValue(POT_LIGHT, 0));
+                BlocksHelper.setWithUpdate(level, pos, state.setValue(PLANT_ID, PLANT_ID.slot(0)).setValue(POT_LIGHT, 0));
                 player.addItem(new ItemStack(plants[plantID - 1]));
                 return InteractionResult.SUCCESS;
             }
@@ -378,12 +371,12 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
         }
         BlockItem item = (BlockItem) itemStack.getItem();
         for (int i = 0; i < plants.length; i++) {
-            if (item.getBlock() == plants[i]) {
-                if (!((PottablePlant) plants[i]).canPlantOn(soils[soilID - 1])) {
+            if (plantID == 0 && item.getBlock() == plants[i]) {
+                if (!canPlantOn(i, soils[soilID - 1], level, pos)) {
                     return InteractionResult.TRY_WITH_EMPTY_HAND;
                 }
                 int light = plants[i].defaultBlockState().getLightEmission() / 5;
-                BlocksHelper.setWithUpdate(level, pos, state.setValue(PLANT_ID, i + 1).setValue(POT_LIGHT, light));
+                BlocksHelper.setWithUpdate(level, pos, state.setValue(PLANT_ID, PLANT_ID.slot(i + 1)).setValue(POT_LIGHT, light));
                 level.playSound(
                         player,
                         pos.getX() + 0.5,
@@ -403,11 +396,19 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
+    private static boolean canPlantOn(int index, Block soil, Level level, BlockPos pos) {
+        Block plant = plants[index];
+        if (index >= VanillaFlowerPotPlants.PLANT_START) {
+            return VanillaFlowerPotPlants.canPlantOn(plant, soil.defaultBlockState(), level, pos);
+        }
+        return plant instanceof PottablePlant pottable && pottable.canPlantOn(soil);
+    }
+
     @Override
     @SuppressWarnings("deprecation")
     public VoxelShape getShape(BlockState state, BlockGetter view, BlockPos pos, CollisionContext ePos) {
         ensureInit();
-        int id = state.getValue(PLANT_ID);
+        int id = state.getValue(PLANT_ID).id();
         return id > 0 && id <= plants.length ? SHAPE_FULL : SHAPE_EMPTY;
     }
 
@@ -420,6 +421,20 @@ public class FlowerPotBlock extends BaseBlockNotFull implements RenderLayerProvi
     @Override
     public BCLRenderLayer getRenderLayer() {
         return BCLRenderLayer.CUTOUT;
+    }
+
+    @Override
+    public BlockColorProvider getProvider() {
+        return (state, world, pos, tintIndex) -> switch (tintIndex) {
+            case 1 -> 0xFF7CBD6B; // Potted fern
+            case 2 -> 0xFF91BD59; // Grass block soil
+            default -> -1;
+        };
+    }
+
+    @Override
+    public ItemColorProvider getItemProvider() {
+        return (stack, tintIndex) -> -1;
     }
 
     public static class Stone extends FlowerPotBlock implements BehaviourStone {

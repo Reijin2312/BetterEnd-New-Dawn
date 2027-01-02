@@ -1,0 +1,29 @@
+{
+  "__comment": "Designed by Paulevs with Cubik Studio - https://cubik.studio",
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "texture": "#texture",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "tintindex": 2
+        }
+      },
+      "from": [
+        5,
+        7.5,
+        5
+      ],
+      "to": [
+        11,
+        7.501,
+        11
+      ]
+    }
+  ]
+}

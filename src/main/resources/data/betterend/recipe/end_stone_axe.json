@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "minecraft:end_stone",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "EE",
+    "ES",
+    " S"
+  ],
+  "result": {
+    "id": "betterend:end_stone_axe"
+  }
+}
