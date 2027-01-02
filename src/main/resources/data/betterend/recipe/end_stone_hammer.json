@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "minecraft:end_stone"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "E E",
+    "ESE",
+    " S "
+  ],
+  "result": {
+    "id": "betterend:end_stone_hammer"
+  }
+}

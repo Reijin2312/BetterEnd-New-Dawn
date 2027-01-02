@@ -14,6 +14,7 @@ import org.betterx.bclib.items.BaseSpawnEggItem;
 import org.betterx.bclib.items.ModelProviderItem;
 import org.betterx.bclib.items.tool.BaseAxeItem;
 import org.betterx.bclib.items.tool.BaseHoeItem;
+import org.betterx.bclib.items.tool.BasePickaxeItem;
 import org.betterx.bclib.items.tool.BaseShovelItem;
 import org.betterx.bclib.items.tool.BaseSwordItem;
 import org.betterx.bclib.models.RecordItemModelProvider;
@@ -241,6 +242,57 @@ public class EndItems {
     public final static Item AETERNIUM_SWORD_HANDLE = registerEndItem(
             "aeternium_sword_handle",
             new ModelProviderItem(makeEndItemSettings().fireResistant())
+    );
+
+    public static final TieredItem CRYSTALITE_PICKAXE = registerEndTool(
+            "crystalite_pickaxe",
+            new BasePickaxeItem(EndToolMaterial.CRYSTALITE, 1, -2.8F, makeEndItemSettings())
+    );
+    public static final TieredItem CRYSTALITE_AXE = registerEndTool(
+            "crystalite_axe",
+            new BaseAxeItem(EndToolMaterial.CRYSTALITE, 6.0F, -3.0F, makeEndItemSettings())
+    );
+    public static final TieredItem CRYSTALITE_SHOVEL = registerEndTool(
+            "crystalite_shovel",
+            new BaseShovelItem(EndToolMaterial.CRYSTALITE, 1.5F, -3.0F, makeEndItemSettings())
+    );
+    public static final TieredItem CRYSTALITE_HOE = registerEndTool(
+            "crystalite_hoe",
+            new BaseHoeItem(EndToolMaterial.CRYSTALITE, -2, -1.0F, makeEndItemSettings())
+    );
+    public static final TieredItem CRYSTALITE_SWORD = registerEndTool(
+            "crystalite_sword",
+            new BaseSwordItem(EndToolMaterial.CRYSTALITE, 3, -2.4F, makeEndItemSettings())
+    );
+
+    public static final TieredItem END_STONE_PICKAXE = registerEndTool(
+            "end_stone_pickaxe",
+            new BasePickaxeItem(Tiers.STONE, 1, -2.8F, makeEndItemSettings())
+    );
+    public static final TieredItem END_STONE_AXE = registerEndTool(
+            "end_stone_axe",
+            new BaseAxeItem(Tiers.STONE, 7.0F, -3.2F, makeEndItemSettings())
+    );
+    public static final TieredItem END_STONE_SHOVEL = registerEndTool(
+            "end_stone_shovel",
+            new BaseShovelItem(Tiers.STONE, 1.5F, -3.0F, makeEndItemSettings())
+    );
+    public static final TieredItem END_STONE_HOE = registerEndTool(
+            "end_stone_hoe",
+            new BaseHoeItem(Tiers.STONE, -1, -2.0F, makeEndItemSettings())
+    );
+    public static final TieredItem END_STONE_SWORD = registerEndTool(
+            "end_stone_sword",
+            new BaseSwordItem(Tiers.STONE, 3, -2.4F, makeEndItemSettings())
+    );
+    public static final TieredItem END_STONE_HAMMER = registerEndTool(
+            "end_stone_hammer",
+            new EndHammerItem(Tiers.STONE, 4.0F, -3.2F, 0.2F, makeEndItemSettings())
+    );
+
+    public static final TieredItem CRYSTALITE_HAMMER = registerEndTool(
+            "crystalite_hammer",
+            new EndHammerItem(EndToolMaterial.CRYSTALITE, 4.0F, -3.2F, 0.2F, makeEndItemSettings())
     );
 
     // ITEM_HAMMERS //

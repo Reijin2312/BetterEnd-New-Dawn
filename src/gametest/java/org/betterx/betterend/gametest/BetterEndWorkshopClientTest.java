@@ -83,10 +83,10 @@ final class BetterEndWorkshopClientTest {
         test.waitFor(client -> client.level.getBlockState(bench).getValue(EndBlockProperties.SOIL_ID) > 0);
         ClientScenario.prepareHotbar(test, server, plant);
         ClientScenario.useBlock(test, bench, Direction.UP);
-        test.waitFor(client -> client.level.getBlockState(bench).getValue(EndBlockProperties.PLANT_ID) > 0);
+        test.waitFor(client -> client.level.getBlockState(bench).getValue(EndBlockProperties.PLANT_ID).id() > 0);
         ClientScenario.prepareHotbar(test, server);
         ClientScenario.useBlock(test, bench, Direction.UP);
-        test.waitFor(client -> client.level.getBlockState(bench).getValue(EndBlockProperties.PLANT_ID) == 0
+        test.waitFor(client -> client.level.getBlockState(bench).getValue(EndBlockProperties.PLANT_ID).id() == 0
                 && client.player.getInventory().contains(stack -> ClientScenario.itemId(stack).equals(plant)));
         LoggerFactory.getLogger(BetterEndWorkshopClientTest.class).info("Flower pot planting and plant recovery passed");
     }

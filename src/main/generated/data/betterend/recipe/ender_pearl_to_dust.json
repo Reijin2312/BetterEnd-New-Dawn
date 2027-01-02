@@ -1,6 +1,6 @@
 {
   "type": "bclib:smithing",
-  "allowedTools": "betterend:anvil_tool/iron",
+  "allowedTools": "betterend:anvil_tool/stone",
   "anvilLevel": 2,
   "damage": 5,
   "input": {

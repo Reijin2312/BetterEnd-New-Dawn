@@ -116,6 +116,7 @@ repositories {
 }
 
 dependencies {
+    compileOnly "maven.modrinth:mSQF1NpT:RX6A02W1@jar"
     compileOnly "maven.modrinth:R2OftAxM:XTVZDOol@jar"
     compileOnly "maven.modrinth:6xwxDTgf:mGS7BxD4@jar"
 

@@ -5,12 +5,17 @@ import org.betterx.betterend.item.material.EndToolMaterial;
 import org.betterx.betterend.registry.EndItems;
 
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Tiers;
 
 public final class VanillaBackportSpears {
     private VanillaBackportSpears() {
     }
 
     public static void register() {
+        EndItems.registerEndTool("crystalite_spear", new SpearItem(EndToolMaterial.CRYSTALITE,
+                0.9F, 1.0F, 0.55F, 2.5F, 10.0F, 6.25F, 5.1F, 10.5F, 4.6F, new Item.Properties()));
+        EndItems.registerEndTool("end_stone_spear", new SpearItem(Tiers.STONE,
+                0.75F, 0.82F, 0.7F, 4.5F, 10.0F, 9.0F, 5.1F, 13.75F, 4.6F, new Item.Properties()));
         EndItems.registerEndTool("thallasium_spear", new SpearItem(EndToolMaterial.THALLASIUM,
                 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F, new Item.Properties()));
         EndItems.registerEndItem("thallasium_spear_tip", new Item(new Item.Properties()));

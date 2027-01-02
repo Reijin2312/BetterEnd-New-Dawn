@@ -468,6 +468,430 @@
       "when": {
         "plant_id": "46"
       }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_16"
+      },
+      "when": {
+        "soil_id": "17"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_17"
+      },
+      "when": {
+        "soil_id": "18"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_18"
+      },
+      "when": {
+        "soil_id": "19"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_19"
+      },
+      "when": {
+        "soil_id": "20"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_20"
+      },
+      "when": {
+        "soil_id": "21"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_21"
+      },
+      "when": {
+        "soil_id": "22"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_22"
+      },
+      "when": {
+        "soil_id": "23"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_23"
+      },
+      "when": {
+        "soil_id": "24"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_24"
+      },
+      "when": {
+        "soil_id": "25"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_25"
+      },
+      "when": {
+        "soil_id": "26"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_26"
+      },
+      "when": {
+        "soil_id": "27"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_27"
+      },
+      "when": {
+        "soil_id": "28"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_28"
+      },
+      "when": {
+        "soil_id": "29"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_29"
+      },
+      "when": {
+        "soil_id": "30"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_30"
+      },
+      "when": {
+        "soil_id": "31"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_31"
+      },
+      "when": {
+        "soil_id": "32"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_32"
+      },
+      "when": {
+        "soil_id": "33"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_33"
+      },
+      "when": {
+        "soil_id": "34"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/flower_pot_soil_34"
+      },
+      "when": {
+        "soil_id": "35"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/acacia_sapling"
+      },
+      "when": {
+        "plant_id": "64"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/allium"
+      },
+      "when": {
+        "plant_id": "65"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/azalea"
+      },
+      "when": {
+        "plant_id": "66"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/azure_bluet"
+      },
+      "when": {
+        "plant_id": "67"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/bamboo"
+      },
+      "when": {
+        "plant_id": "68"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/birch_sapling"
+      },
+      "when": {
+        "plant_id": "69"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/blue_orchid"
+      },
+      "when": {
+        "plant_id": "70"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/brown_mushroom"
+      },
+      "when": {
+        "plant_id": "71"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/cactus"
+      },
+      "when": {
+        "plant_id": "72"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/cherry_sapling"
+      },
+      "when": {
+        "plant_id": "73"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/cornflower"
+      },
+      "when": {
+        "plant_id": "74"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/crimson_fungus"
+      },
+      "when": {
+        "plant_id": "75"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/crimson_roots"
+      },
+      "when": {
+        "plant_id": "76"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/dandelion"
+      },
+      "when": {
+        "plant_id": "77"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/dark_oak_sapling"
+      },
+      "when": {
+        "plant_id": "78"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/dead_bush"
+      },
+      "when": {
+        "plant_id": "79"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/fern"
+      },
+      "when": {
+        "plant_id": "80"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/flowering_azalea"
+      },
+      "when": {
+        "plant_id": "81"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/jungle_sapling"
+      },
+      "when": {
+        "plant_id": "82"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/lily_of_the_valley"
+      },
+      "when": {
+        "plant_id": "83"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/mangrove_propagule"
+      },
+      "when": {
+        "plant_id": "84"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/oak_sapling"
+      },
+      "when": {
+        "plant_id": "85"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/orange_tulip"
+      },
+      "when": {
+        "plant_id": "86"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/oxeye_daisy"
+      },
+      "when": {
+        "plant_id": "87"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/pink_tulip"
+      },
+      "when": {
+        "plant_id": "88"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/poppy"
+      },
+      "when": {
+        "plant_id": "89"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/red_mushroom"
+      },
+      "when": {
+        "plant_id": "90"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/red_tulip"
+      },
+      "when": {
+        "plant_id": "91"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/spruce_sapling"
+      },
+      "when": {
+        "plant_id": "92"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/torchflower"
+      },
+      "when": {
+        "plant_id": "93"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/warped_fungus"
+      },
+      "when": {
+        "plant_id": "94"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/warped_roots"
+      },
+      "when": {
+        "plant_id": "95"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/white_tulip"
+      },
+      "when": {
+        "plant_id": "96"
+      }
+    },
+    {
+      "apply": {
+        "model": "betterend:block/potted_vanilla/wither_rose"
+      },
+      "when": {
+        "plant_id": "97"
+      }
     }
   ]
 }

@@ -503,6 +503,10 @@ public class EndModelProvider extends WoverModelProvider {
             if (!(block instanceof FlowerPotBlock)) {
                 continue;
             }
+            // The bundled multipart preserves the existing plant/soil mappings.
+            JsonObject bundledState = readBlockStateJson(BuiltInRegistries.BLOCK.getKey(block));
+            if (bundledState != null && bundledState.has("multipart")) continue;
+
             ResourceLocation baseModel = ModelLocationUtils.getModelLocation(block);
             Variant variant = Variant.variant().with(VariantProperties.MODEL, baseModel);
             generator.acceptBlockState(

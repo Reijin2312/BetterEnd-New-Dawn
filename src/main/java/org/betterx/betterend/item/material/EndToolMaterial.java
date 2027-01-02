@@ -17,6 +17,7 @@ import org.jetbrains.annotations.NotNull;
 public enum EndToolMaterial implements Tier {
     THALLASIUM(Tiers.IRON.getIncorrectBlocksForDrops(), 2, 320, 7.0F, 1.5F, 12, () -> EndBlocks.THALLASIUM.ingot),
     TERMINITE(Tiers.DIAMOND.getIncorrectBlocksForDrops(), 3, 1230, 8.5F, 3.0F, 14, () -> EndBlocks.TERMINITE.ingot),
+    CRYSTALITE(Tiers.DIAMOND.getIncorrectBlocksForDrops(), 3, 192, 11.0F, 2.0F, 22, () -> EndBlocks.TERMINITE.ingot),
     AETERNIUM(EndTags.INCORRECT_FOR_AETERNIUM_TOOL, 5, 2196, 10.0F, 4.5F, 18, () -> EndItems.AETERNIUM_INGOT);
 
     private final int uses;

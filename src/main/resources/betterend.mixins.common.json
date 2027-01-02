@@ -11,6 +11,7 @@
     "ChorusPlantFeatureMixin",
     "BlueprintModdedBiomeSourceAccessor",
     "CraftingMenuMixin",
+    "ElytraSlotMixin",
     "EndCityFeatureMixin",
     "EndDragonFightMixin",
     "EnderManMixin",
