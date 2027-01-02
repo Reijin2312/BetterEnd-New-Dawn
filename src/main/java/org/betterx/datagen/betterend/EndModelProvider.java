@@ -574,7 +574,7 @@ public class EndModelProvider extends WoverModelProvider {
                     continue;
                 }
                 multipart.with(
-                        BlockModelGenerators.condition().term(EndBlockProperties.PLANT_ID, i + 1),
+                        BlockModelGenerators.condition().term(EndBlockProperties.PLANT_ID, EndBlockProperties.PLANT_ID.slot(i + 1)),
                         BlockModelGenerators.plainVariant(plantModel)
                 );
             }
@@ -587,6 +587,9 @@ public class EndModelProvider extends WoverModelProvider {
         Identifier plantId = BuiltInRegistries.BLOCK.getKey(plant);
         if (plantId == null) {
             return null;
+        }
+        if (plantId.getNamespace().equals("minecraft")) {
+            return BetterEnd.C.mk("block/potted_vanilla/" + plantId.getPath());
         }
         Identifier pottedModelId = Identifier.fromNamespaceAndPath(
                 plantId.getNamespace(),
