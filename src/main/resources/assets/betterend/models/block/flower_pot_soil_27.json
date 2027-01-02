@@ -1,0 +1,7 @@
+{
+  "parent": "betterend:block/potted_vanilla/template_soil",
+  "textures": {
+    "particle": "minecraft:block/red_sand",
+    "texture": "minecraft:block/red_sand"
+  }
+}
