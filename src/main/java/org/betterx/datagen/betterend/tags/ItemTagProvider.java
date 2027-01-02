@@ -70,10 +70,18 @@ AETERNIUM > NETHERITE
         context.add(EndTags.ANVIL_NETHERITE_TOOL, EndItems.NETHERITE_HAMMER);
 
         context.add(EndTags.ANVIL_DIAMOND_TOOL, EndTags.ANVIL_NETHERITE_TOOL);
-        context.add(EndTags.ANVIL_DIAMOND_TOOL, EndItems.DIAMOND_HAMMER, EndBlocks.TERMINITE.hammer);
+        context.add(EndTags.ANVIL_DIAMOND_TOOL, EndItems.DIAMOND_HAMMER, EndBlocks.TERMINITE.hammer, EndItems.CRYSTALITE_HAMMER);
 
         context.add(EndTags.ANVIL_IRON_TOOL, EndTags.ANVIL_DIAMOND_TOOL);
         context.add(EndTags.ANVIL_IRON_TOOL, EndItems.IRON_HAMMER, EndItems.GOLDEN_HAMMER, EndBlocks.THALLASIUM.hammer);
+
+        context.add(EndTags.ANVIL_STONE_TOOL, EndTags.ANVIL_IRON_TOOL);
+        context.add(EndTags.ANVIL_STONE_TOOL, EndItems.END_STONE_HAMMER);
+        context.add(ItemTags.PICKAXES, EndItems.END_STONE_PICKAXE, EndItems.CRYSTALITE_PICKAXE);
+        context.add(ItemTags.AXES, EndItems.END_STONE_AXE, EndItems.CRYSTALITE_AXE);
+        context.add(ItemTags.SHOVELS, EndItems.END_STONE_SHOVEL, EndItems.CRYSTALITE_SHOVEL);
+        context.add(ItemTags.HOES, EndItems.END_STONE_HOE, EndItems.CRYSTALITE_HOE);
+        context.add(ItemTags.SWORDS, EndItems.END_STONE_SWORD, EndItems.CRYSTALITE_SWORD);
 
         MaterialManager.stream().forEach(m -> m.registerItemTags(context));
 

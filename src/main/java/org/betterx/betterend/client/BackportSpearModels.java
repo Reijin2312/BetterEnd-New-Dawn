@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Set;
 
 public final class BackportSpearModels {
-    private static final Set<String> SPEARS = Set.of("thallasium_spear", "terminite_spear", "aeternium_spear");
+    private static final Set<String> SPEARS = Set.of("thallasium_spear", "terminite_spear", "aeternium_spear", "crystalite_spear", "end_stone_spear");
 
     private BackportSpearModels() {
     }

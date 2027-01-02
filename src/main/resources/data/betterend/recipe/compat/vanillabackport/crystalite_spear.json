@@ -1,0 +1,42 @@
+{
+  "type": "betterend:infusion",
+  "catalysts": {
+    "east": {
+      "item": {
+        "item": "betterend:crystal_shards"
+      }
+    },
+    "north": {
+      "item": {
+        "item": "betterend:amber_gem"
+      }
+    },
+    "west": {
+      "item": {
+        "item": "betterend:crystal_shards"
+      }
+    },
+    "south": {
+      "item": {
+        "item": "minecraft:stick"
+      }
+    }
+  },
+  "input": {
+    "item": {
+      "item": "betterend:terminite_spear"
+    }
+  },
+  "result": {
+    "item": "betterend:crystalite_spear"
+  },
+  "time": 150,
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "vanillabackport"
+      ]
+    }
+  ]
+}

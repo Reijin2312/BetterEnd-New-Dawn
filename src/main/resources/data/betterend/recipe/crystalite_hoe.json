@@ -1,0 +1,34 @@
+{
+  "type": "betterend:infusion",
+  "catalysts": {
+    "east": {
+      "item": {
+        "item": "betterend:crystal_shards"
+      }
+    },
+    "north": {
+      "item": {
+        "item": "betterend:amber_gem"
+      }
+    },
+    "west": {
+      "item": {
+        "item": "betterend:crystal_shards"
+      }
+    },
+    "south": {
+      "item": {
+        "item": "minecraft:stick"
+      }
+    }
+  },
+  "input": {
+    "item": {
+      "item": "betterend:terminite_hoe_head"
+    }
+  },
+  "result": {
+    "item": "betterend:crystalite_hoe"
+  },
+  "time": 150
+}

@@ -12,6 +12,14 @@
     {
       "id": "betterend:aeternium_spear",
       "required": false
+    },
+    {
+      "id": "betterend:crystalite_spear",
+      "required": false
+    },
+    {
+      "id": "betterend:end_stone_spear",
+      "required": false
     }
   ]
 }
