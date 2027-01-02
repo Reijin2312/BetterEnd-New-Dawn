@@ -1,0 +1,7 @@
+{
+  "parent": "betterend:block/potted_vanilla/template_soil",
+  "textures": {
+    "particle": "minecraft:block/crimson_nylium",
+    "texture": "minecraft:block/crimson_nylium"
+  }
+}
