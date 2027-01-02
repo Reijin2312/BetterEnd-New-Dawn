@@ -46,6 +46,9 @@ public class BetterEnd {
     public static final Identifier FLAMBOYANT_ADDITIONS_PACK = C.addDatapack(FLAMBOYANT);
 
     public BetterEnd(IEventBus modBus) {
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            org.betterx.betterend.integration.CuriosElytraCompat.register();
+        }
         if (FarmersDelightConfig.isEnabled() && net.neoforged.fml.ModList.get().isLoaded("farmersdelight")) {
             modBus.addListener(org.betterx.betterend.integration.FarmersDelightCompat::addCabinetsToBlockEntityType);
         }

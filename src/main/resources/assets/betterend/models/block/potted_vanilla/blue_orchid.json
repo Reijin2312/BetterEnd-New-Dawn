@@ -1,0 +1,7 @@
+{
+  "parent": "betterend:block/potted_vanilla/template_cross",
+  "textures": {
+    "plant": "minecraft:block/blue_orchid",
+    "particle": "minecraft:block/blue_orchid"
+  }
+}

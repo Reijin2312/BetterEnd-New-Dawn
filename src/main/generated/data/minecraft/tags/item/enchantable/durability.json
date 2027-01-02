@@ -13,6 +13,7 @@
     "betterend:elytra_armored",
     "betterend:elytra_crystalite",
     "betterend:golden_hammer",
+    "betterend:end_stone_hammer",
     "betterend:iron_hammer",
     "betterend:netherite_hammer",
     "betterend:thallasium_boots",
@@ -24,6 +25,7 @@
     "betterend:terminite_chestplate",
     "betterend:terminite_helmet",
     "betterend:terminite_leggings",
-    "betterend:terminite_hammer"
+    "betterend:terminite_hammer",
+    "betterend:crystalite_hammer"
   ]
 }
